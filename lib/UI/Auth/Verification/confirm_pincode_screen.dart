@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:turbo_credit/Utils/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class ConfirmPinCodeScreen extends StatefulWidget {
   @override

@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:turbo_credit/UI/Auth/Verification/verification_screen.dart';
-import 'package:turbo_credit/Utils/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class SignInScreen extends StatefulWidget {
 
