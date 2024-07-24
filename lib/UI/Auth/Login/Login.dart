@@ -1,204 +1,186 @@
-
+import 'package:email_validator/email_validator.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
+import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
+import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/Components/TextField/CustomPinPutBox.dart';
+import 'package:turbo_credit/Components/TextField/CustomTextField.dart';
 import 'package:turbo_credit/UI/Auth/Verification/verification_screen.dart';
+import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
-class SignInScreen extends StatefulWidget {
-
-
+class LoginScreen extends StatefulWidget {
   @override
-  State<SignInScreen> createState() => _SignInScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _SignInScreenState extends State<SignInScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _emailAndPhoneController =
+      TextEditingController();
 
   final TextEditingController _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _phoneController.dispose();
+    _emailAndPhoneController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(16.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Sign in',style: TextStyle(color: Colors.black,fontWeight: FontWeight.w700,fontSize: 20),),
-                const SizedBox(height: 10),
-
-                // Name Title and Field
-                const Text(
-                  'Email and Phone Number',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-                _buildRoundedTextField(_emailController, 'Enter your email or phone number'),
-        
-                const SizedBox(height: 20),
-        
-                const Text(
-                  'Password',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-                _buildRoundedTextField(_passwordController, 'Enter your password'),
-                GestureDetector(
-                  onTap: (){
-                    Navigator.push(context, MaterialPageRoute(builder: (context)=>VerificationScreen()));
-
-                  },
-                  child: Align(
+        child: Container(
+          height: double.infinity,
+          decoration: BoxDecoration(
+            gradient: RadialGradient(colors: [
+              ColorConstants.gradientColor.withOpacity(0.2),
+              Colors.white,
+            ],
+                focalRadius: 200, radius: 0.6, center: Alignment.bottomCenter),
+          ),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(15.sp),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Align(
                     alignment: Alignment.topRight,
-                    child: const Text(
-                      'Forgot password',
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400,decoration: TextDecoration.underline),
+                    child: CustomCircleIconButton(
+                      userCard: true,
+                      icon: AppIcons.questionMark,
                     ),
                   ),
-                ),
-                const SizedBox(height: 10,),
-               Column(
-                 children: [
-                   Text("or"),
-                   Text("pin code",style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                   ),
-                   const SizedBox(height: 10,),
-
-                   Row(
-                     mainAxisAlignment: MainAxisAlignment.center,
-                     children: [
-                       ExtractedPinBox(),
-                       SizedBox(width: 8,),
-                       ExtractedPinBox(),
-                       SizedBox(width: 8,),
-
-                       ExtractedPinBox(),
-                       SizedBox(width: 8,),
-
-                       ExtractedPinBox(),
-                     ],
-                   ),
-                   const SizedBox(height: 10,),
-
-                   Align(
-                     alignment: Alignment.topRight,
-                     child: const Text(
-                       'Forgot pin',
-                       style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400,decoration: TextDecoration.underline),
-                     ),
-                   ),
-                   const SizedBox(height: 10,),
-
-                   _buildContinueButton(),
-                   const SizedBox(height: 10,),
-
-                   Row(
-                     mainAxisAlignment: MainAxisAlignment.center,
-                     children: [
-                       const Text(
-                         'Don’t have an account',
-                         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400,),
-                       ),
-                       const Text(
-                         'Sign up',
-                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                       ),
-                     ],
-                   ),
-
-                 ],
-               )
-        
-        
-        
-              ],
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12.sp),
+                    child: Text(
+                      'Sign in',
+                      style: AppTextStyle().boldText(),
+                    ),
+                  ),
+                  Text(
+                    'Email and Phone Number',
+                    style: AppTextStyle().mediumText(),
+                  ),
+                  SizedBox(
+                    height: 5.sp,
+                  ),
+                  CustomTextFormField(
+                    controller: _emailAndPhoneController,
+                    hintText: "Enter your email or phone number",
+                    validator: (value) => EmailValidator.validate(value!)
+                        ? null
+                        : "Please enter a valid email",
+                  ),
+                  SizedBox(height: 8.sp),
+                  Text(
+                    'Password',
+                    style: AppTextStyle().mediumText(),
+                  ),
+                  SizedBox(
+                    height: 5.sp,
+                  ),
+                  CustomTextFormField(
+                    hintText: "Enter your password",
+                    suffixWidget: Icon(
+                      AppIcons.eye,
+                      size: 24.sp,
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => VerificationScreen()));
+                    },
+                    child: Align(
+                      alignment: Alignment.topRight,
+                      child: Text(
+                        'Forgot password',
+                        style: AppTextStyle().regularText().copyWith(
+                              fontSize: 12.sp,
+                              decoration: TextDecoration.underline,
+                            ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Column(
+                    children: [
+                      Text("Or"),
+                      Text(
+                        "pin code",
+                        style: AppTextStyle().mediumText(),
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      CustomPinPutBox(),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      InkWell(
+                        onTap: () {},
+                        child: Align(
+                          alignment: Alignment.topRight,
+                          child: Text(
+                            'Forgot pin',
+                            style: AppTextStyle().regularText().copyWith(
+                                  fontSize: 12.sp,
+                                  decoration: TextDecoration.underline,
+                                ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 15.sp),
+                        child: CustomFilledButton(
+                          disableButton: false,
+                          title: "Sign in",
+                          onPressed: () {},
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.center,
+                        child: RichText(
+                          text: TextSpan(
+                              text: 'Don’t have an account ',
+                              style: AppTextStyle().regularText().copyWith(
+                                  color: ColorConstants.greyColor,
+                                  fontSize: 13.sp),
+                              children: <TextSpan>[
+                                TextSpan(
+                                  text: 'Sign up',
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () {
+                                      Navigator.of(context)
+                                          .pushNamed(RouteConstant.signupUI);
+                                    },
+                                  style: AppTextStyle()
+                                      .mediumText()
+                                      .copyWith(fontSize: 14.sp),
+                                ),
+                              ]),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildRoundedTextField(TextEditingController controller, String hintText) {
-    return Container(
-      decoration: BoxDecoration(
-        color: ColorConstants.fieldColor,
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: TextFormField(
-        controller: controller,
-        decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            hintText: hintText,
-            hintStyle: TextStyle(color: Color(0xff888888,),fontSize: 12,fontWeight: FontWeight.w400),
-            border: InputBorder.none,
-            suffixIcon: hintText=="Enter your password"?Icon(Icons.remove_red_eye_outlined):null,
-            prefixIcon:hintText=="1+(000) 000-0000"?Image.asset("assets/flag.png",height: 20,width: 20,):null
-        ),
-        validator: (value) {
-          if (value == null || value.isEmpty) {
-            return 'Please enter some text';
-          }
-          return null;
-        },
-
-      ),
-    );
-  }
-
-
-  Widget _buildContinueButton() {
-    return GestureDetector(
-      onTap:(){} ,
-      child: Container(
-        height: 44,
-        width: double.infinity,
-        //padding: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(25),
-          gradient: LinearGradient(
-            colors: [ColorConstants.gradientFirstColor, ColorConstants.gradientSecondColor],
-          ),
-        ),
-        child: Center(
-          child: Text(
-            "Sign in",
-            style: TextStyle(color: Colors.white, fontSize: 16,fontWeight: FontWeight.w700),
-          ),
-        ),
-      ),
-    );
-  }
-
-}
-
-class ExtractedPinBox extends StatelessWidget {
-  const ExtractedPinBox({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 44,
-      width: 56,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
-        color: ColorConstants.fieldColor
-
       ),
     );
   }

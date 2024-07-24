@@ -40,6 +40,10 @@ dependencies:
   camera: ^0.10.0+1
   page_transition:
   flutter_screenutil:
+  fluttericon: ^2.0.0
+  pinput:
+  email_validator:
+  provider:
 
 
 
@@ -85,10 +89,20 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
+  fonts:
+    - family: EngBold
+      fonts:
+        - asset: assets/fonts/Montserrat/Montserrat-Bold.ttf
+    - family: EngLight
+      fonts:
+        - asset: assets/fonts/Montserrat/Montserrat-Light.ttf
+    - family: EngMedium
+      fonts:
+        - asset: assets/fonts/Montserrat/Montserrat-Medium.ttf
+    - family: EngRegular
+      fonts:
+        - asset: assets/fonts/Montserrat/Montserrat-Regular.ttf
+
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

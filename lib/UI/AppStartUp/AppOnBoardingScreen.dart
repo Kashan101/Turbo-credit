@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
+import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/AppOnBoardingModel/AppOnBoardingModel.dart';
 import 'package:turbo_credit/UI/Auth/Signup/SignUp.dart';
 import 'package:turbo_credit/Utils/Constant/AssetContants.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class AppOnBoardingScreen extends StatefulWidget {
   const AppOnBoardingScreen({Key? key}) : super(key: key);
@@ -93,63 +96,34 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  textAlign: TextAlign.center,
+                  style: AppTextStyle().boldText().copyWith(fontSize: 22.sp),
                 ),
-                SizedBox(height: 5),
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * .6,
-                  child: Text(
-                    description,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                    ),
-                  ),
+                SizedBox(height: 8.sp),
+                Text(
+                  description,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyle().regularText().copyWith(
+                      color: ColorConstants.blackColor.withOpacity(0.6)),
                 ),
-                SizedBox(height: MediaQuery.of(context).size.height * .06),
-                InkWell(
-                  onTap: () {
+                SizedBox(height: 30.sp),
+                CustomFilledButton(
+                  height: 56.sp,
+                  disableButton: false,
+                  imageButtonIcon: SvgPicture.asset(AssetConstant.arrowIcon),
+                  title: _currentIndex + 1 != appOnBoardingData.length
+                      ? "Next"
+                      : "Get started",
+                  onPressed: () {
                     if (_currentIndex + 1 != appOnBoardingData.length) {
                       _pageController.nextPage(
                           duration: Duration(milliseconds: 300),
                           curve: Curves.easeIn);
                     } else {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => SignupForm()));
+                      Navigator.of(context).pushNamedAndRemoveUntil(
+                          RouteConstant.loginUI, (route) => false);
                     }
                   },
-                  child: Container(
-                    height: 50,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(25),
-                      gradient: LinearGradient(
-                        colors: [
-                          ColorConstants.gradientFirstColor,
-                          ColorConstants.gradientSecondColor
-                        ],
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          _currentIndex + 1 != appOnBoardingData.length
-                              ? "Next"
-                              : "Get started",
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700),
-                        ),
-                        SvgPicture.asset("assets/arrow_icon.svg")
-                      ],
-                    ),
-                  ),
                 ),
               ],
             ),

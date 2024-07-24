@@ -62,14 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                                Row(
                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                 children: [Text("Credit Score",style: TextStyle(fontSize: 16,fontWeight: FontWeight.w700,),), Text("\$120",style: TextStyle(fontSize: 21,fontWeight: FontWeight.w500,color: ColorConstants.blueColor),)],
+                                 children: [Text("Credit Score",style: TextStyle(fontSize: 16,fontWeight: FontWeight.w700,),), Text("\$120",style: TextStyle(fontSize: 21,fontWeight: FontWeight.w500,color: ColorConstants.appPrimaryColor),)],
                                ),
                               Center(
                                 child: CustomProgressBar(progress: 0.6),
                               ),
                                Row(
                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                 children: [Text("66%",style: TextStyle(fontSize: 13,fontWeight: FontWeight.w500,color: ColorConstants.blueColor),), Text("Jul",style: TextStyle(fontSize: 13,fontWeight: FontWeight.w500,color: ColorConstants.blueColor),)],
+                                 children: [Text("66%",style: TextStyle(fontSize: 13,fontWeight: FontWeight.w500,color: ColorConstants.appPrimaryColor),), Text("Jul",style: TextStyle(fontSize: 13,fontWeight: FontWeight.w500,color: ColorConstants.appPrimaryColor),)],
                                ),
                               SizedBox(height: 15,),
                               SizedBox(
@@ -112,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         Expanded(child: Text('Pay One Time Manage Your Finance Build Your Credit', style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500,
-                                          color: ColorConstants.blueColor,
+                                          color: ColorConstants.appPrimaryColor,
                                         ),)),
                                         // Icon(
                                         //  Icons.arrow_forward_ios,
