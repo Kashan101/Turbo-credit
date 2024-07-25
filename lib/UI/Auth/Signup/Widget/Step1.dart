@@ -76,30 +76,7 @@ class _Step1State extends State<Step1> {
           SizedBox(
             height: 10,
           ),
-          Row(
-            children: [
-              Icon(
-                Icons.check,
-                size: 15,
-              ),
-              Text(
-                'Must be at least 8 characters long',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
-              ),
-            ],
-          ),
-          Row(
-            children: [
-              Icon(
-                Icons.check,
-                size: 15,
-              ),
-              Text(
-                'Must not be very weak',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
-              ),
-            ],
-          ),
+
         ],
       ),
     );

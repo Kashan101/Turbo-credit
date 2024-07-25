@@ -31,9 +31,10 @@ class _SplashScreenState extends State<SplashScreen> {
           height: size.height,
           decoration: BoxDecoration(
               image: DecorationImage(
+                  fit: BoxFit.cover,
                   image: AssetImage(
-            AssetConstant.splashBG,
-          ))),
+                    AssetConstant.splashBG,
+                  ))),
           child: Image.asset(AssetConstant.turboCreditLogo),
         ));
   }

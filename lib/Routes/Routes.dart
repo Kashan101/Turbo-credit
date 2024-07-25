@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:turbo_credit/UI/AppStartUp/SplashScreen.dart';
 import 'package:turbo_credit/UI/AppStartUp/AppOnBoardingScreen.dart';
+import 'package:turbo_credit/UI/Auth/ForgetPassword/PasswordResetScreen.dart';
 import 'package:turbo_credit/UI/Auth/Login/Login.dart';
 import 'package:turbo_credit/UI/Auth/Signup/SignUp.dart';
+import 'package:turbo_credit/UI/Auth/Verification/CodeVerificationScreen.dart';
+import 'package:turbo_credit/UI/Auth/Verification/PinCodeScreen.dart';
+import 'package:turbo_credit/UI/UserProfile/TermsPrivacyPolicyScreen.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class RouteGenerator {
@@ -13,9 +17,7 @@ class RouteGenerator {
     switch (settings.name) {
       case RouteConstant.initialRoute:
         return PageTransition(
-            child: const SplashScreen(),
-            type: PageTransitionType.fade,
-            duration: animationDuration);
+            child: const SplashScreen(), type: PageTransitionType.fade, duration: animationDuration);
       case RouteConstant.appOnBoardingUI:
         return PageTransition(
             child: const AppOnBoardingScreen(),
@@ -23,12 +25,30 @@ class RouteGenerator {
             duration: animationDuration);
       case RouteConstant.loginUI:
         return PageTransition(
-            child:  LoginScreen(),
+            child: LoginScreen(
+              data: routeArgs,
+            ),
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       case RouteConstant.signupUI:
         return PageTransition(
-            child:  SignupScreen(),
+            child: SignupScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.codeVerificationUI:
+        return PageTransition(
+            child: CodeVerificationScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
+      case RouteConstant.pinCodeUI:
+        return PageTransition(
+            child: PinCodeScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.passwordResetUI:
+        return PageTransition(
+            child: PasswordResetScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.termsPrivacyPolicyUI:
+        return PageTransition(
+            child: TermsPrivacyPolicyScreen(),
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       default:

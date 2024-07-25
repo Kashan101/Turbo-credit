@@ -7,29 +7,41 @@ import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomPinPutBox.dart';
 import 'package:turbo_credit/Components/TextField/CustomTextField.dart';
-import 'package:turbo_credit/UI/Auth/Verification/verification_screen.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
+import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class LoginScreen extends StatefulWidget {
+  var data;
+
+  LoginScreen({this.data});
+
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  FocusNode pinFocusNode = FocusNode();
 
-  final TextEditingController _emailAndPhoneController =
-      TextEditingController();
+  final TextEditingController _emailAndPhoneController = TextEditingController();
 
   final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _pinController = TextEditingController();
 
   @override
   void dispose() {
     _emailAndPhoneController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    HelperFunction().setStatusBarSetting();
   }
 
   @override
@@ -42,8 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
             gradient: RadialGradient(colors: [
               ColorConstants.gradientColor.withOpacity(0.2),
               Colors.white,
-            ],
-                focalRadius: 200, radius: 0.6, center: Alignment.bottomCenter),
+            ], focalRadius: 200, radius: 0.6, center: Alignment.bottomCenter),
           ),
           child: SingleChildScrollView(
             padding: EdgeInsets.all(15.sp),
@@ -76,9 +87,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   CustomTextFormField(
                     controller: _emailAndPhoneController,
                     hintText: "Enter your email or phone number",
-                    validator: (value) => EmailValidator.validate(value!)
-                        ? null
-                        : "Please enter a valid email",
+                    validator: (value) =>
+                        EmailValidator.validate(value!) ? null : "Please enter a valid email",
                   ),
                   SizedBox(height: 8.sp),
                   Text(
@@ -97,10 +107,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   InkWell(
                     onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => VerificationScreen()));
+                      Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
+                          arguments: {"comeFromForgetPassword": true});
                     },
                     child: Align(
                       alignment: Alignment.topRight,
@@ -126,7 +134,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(
                         height: 10,
                       ),
-                      CustomPinPutBox(),
+                      CustomPinPutBox(
+                        node: pinFocusNode,
+                        controller: _pinController,
+                      ),
                       const SizedBox(
                         height: 10,
                       ),
@@ -148,7 +159,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: CustomFilledButton(
                           disableButton: false,
                           title: "Sign in",
-                          onPressed: () {},
+                          onPressed: () {
+                            if (widget.data["comeFromPinCode"]) {
+                              Navigator.of(context).pushNamedAndRemoveUntil(
+                                  RouteConstant.termsPrivacyPolicyUI, (route) => false);
+                            }
+                          },
                         ),
                       ),
                       Align(
@@ -156,20 +172,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: RichText(
                           text: TextSpan(
                               text: 'Don’t have an account ',
-                              style: AppTextStyle().regularText().copyWith(
-                                  color: ColorConstants.greyColor,
-                                  fontSize: 13.sp),
+                              style: AppTextStyle()
+                                  .regularText()
+                                  .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp),
                               children: <TextSpan>[
                                 TextSpan(
                                   text: 'Sign up',
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      Navigator.of(context)
-                                          .pushNamed(RouteConstant.signupUI);
+                                      Navigator.of(context).pushNamed(RouteConstant.signupUI);
                                     },
-                                  style: AppTextStyle()
-                                      .mediumText()
-                                      .copyWith(fontSize: 14.sp),
+                                  style: AppTextStyle().mediumText().copyWith(fontSize: 14.sp),
                                 ),
                               ]),
                         ),

@@ -4,9 +4,10 @@ import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
-import 'package:turbo_credit/Provider/SignupProvider/SignupProvider.dart';
+import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 import 'Widget/Step1.dart';
 import 'Widget/Step2.dart';
@@ -34,7 +35,7 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer<SignupProvider>(builder: (context, signupProvider, _) {
+      body: Consumer<AuthProvider>(builder: (context, authProvider, _) {
         return SafeArea(
           child: Container(
             height: double.infinity,
@@ -59,11 +60,11 @@ class _SignupScreenState extends State<SignupScreen> {
                             userCard: true,
                             icon: AppIcons.keyboardArrowBack,
                             onTap: () {
-                              if (signupProvider.currentStep == 0) {
+                              if (authProvider.signupCurrentStep == 0) {
                                 Navigator.of(context).pop();
                               } else {
-                                signupProvider
-                                    .setStep(signupProvider.currentStep - 1);
+                                authProvider
+                                    .setSignupStep(authProvider.signupCurrentStep - 1);
                               }
                             },
                           ),
@@ -84,19 +85,20 @@ class _SignupScreenState extends State<SignupScreen> {
                         style: AppTextStyle().boldText(),
                       ),
                     ),
-                    _buildStep(signupProvider.currentStep),
+                    _buildStep(authProvider.signupCurrentStep),
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 20.sp),
                       child: CustomFilledButton(
                         disableButton: false,
-                        title: signupProvider.currentStep != 0
+                        title: authProvider.signupCurrentStep != 0
                             ? "Continue"
                             : "Join turbo credit",
                         onPressed: () {
-                          if (signupProvider.currentStep == 2) {
+                          if (authProvider.signupCurrentStep == 2) {
+                            Navigator.of(context)
+                                .pushNamed(RouteConstant.codeVerificationUI,  arguments: {"comeFromForgetPassword": false});
                           } else {
-                            signupProvider
-                                .setStep(signupProvider.currentStep + 1);
+                            authProvider.setSignupStep(authProvider.signupCurrentStep + 1);
                           }
                         },
                       ),

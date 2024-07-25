@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
-import 'package:turbo_credit/Provider/SignupProvider/SignupProvider.dart';
+import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
 import 'package:turbo_credit/Routes/Routes.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
@@ -17,8 +17,8 @@ class MyApp extends StatelessWidget {
         builder: (_, child) {
           return MultiProvider(
             providers: [
-              ChangeNotifierProvider<SignupProvider>(
-                  create: (context) => SignupProvider()),
+              ChangeNotifierProvider<AuthProvider>(
+                  create: (context) => AuthProvider()),
             ],
             child: MaterialApp(
               title: 'Turbo Credit',

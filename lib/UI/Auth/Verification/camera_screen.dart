@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
-import 'package:turbo_credit/UI/Auth/Verification/pincode_screen.dart';
+import 'package:turbo_credit/UI/Auth/Verification/PinCodeScreen.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class CameraScreen extends StatefulWidget {
@@ -39,6 +38,7 @@ class _CameraScreenState extends State<CameraScreen> {
     _cameraController?.dispose();
     super.dispose();
   }
+
   Widget _buildBackButton(Icon icon) {
     return GestureDetector(
       onTap: () {},
@@ -76,7 +76,8 @@ class _CameraScreenState extends State<CameraScreen> {
                   _buildBackButton(Icon(Icons.arrow_back_sharp)),
                   Text(
                     'Take a front Picture of your ID',
-                    style: TextStyle(fontSize: 16,color: ColorConstants.gradientFirstColor),
+                    style: TextStyle(
+                        fontSize: 16, color: ColorConstants.gradientFirstColor),
                   ),
                   SizedBox()
                 ],
@@ -90,14 +91,14 @@ class _CameraScreenState extends State<CameraScreen> {
                     return Stack(
                       children: [
                         SizedBox(
-                          width:MediaQuery.of(context).size.width,
+                            width: MediaQuery.of(context).size.width,
                             child: CameraPreview(_cameraController!)),
                         Positioned(
-                         top: 80,
-                          right:0,
-                          left:0,
+                          top: 80,
+                          right: 0,
+                          left: 0,
                           child: SizedBox(
-                            height:350,
+                            height: 350,
                             child: CustomPaint(
                               painter: CornerArcsPainter(),
                               child: Container(),
@@ -105,13 +106,14 @@ class _CameraScreenState extends State<CameraScreen> {
                           ),
                         ),
                         Positioned(
-                          bottom:10,
-                         left:MediaQuery.of(context).size.width*.45,
+                          bottom: 10,
+                          left: MediaQuery.of(context).size.width * .45,
                           child: GestureDetector(
                             onTap: () async {
                               try {
                                 await _initializeControllerFuture;
-                                final image = await _cameraController?.takePicture();
+                                final image =
+                                    await _cameraController?.takePicture();
                                 // Handle the captured image
                               } catch (e) {
                                 print(e);
@@ -130,7 +132,6 @@ class _CameraScreenState extends State<CameraScreen> {
                                 )),
                           ),
                         ),
-
                       ],
                     );
                   } else {
@@ -161,13 +162,17 @@ class _CameraScreenState extends State<CameraScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           gradient: LinearGradient(
-            colors: [ColorConstants.gradientFirstColor, ColorConstants.gradientSecondColor],
+            colors: [
+              ColorConstants.gradientFirstColor,
+              ColorConstants.gradientSecondColor
+            ],
           ),
         ),
         child: Center(
           child: Text(
             "Continue",
-            style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w500),
+            style: TextStyle(
+                color: Colors.white, fontSize: 14, fontWeight: FontWeight.w500),
           ),
         ),
       ),

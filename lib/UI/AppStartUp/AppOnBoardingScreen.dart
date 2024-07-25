@@ -34,8 +34,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(AssetConstant.onBoardingBG))),
+                image: DecorationImage(fit: BoxFit.cover, image: AssetImage(AssetConstant.onBoardingBG))),
           ),
           Column(
             children: [
@@ -52,8 +51,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                           color: _currentIndex == index
                               ? ColorConstants.whiteColor
                               : ColorConstants.whiteColor.withOpacity(0.5),
-                          borderRadius:
-                              BorderRadius.all(Radius.circular(4.sp))),
+                          borderRadius: BorderRadius.all(Radius.circular(4.sp))),
                     ),
                   );
                 }),
@@ -65,9 +63,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                     children: List.generate(appOnBoardingData.length, (index) {
                       var data = appOnBoardingData[_currentIndex];
                       return _buildPage(
-                          title: data.title!,
-                          description: data.description!,
-                          imagePath: data.image!);
+                          title: data.title!, description: data.description!, imagePath: data.image!);
                     })),
               ),
             ],
@@ -103,25 +99,22 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                 Text(
                   description,
                   textAlign: TextAlign.center,
-                  style: AppTextStyle().regularText().copyWith(
-                      color: ColorConstants.blackColor.withOpacity(0.6)),
+                  style: AppTextStyle()
+                      .regularText()
+                      .copyWith(color: ColorConstants.blackColor.withOpacity(0.6)),
                 ),
                 SizedBox(height: 30.sp),
                 CustomFilledButton(
                   height: 56.sp,
                   disableButton: false,
                   imageButtonIcon: SvgPicture.asset(AssetConstant.arrowIcon),
-                  title: _currentIndex + 1 != appOnBoardingData.length
-                      ? "Next"
-                      : "Get started",
+                  title: _currentIndex + 1 != appOnBoardingData.length ? "Next" : "Get started",
                   onPressed: () {
                     if (_currentIndex + 1 != appOnBoardingData.length) {
-                      _pageController.nextPage(
-                          duration: Duration(milliseconds: 300),
-                          curve: Curves.easeIn);
+                      _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeIn);
                     } else {
-                      Navigator.of(context).pushNamedAndRemoveUntil(
-                          RouteConstant.loginUI, (route) => false);
+                      Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,
+                          arguments: {"comeFromPinCode": false});
                     }
                   },
                 ),

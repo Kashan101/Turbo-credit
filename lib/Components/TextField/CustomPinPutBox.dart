@@ -8,8 +8,15 @@ class CustomPinPutBox extends StatefulWidget {
   void Function(String)? onCompleted;
   final TextEditingController? controller;
   final FocusNode? node;
+  int? boxLength;
+  bool? circleBox;
 
-  CustomPinPutBox({this.onCompleted, this.controller, this.node});
+  CustomPinPutBox(
+      {this.onCompleted,
+      this.controller,
+      this.node,
+      this.boxLength,
+      this.circleBox = false});
 
   @override
   _CustomPinPutBoxState createState() => _CustomPinPutBoxState();
@@ -27,45 +34,60 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
 
   @override
   Widget build(BuildContext context) {
-    const length = 4;
-    Color borderColor = ColorConstants.transparent,
+    Color borderColor = widget.circleBox!
+            ? ColorConstants.blackColor
+            : ColorConstants.transparent,
         errorColor = ColorConstants.redColor,
-        fillColor = ColorConstants.fieldColor;
+        fillColor = widget.circleBox!
+            ? ColorConstants.transparent
+            : ColorConstants.fieldColor;
     final defaultPinTheme = PinTheme(
-      width: 45.sp,
-      height: 45.sp,
+      width: widget.circleBox! ? 14.sp : 45.sp,
+      height: widget.circleBox! ? 14.sp : 45.sp,
       margin: EdgeInsets.symmetric(horizontal: 5.sp),
       textStyle: AppTextStyle().mediumText(),
       decoration: BoxDecoration(
         color: fillColor,
-        borderRadius: BorderRadius.circular(8.sp),
+        shape: widget.circleBox! ? BoxShape.circle : BoxShape.rectangle,
+        borderRadius: widget.circleBox! ? null : BorderRadius.circular(8.sp),
         border: Border.all(color: borderColor),
       ),
     );
 
     return Pinput(
-      length: length,
+      length: widget.boxLength ?? 4,
       controller: widget.controller,
       focusNode: widget.node,
+      showCursor: widget.circleBox! ? false : true,
+      obscureText: true,
       defaultPinTheme: defaultPinTheme,
       hapticFeedbackType: HapticFeedbackType.lightImpact,
-      cursor: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            radius: 10.sp,
-            backgroundColor: ColorConstants.appPrimaryColor.withOpacity(0.3),
-          )
-        ],
-      ),
+      cursor: widget.circleBox!
+          ? null
+          : Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  radius: 10.sp,
+                  backgroundColor:
+                      ColorConstants.appPrimaryColor.withOpacity(0.3),
+                )
+              ],
+            ),
       onCompleted: widget.onCompleted,
       focusedPinTheme: defaultPinTheme.copyWith(
-        width: 50.sp,
-        height: 50.sp,
+        width: widget.circleBox! ? 18.sp : 50.sp,
+        height: widget.circleBox! ? 18.sp : 50.sp,
         decoration: defaultPinTheme.decoration!.copyWith(
+          color: widget.circleBox! ? ColorConstants.blackColor : null,
           border: Border.all(color: ColorConstants.appPrimaryColor),
         ),
       ),
+      submittedPinTheme: widget.circleBox!
+          ? defaultPinTheme.copyWith(
+              decoration: defaultPinTheme.decoration!
+                  .copyWith(color: ColorConstants.blackColor))
+          : null,
       errorPinTheme: defaultPinTheme.copyWith(
         decoration: BoxDecoration(
           color: errorColor,

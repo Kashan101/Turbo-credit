@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:turbo_credit/Components/Button/CustomCheckBox.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomTextField.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
@@ -69,16 +70,7 @@ class _Step3State extends State<Step3> {
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Container(
-                height: 15,
-                width: 15,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2),
-                  border: Border.all(color: Colors.black),
-                ),
-              ),
-              SizedBox(width: 8.0),
-              // Add some space between checkbox and text
+              CustomCheckBox(),
               Row(
                 children: [
                   Text(
