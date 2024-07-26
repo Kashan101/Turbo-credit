@@ -21,7 +21,7 @@ class CustomTextFormField extends StatelessWidget {
   final Widget? suffixWidget, prefixWidget;
   final VoidCallback? onPressedLeadingIcon;
   final String? labelText;
-  final double? borderRadius;
+  final double? borderRadius, borderWidth;
   final int maxLines;
   final String? initialValue;
   final Color? cursorColor, fillColor, textFieldTextColor;
@@ -41,6 +41,7 @@ class CustomTextFormField extends StatelessWidget {
       this.borderColor = Colors.transparent,
       this.textFieldTextColor,
       this.initialValue,
+      this.borderWidth = 1.0,
       this.cursorColor,
       this.fillColor,
       this.inputFormatters,
@@ -78,10 +79,7 @@ class CustomTextFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       autovalidateMode: autoValidateMode,
-      style: TextStyle(
-          fontSize: 15.sp,
-          color: ColorConstants.blackColor,
-          fontWeight: FontWeight.w400),
+      style: TextStyle(fontSize: 15.sp, color: ColorConstants.blackColor, fontWeight: FontWeight.w400),
       cursorColor: cursorColor ?? ColorConstants.appPrimaryColor,
       autofocus: autofocus,
       enabled: isEnable,
@@ -124,29 +122,23 @@ class CustomTextFormField extends StatelessWidget {
                   fontSize: 14.sp,
                   height: 1.5),
           border: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!),
-              borderRadius:
-                  BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
+              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!),
-              borderRadius:
-                  BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
+              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!),
-              borderRadius:
-                  BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
+              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           errorBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!),
-              borderRadius:
-                  BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
+              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           focusedErrorBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.red),
+              borderSide: BorderSide(color: Colors.red, width: borderWidth!),
               borderRadius: BorderRadius.all(Radius.circular(8.sp))),
-          errorStyle: TextStyle(
-              color: ColorConstants.redColor, height: 1.1, fontSize: 13.sp),
+          errorStyle: TextStyle(color: ColorConstants.redColor, height: 1.1, fontSize: 13.sp),
           errorMaxLines: 3,
-          contentPadding: contentPadding ??
-              EdgeInsets.symmetric(vertical: 8.sp, horizontal: 8.sp),
+          contentPadding: contentPadding ?? EdgeInsets.symmetric(vertical: 8.sp, horizontal: 8.sp),
           alignLabelWithHint: true,
           filled: true),
       validator: validator,

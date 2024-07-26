@@ -14,9 +14,13 @@ class AppIcons {
   static const IconData keyboardArrowForward = Icons.arrow_forward_rounded;
   static const IconData arrowDown = Icons.keyboard_arrow_down;
   static const IconData arrowBack = Icons.keyboard_arrow_left_rounded;
+  static const IconData person = Icons.person;
   static const IconData arrowForward = Icons.keyboard_arrow_right_rounded;
   static const IconData mail = Icons.mail_outline_rounded;
+  static const IconData home = Icons.home_rounded;
+  static const IconData chart = Icons.bar_chart_rounded;
   static const IconData eye = Icons.remove_red_eye_outlined;
+  static const IconData copy = Icons.copy_rounded;
   static const IconData eyeClose = Icons.visibility_off_outlined;
   static const IconData fingerprint = Icons.fingerprint_rounded;
   static const IconData moreHorizontal = Icons.more_horiz_rounded;

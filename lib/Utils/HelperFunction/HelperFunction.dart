@@ -2,11 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class HelperFunction {
-  setStatusBarSetting() {
+  setStatusBarSetting({Brightness? brightness}) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: ColorConstants.whiteColor, // Transparent status bar
-      statusBarBrightness: Brightness.dark, // Dark text for status bar
-      statusBarIconBrightness: Brightness.dark, // Dark text for status bar
+      statusBarColor: ColorConstants.transparent, // Transparent status bar
+      statusBarBrightness: brightness ?? Brightness.dark, // Dark text for status bar
+      statusBarIconBrightness: brightness ?? Brightness.dark, // Dark text for status bar
     ));
   }
 }

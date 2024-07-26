@@ -7,6 +7,7 @@ import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomPinPutBox.dart';
 import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
+import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class PinCodeScreen extends StatefulWidget {
@@ -23,74 +24,74 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ColorConstants.whiteColor,
       body: Consumer<AuthProvider>(builder: (context, authProvider, _) {
-        return SafeArea(
-          child: Form(
-            key: _formKey,
-            child: Padding(
-              padding: EdgeInsets.all(15.sp),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Align(
-                        alignment: Alignment.topLeft,
-                        child: CustomCircleIconButton(
-                          userCard: true,
-                          icon: AppIcons.keyboardArrowBack,
-                          onTap: () {
-                            if (authProvider.pinCurrentStep != 0) {
-                              authProvider.setPinStep(authProvider.pinCurrentStep - 1);
-                            } else {
-                              Navigator.of(context).pop();
-                            }
-                          },
-                        ),
-                      ),
-                      Align(
-                        alignment: Alignment.topRight,
-                        child: CustomCircleIconButton(
-                          userCard: true,
-                          icon: AppIcons.questionMark,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(top: 12.sp, bottom: 20.sp),
-                    child: Align(
+        return Form(
+          key: _formKey,
+          child: Padding(
+            padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 15.sp),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Align(
                       alignment: Alignment.topLeft,
-                      child: Text(
-                        authProvider.pinCurrentStep == 0 ? "Pin code" : "Confirm pin code",
-                        style: AppTextStyle().boldText(),
+                      child: CustomCircleIconButton(
+                        userCard: true,
+                        icon: AppIcons.keyboardArrowBack,
+                        onTap: () {
+                          if (authProvider.pinCurrentStep != 0) {
+                            authProvider.setPinStep(authProvider.pinCurrentStep - 1);
+                          } else {
+                            Navigator.of(context).pop();
+                          }
+                        },
                       ),
                     ),
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: CustomCircleIconButton(
+                        userCard: true,
+                        icon: AppIcons.questionMark,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 15.sp,
+                ),
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    authProvider.pinCurrentStep == 0 ? "Pin code" : "Confirm pin code",
+                    style: AppTextStyle().boldText(),
                   ),
-                  CustomPinPutBox(
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 20.sp),
+                  child: CustomPinPutBox(
                     circleBox: true,
                     node: pinFocusNode,
                     controller: authProvider.pinCurrentStep == 0 ? _pinController : _confirmPinController,
                   ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12.sp),
-                    child: CustomFilledButton(
-                      disableButton: false,
-                      title: "Continue",
-                      onPressed: () {
-                        if (authProvider.pinCurrentStep == 1) {
-                          Navigator.of(context)
-                              .pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,arguments: {
-                                "comeFromPinCode":true
-                          });
-                        } else {
-                          authProvider.setPinStep(authProvider.pinCurrentStep + 1);
-                        }
-                      },
-                    ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 15.sp),
+                  child: CustomFilledButton(
+                    disableButton: false,
+                    title: "Continue",
+                    onPressed: () {
+                      if (authProvider.pinCurrentStep == 1) {
+                        Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,
+                            arguments: {"comeFromPinCode": true});
+                      } else {
+                        authProvider.setPinStep(authProvider.pinCurrentStep + 1);
+                      }
+                    },
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
@@ -35,12 +36,7 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
       body: SafeArea(
         child: Container(
           height: double.infinity,
-          decoration: BoxDecoration(
-            gradient: RadialGradient(colors: [
-              ColorConstants.gradientColor.withOpacity(0.2),
-              Colors.white,
-            ], focalRadius: 200, radius: 0.6, center: Alignment.bottomCenter),
-          ),
+          decoration: appBackgroundDecorationSetting(),
           child: SingleChildScrollView(
             padding: EdgeInsets.all(15.sp),
             child: Form(

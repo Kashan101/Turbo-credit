@@ -26,92 +26,89 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: Padding(
-            padding: EdgeInsets.all(15.sp),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: CustomCircleIconButton(
-                        userCard: true,
-                        icon: AppIcons.keyboardArrowBack,
-                        onTap: () {
-                          Navigator.of(context).pop();
-                        },
-                      ),
+      backgroundColor: ColorConstants.whiteColor,
+      body: Form(
+        key: _formKey,
+        child: Padding(
+          padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 15.sp),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: CustomCircleIconButton(
+                      userCard: true,
+                      icon: AppIcons.keyboardArrowBack,
+                      onTap: () {
+                        Navigator.of(context).pop();
+                      },
                     ),
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: CustomCircleIconButton(
-                        userCard: true,
-                        icon: AppIcons.questionMark,
-                      ),
-                    ),
-                  ],
-                ),
-                Padding(
-                  padding: EdgeInsets.only(top: 12.sp, bottom: 20.sp),
-                  child: Text(
-                    "Verification code",
-                    style: AppTextStyle().boldText(),
                   ),
-                ),
-                CustomPinPutBox(
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: CustomCircleIconButton(
+                      userCard: true,
+                      icon: AppIcons.questionMark,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 15.sp,
+              ),
+              Text(
+                "Verification code",
+                style: AppTextStyle().boldText(),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 20.sp),
+                child: CustomPinPutBox(
                   boxLength: 6,
                   node: pinFocusNode,
                   controller: _pinController,
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12.sp),
-                  child: CustomFilledButton(
-                    disableButton: false,
-                    title: "Verify",
-                    onPressed: () {
-                      if (widget.data['comeFromForgetPassword']) {
-                        Navigator.of(context)
-                            .pushReplacementNamed(RouteConstant.passwordResetUI);
-                      } else {
-                        Navigator.of(context)
-                            .pushNamed(RouteConstant.pinCodeUI);
-                      }
-                    },
-                  ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 15.sp),
+                child: CustomFilledButton(
+                  disableButton: false,
+                  title: "Verify",
+                  onPressed: () {
+                    if (widget.data['comeFromForgetPassword']) {
+                      Navigator.of(context).pushReplacementNamed(RouteConstant.passwordResetUI);
+                    } else {
+                      Navigator.of(context).pushNamed(RouteConstant.pinCodeUI);
+                    }
+                  },
                 ),
-                Align(
-                  alignment: Alignment.center,
-                  child: RichText(
-                    text: TextSpan(
-                        text: 'Check your Phone Number Or Email\n',
-                        style: AppTextStyle().regularText().copyWith(
-                            color: ColorConstants.greyColor,
-                            fontSize: 13.sp,
-                            height: 1.5),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text: 'Resending',
-                            recognizer: TapGestureRecognizer()..onTap = () {},
-                            style: AppTextStyle()
-                                .mediumText()
-                                .copyWith(fontSize: 13.sp),
-                          ),
-                          TextSpan(
-                            text: ' code in 10 mint resend me or call me',
-                            style: AppTextStyle().regularText().copyWith(
-                                color: ColorConstants.greyColor,
-                                fontSize: 13.sp),
-                          ),
-                        ]),
-                  ),
+              ),
+              Align(
+                alignment: Alignment.center,
+                child: RichText(
+                  text: TextSpan(
+                      text: 'Check your Phone Number Or Email\n',
+                      style: AppTextStyle()
+                          .regularText()
+                          .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp, height: 1.5),
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: 'Resending',
+                          recognizer: TapGestureRecognizer()..onTap = () {},
+                          style: AppTextStyle().mediumText().copyWith(fontSize: 13.sp),
+                        ),
+                        TextSpan(
+                          text: ' code in 10 mint resend me or call me',
+                          style: AppTextStyle()
+                              .regularText()
+                              .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp),
+                        ),
+                      ]),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/Provider/AppPolicyAndSettingProvider/AppPolicyAndSettingProvider.dart';
 import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
+import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/Routes/Routes.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
+
+import 'Provider/UserProvider/UserProvider.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -17,14 +21,16 @@ class MyApp extends StatelessWidget {
         builder: (_, child) {
           return MultiProvider(
             providers: [
-              ChangeNotifierProvider<AuthProvider>(
-                  create: (context) => AuthProvider()),
+              ChangeNotifierProvider<AuthProvider>(create: (context) => AuthProvider()),
+              ChangeNotifierProvider<HomeProvider>(create: (context) => HomeProvider()),
+              ChangeNotifierProvider<UserProvider>(create: (context) => UserProvider()),
+              ChangeNotifierProvider<AppPolicyAndSettingProvider>(
+                  create: (context) => AppPolicyAndSettingProvider()),
             ],
             child: MaterialApp(
               title: 'Turbo Credit',
               debugShowCheckedModeBanner: false,
-              theme: ThemeData(
-                  primarySwatch: Colors.purple, fontFamily: engRegular),
+              theme: ThemeData(primarySwatch: Colors.purple, fontFamily: engRegular),
               initialRoute: RouteConstant.initialRoute,
               onGenerateRoute: RouteGenerator.generateRoute,
             ),

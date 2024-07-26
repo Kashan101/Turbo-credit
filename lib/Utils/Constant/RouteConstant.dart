@@ -7,4 +7,8 @@ class RouteConstant {
   static const String pinCodeUI = 'pin_code_screen';
   static const String passwordResetUI = 'password_reset_screen';
   static const String termsPrivacyPolicyUI = 'terms_privacy_policy_screen';
+  static const String startingReferFriendUI = 'starting_refer_friend_screen';
+  static const String referFriendInviteLinkUI = 'refer_friend_invite_link_screen';
+  static const String inviteFriendStatusUI = 'invite_friend_status_screen';
+  static const String appHomeScreenUI = 'app_home_page_screen';
 }
