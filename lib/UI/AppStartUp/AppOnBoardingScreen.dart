@@ -5,7 +5,7 @@ import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/AppOnBoardingModel/AppOnBoardingModel.dart';
 import 'package:turbo_credit/UI/Auth/Signup/SignUp.dart';
-import 'package:turbo_credit/Utils/Constant/AssetContants.dart';
+import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
@@ -34,7 +34,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
-                image: DecorationImage(fit: BoxFit.cover, image: AssetImage(AssetConstant.onBoardingBG))),
+                image: DecorationImage(fit: BoxFit.cover, image: AssetImage(AssetsImages.onBoardingBG))),
           ),
           Column(
             children: [
@@ -107,7 +107,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                 CustomFilledButton(
                   height: 56.sp,
                   disableButton: false,
-                  imageButtonIcon: SvgPicture.asset(AssetConstant.arrowIcon),
+                  imageButtonIcon: SvgPicture.asset(AssetsImages.arrowIcon),
                   title: _currentIndex + 1 != appOnBoardingData.length ? "Next" : "Get started",
                   onPressed: () {
                     if (_currentIndex + 1 != appOnBoardingData.length) {

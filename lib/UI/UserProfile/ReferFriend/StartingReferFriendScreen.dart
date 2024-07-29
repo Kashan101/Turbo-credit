@@ -4,7 +4,7 @@ import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
-import 'package:turbo_credit/Utils/Constant/AssetContants.dart';
+import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
@@ -30,7 +30,7 @@ class StartingReferFriendScreen extends StatelessWidget {
             Expanded(
                 child: Column(
               children: [
-                Image.asset(AssetConstant.onBoardingImage1),
+                Image.asset(AssetsImages.onBoardingImage1),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

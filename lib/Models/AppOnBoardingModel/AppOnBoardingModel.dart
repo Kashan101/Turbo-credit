@@ -1,4 +1,4 @@
-import 'package:turbo_credit/Utils/Constant/AssetContants.dart';
+import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 
 class AppOnBoardingModel {
   String? title;
@@ -13,15 +13,15 @@ List<AppOnBoardingModel> appOnBoardingData = [
       title: "Welcome to Turbo Credit",
       description:
           "Welcome to turbo credit. It’s an financial app that will help you",
-      image: AssetConstant.onBoardingImage1),
+      image: AssetsImages.onBoardingImage1),
   AppOnBoardingModel(
       title: "Do It All In One App",
       description:
           "Pay your electricity bill, home rent bill, airline ticket bill, etc.",
-      image: AssetConstant.onBoardingImage2),
+      image: AssetsImages.onBoardingImage2),
   AppOnBoardingModel(
       title: "Your Security Is Our Priority",
       description:
           "Welcome to turbo credit. It’s an financial app that will help you",
-      image: AssetConstant.onBoardingImage3),
+      image: AssetsImages.onBoardingImage3),
 ];

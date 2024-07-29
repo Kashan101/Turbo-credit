@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:turbo_credit/UI/AppStartUp/AppOnBoardingScreen.dart';
-import 'package:turbo_credit/Utils/Constant/AssetContants.dart';
+import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -33,9 +32,9 @@ class _SplashScreenState extends State<SplashScreen> {
               image: DecorationImage(
                   fit: BoxFit.cover,
                   image: AssetImage(
-                    AssetConstant.splashBG,
+                    AssetsImages.splashBG,
                   ))),
-          child: Image.asset(AssetConstant.turboCreditLogo),
+          child: Image.asset(AssetsImages.turboCreditLogo),
         ));
   }
 }

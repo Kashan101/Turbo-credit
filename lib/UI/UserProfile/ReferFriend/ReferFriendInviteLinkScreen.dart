@@ -6,7 +6,7 @@ import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomTextField.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
-import 'package:turbo_credit/Utils/Constant/AssetContants.dart';
+import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
@@ -52,7 +52,7 @@ class _ReferFriendInviteLinkScreenState extends State<ReferFriendInviteLinkScree
                       onTap: () => Navigator.of(context).pop(),
                     ),
                   ),
-                  Image.asset(AssetConstant.moreCoinsImage)
+                  Image.asset(AssetsImages.moreCoinsImage)
                 ],
               ),
             )),

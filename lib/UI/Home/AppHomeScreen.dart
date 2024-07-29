@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
+import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/AppHomeModel/HomeBottomButtonModel.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
+import 'package:turbo_credit/UI/Home/Widgets/HomeCreditScore.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
+import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'Widgets/HomeBottomNavigation.dart';
+import 'Widgets/HomeHeader.dart';
 
 class AppHomeScreen extends StatefulWidget {
   const AppHomeScreen({super.key});
@@ -24,66 +28,196 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
       body: Consumer<HomeProvider>(builder: (context, homeProvider, _) {
         return Stack(
           children: [
-            Container(
-              decoration: appHeaderDecorationSetting(radius: 0),
-            ),
+            HomeHeader(),
             Container(
               decoration: appBackgroundDecorationSetting(
                   borderRadius:
                       BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
               margin: EdgeInsets.only(top: 220.sp),
               child: Column(children: [
-                Expanded(child: SizedBox()),
-                Container(
-                  height: 70.sp,
-                  width: double.infinity,
-                  margin: EdgeInsets.symmetric(vertical: 8.sp, horizontal: 60.sp),
-                  padding: EdgeInsets.all(8.sp),
-                  decoration: appHeaderDecorationSetting(
-                      borderRadius: BorderRadius.all(Radius.circular(50.sp)),
-                      gradientColors: [
-                        ColorConstants.gradientFirstColor,
-                        ColorConstants.gradientSecondColor,
-                      ]),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(homeBottomButtonData.length, (index) {
-                      var data = homeBottomButtonData[index];
-                      return InkWell(
-                        onTap: () {
-                          homeProvider.setPageNumber(index);
-                        },
-                        child: Container(
-                          height: homeProvider.currentSelectPage == index ? 50.sp : null,
-                          width: homeProvider.currentSelectPage == index ? 50.sp : null,
-                          decoration: homeProvider.currentSelectPage == index
-                              ? BoxDecoration(color: ColorConstants.whiteColor, shape: BoxShape.circle)
-                              : BoxDecoration(),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius:
+                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          HomeCreditScore(),
+                          Container(
+                            height: 138.sp,
+                            width: double.infinity,
+                            alignment: Alignment.center,
+                            padding: EdgeInsets.all(15.sp),
+                            margin: EdgeInsets.all(15.sp),
+                            decoration: BoxDecoration(
+                              color: ColorConstants.appPrimaryColor,
+                              borderRadius: BorderRadius.all(Radius.circular(16.sp)),
+                            ),
+                            child: Row(
+                              children: [
+                                Image.asset(
+                                  AssetsImages.moneyBagImage,
+                                  height: double.infinity,
+                                  width: 120.sp,
+                                ),
+                                SizedBox(
+                                  width: 10.sp,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text('Unlimited time offer',
+                                          style: AppTextStyle()
+                                              .regularText()
+                                              .copyWith(color: ColorConstants.greyColor, fontSize: 12.sp)),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(vertical: 8.sp),
+                                        child: Text('Get \$25 when you refer a friend',
+                                            style: AppTextStyle().mediumText().copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                color: ColorConstants.whiteColor)),
+                                      ),
+                                      Align(
+                                        alignment: Alignment.bottomRight,
+                                        child: Icon(
+                                          AppIcons.keyboardArrowForward,
+                                          color: ColorConstants.whiteColor,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Stack(
                             children: [
-                              Icon(
-                                data.iconData,
-                                color: homeProvider.currentSelectPage == index
-                                    ? ColorConstants.appPrimaryColor
-                                    : ColorConstants.whiteColor,
-                                size: 24.sp,
+                              Container(
+                                padding: EdgeInsets.only(left: 20.sp, top: 30.sp, bottom: 10.sp),
+                                margin: EdgeInsets.only(left: 15.sp, top: 28.sp),
+                                decoration: BoxDecoration(
+                                  color: ColorConstants.whiteColor,
+                                  borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(16.sp), bottomLeft: Radius.circular(16.sp)),
+                                  boxShadow: <BoxShadow>[
+                                    BoxShadow(
+                                        color: ColorConstants.blackColor.withOpacity(0.6),
+                                        spreadRadius: 0.5,
+                                        blurRadius: 4.0,
+                                        offset: Offset(0.0, 0.8))
+                                  ],
+                                ),
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    children: List.generate(homeLocData.length, (index) {
+                                      var locData = homeLocData[index];
+                                      return Row(
+                                        children: [
+                                          SizedBox(
+                                            height: 214.sp,
+                                            width: 150.sp,
+                                            child: Stack(
+                                              children: [
+                                                Align(
+                                                  alignment: Alignment.centerRight,
+                                                  child: Container(
+                                                    margin: EdgeInsets.only(right: 12.sp),
+                                                    padding: EdgeInsets.all(12.sp),
+                                                    decoration: BoxDecoration(
+                                                      color: index.isEven
+                                                          ? ColorConstants.appPrimaryColor
+                                                          : ColorConstants.gradientSecondColor,
+                                                      borderRadius: BorderRadius.all(Radius.circular(30.sp)),
+                                                    ),
+                                                    height: 204.sp,
+                                                    width: 135.sp,
+                                                    child: Column(
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      children: [
+                                                        Expanded(
+                                                            child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: [
+                                                            Text(locData.title!,
+                                                                style: AppTextStyle().boldText().copyWith(
+                                                                    color: ColorConstants.whiteColor,
+                                                                    fontSize: 30.sp)),
+                                                            Text(locData.description!,
+                                                                style: AppTextStyle().regularText().copyWith(
+                                                                    color: ColorConstants.whiteColor,
+                                                                    fontSize: 12.sp,
+                                                                    height: 0.1)),
+                                                          ],
+                                                        )),
+                                                        Expanded(
+                                                            child: Align(
+                                                          alignment: Alignment.bottomRight,
+                                                          child: CustomCircleIconButton(
+                                                            icon: AppIcons.lock,
+                                                            iconColor: ColorConstants.appPrimaryColor,
+                                                            iconSize: 18.sp,
+                                                            height: 30.sp,
+                                                            width: 30.sp,
+                                                          ),
+                                                        )),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                                Align(
+                                                  alignment: Alignment.bottomLeft,
+                                                  child: CustomCircleIconButton(
+                                                    padding: EdgeInsets.all(5.sp),
+                                                    iconImage: Image.asset(locData.image!),
+                                                    height: 84.sp,
+                                                    width: 84.sp,
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                          index + 1 == homeLocData.length
+                                              ? CustomCircleIconButton(
+                                                  icon: AppIcons.arrowForward,
+                                                  margin: EdgeInsets.symmetric(horizontal: 8.sp),
+                                                  boxColor: ColorConstants.appPrimaryColor,
+                                                  iconColor: ColorConstants.whiteColor,
+                                                  iconSize: 18.sp,
+                                                  height: 30.sp,
+                                                  width: 30.sp,
+                                                )
+                                              : SizedBox(),
+                                        ],
+                                      );
+                                    }),
+                                  ),
+                                ),
                               ),
-                              homeProvider.currentSelectPage != index
-                                  ? Text(
-                                      data.title!,
-                                      style: AppTextStyle()
-                                          .regularText()
-                                          .copyWith(color: ColorConstants.whiteColor, fontSize: 12.sp),
-                                    )
-                                  : SizedBox(),
+                              Align(
+                                alignment: Alignment.bottomCenter,
+                                child: CustomCircleIconButton(
+                                  height: 58.sp,
+                                  width: 58.sp,
+                                  boxColor: ColorConstants.appPrimaryColor,
+                                  icon: AppIcons.lock,
+                                  iconSize: 30.sp,
+                                  iconColor: ColorConstants.whiteColor,
+                                ),
+                              ),
                             ],
                           ),
-                        ),
-                      );
-                    }),
+                          SizedBox(
+                            height: 30.sp,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
+                HomeBottomNavigation()
               ]),
             ),
           ],

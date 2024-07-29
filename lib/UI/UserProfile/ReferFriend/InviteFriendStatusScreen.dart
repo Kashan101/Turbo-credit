@@ -4,7 +4,7 @@ import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
-import 'package:turbo_credit/Utils/Constant/AssetContants.dart';
+import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 import 'WidgetsInviteFriendStatus/InviteFriendStatusStep1.dart';
@@ -86,7 +86,7 @@ class _InviteFriendStatusScreenState extends State<InviteFriendStatusScreen>
                               ],
                             )
                           : SizedBox(),
-                      tabIndex == 0 ? Image.asset(AssetConstant.coinImage) : SizedBox()
+                      tabIndex == 0 ? Image.asset(AssetsImages.coinImage) : SizedBox()
                     ],
                   ),
                 ),
@@ -94,7 +94,7 @@ class _InviteFriendStatusScreenState extends State<InviteFriendStatusScreen>
                     ? Align(
                         alignment: Alignment.bottomCenter,
                         child: Image.asset(
-                          AssetConstant.moneyBagImage,
+                          AssetsImages.moneyBagImage,
                           height: 220.sp,
                           width: double.infinity,
                         ))

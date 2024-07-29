@@ -45,6 +45,10 @@ dependencies:
   email_validator:
   provider:
   syncfusion_flutter_pdfviewer: ^26.2.4
+  cached_network_image:
+  shimmer:
+  gauge_indicator: ^0.4.3
+  expansion_widget: ^0.1.0
 
 
 
