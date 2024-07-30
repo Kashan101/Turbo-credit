@@ -76,8 +76,7 @@ class _CameraScreenState extends State<CameraScreen> {
                   _buildBackButton(Icon(Icons.arrow_back_sharp)),
                   Text(
                     'Take a front Picture of your ID',
-                    style: TextStyle(
-                        fontSize: 16, color: ColorConstants.gradientFirstColor),
+                    style: TextStyle(fontSize: 16, color: ColorConstants.blueColor1),
                   ),
                   SizedBox()
                 ],
@@ -123,7 +122,7 @@ class _CameraScreenState extends State<CameraScreen> {
                                 padding: EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(20),
-                                  color: ColorConstants.gradientFirstColor,
+                                  color: ColorConstants.blueColor1,
                                 ),
                                 child: Icon(
                                   Icons.camera_alt_outlined,
@@ -162,10 +161,7 @@ class _CameraScreenState extends State<CameraScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           gradient: LinearGradient(
-            colors: [
-              ColorConstants.gradientFirstColor,
-              ColorConstants.gradientSecondColor
-            ],
+            colors: [ColorConstants.blueColor1, ColorConstants.pinkColor],
           ),
         ),
         child: Center(

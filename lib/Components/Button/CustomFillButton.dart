@@ -7,13 +7,7 @@ class CustomFilledButton extends StatelessWidget {
   final String? title;
   final Gradient? buttonGradients;
   BorderRadiusGeometry? borderRadius;
-  final double? width,
-      height,
-      btnRadius,
-      textColorOpacity,
-      fontSize,
-      buttonIconSize,
-      borderWidth;
+  final double? width, height, btnRadius, textColorOpacity, fontSize, buttonIconSize, borderWidth;
   final Color? textColor, buttonIconColor, btnColor, borderColor;
   final VoidCallback? onPressed;
   final bool isTitleUpperCase, disableButton;
@@ -62,21 +56,17 @@ class CustomFilledButton extends StatelessWidget {
       decoration: BoxDecoration(
           color: btnColor ?? null,
           borderRadius: borderRadius ?? BorderRadius.circular(btnRadius!.sp),
-          gradient: disableButton
-              ? null
-              : buttonGradients ?? ColorConstants.buttonGradient),
+          gradient: disableButton ? null : buttonGradients ?? ColorConstants.buttonGradient),
       child: buttonIcon == null && imageButtonIcon == null
           ? ElevatedButton(
               style: ElevatedButton.styleFrom(
                 alignment: Alignment.center,
                 backgroundColor: Colors.transparent,
                 shadowColor: Colors.transparent,
-                side: BorderSide(
-                    color: borderColor ?? ColorConstants.transparent),
+                side: BorderSide(color: borderColor ?? ColorConstants.transparent),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius:
-                        borderRadius ?? BorderRadius.circular(btnRadius!.sp)),
+                    borderRadius: borderRadius ?? BorderRadius.circular(btnRadius!.sp)),
                 minimumSize: Size(width ?? double.infinity, height ?? 44.sp),
               ),
               onPressed: onPressed ?? null,
@@ -89,9 +79,8 @@ class CustomFilledButton extends StatelessWidget {
                     TextStyle(
                         height: 1.25,
                         fontFamily: fontFamily ?? engMedium,
-                        color: disableButton
-                            ? ColorConstants.greyColor
-                            : textColor ?? ColorConstants.whiteColor,
+                        color:
+                            disableButton ? ColorConstants.greyColor : textColor ?? ColorConstants.whiteColor,
                         fontSize: fontSize ?? 15.sp,
                         fontWeight: fontWeight ?? FontWeight.w500),
               ),
@@ -100,13 +89,10 @@ class CustomFilledButton extends StatelessWidget {
               iconAlignment: iconAlignment ?? IconAlignment.end,
               style: ElevatedButton.styleFrom(
                 backgroundColor: btnColor ?? ColorConstants.transparent,
-                side: BorderSide(
-                    color: borderColor ?? ColorConstants.transparent,
-                    width: borderWidth ?? 2),
+                side: BorderSide(color: borderColor ?? ColorConstants.transparent, width: borderWidth ?? 2),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius:
-                        borderRadius ?? BorderRadius.circular(btnRadius!.sp)),
+                    borderRadius: borderRadius ?? BorderRadius.circular(btnRadius!.sp)),
                 minimumSize: Size(width ?? double.infinity, height ?? 44.h),
               ),
               onPressed: onPressed ?? () {},
@@ -116,18 +102,21 @@ class CustomFilledButton extends StatelessWidget {
                     color: buttonIconColor,
                     size: buttonIconSize,
                   ),
-              label: Text(
-                title!,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-                style: style ??
-                    TextStyle(
-                        height: 1.25,
-                        fontFamily: fontFamily ?? engMedium,
-                        color: textColor ?? ColorConstants.whiteColor,
-                        fontSize: fontSize ?? 16.sp,
-                        fontWeight: fontWeight ?? FontWeight.w500),
+              label: Padding(
+                padding: EdgeInsets.only(left: 15.sp),
+                child: Text(
+                  title!,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: style ??
+                      TextStyle(
+                          height: 1.25,
+                          fontFamily: fontFamily ?? engMedium,
+                          color: textColor ?? ColorConstants.whiteColor,
+                          fontSize: fontSize ?? 16.sp,
+                          fontWeight: fontWeight ?? FontWeight.w500),
+                ),
               ),
             ),
     );

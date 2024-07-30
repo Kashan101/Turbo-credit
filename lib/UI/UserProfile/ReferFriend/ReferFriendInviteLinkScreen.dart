@@ -91,7 +91,7 @@ class _ReferFriendInviteLinkScreenState extends State<ReferFriendInviteLinkScree
                     suffixWidget: Icon(
                       AppIcons.copy,
                       size: 24.sp,
-                      color: ColorConstants.gradientFirstColor,
+                      color: ColorConstants.blueColor1,
                     ),
                   ),
                   SizedBox(),

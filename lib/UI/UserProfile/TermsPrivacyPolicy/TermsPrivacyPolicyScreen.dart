@@ -83,7 +83,7 @@ class TermsPrivacyPolicyScreen extends StatelessWidget {
                   CustomCircleIconButton(
                     userCard: true,
                     icon: AppIcons.keyboardArrowForward,
-                    boxColor: ColorConstants.gradientFirstColor,
+                    boxColor: ColorConstants.blueColor1,
                     iconColor: ColorConstants.whiteColor,
                     onTap: () {
                       print(appPolicyAndSettingProvider.pdfViewerController.pageCount);

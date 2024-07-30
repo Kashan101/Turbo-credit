@@ -19,12 +19,12 @@ class HomeCreditScore extends StatelessWidget {
         initiallyExpanded: false,
         titleBuilder: (double animationValue, _, bool isExpaned, toogleFunction) {
           return SizedBox(
-            height: isExpaned ? 378.sp : 70.sp,
+            height: isExpaned ? 300.sp : 70.sp,
             width: double.infinity,
             child: Stack(
               children: [
                 Container(
-                  height: isExpaned ? 363.sp : 55.sp,
+                  height: isExpaned ? 286.sp : 55.sp,
                   width: double.infinity,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
@@ -106,19 +106,14 @@ class _ExpandedCreditScoreState extends State<ExpandedCreditScore> {
                             max: 100,
                             degrees: 180,
                             style: GaugeAxisStyle(
-                                thickness: 20,
+                                thickness: 12,
                                 background: ColorConstants.whiteColor,
-                                segmentSpacing: 8,
+                                segmentSpacing: 5,
                                 cornerRadius: Radius.circular(80)),
                             pointer: GaugePointer.circle(
-                                radius: 10,
+                                radius: 7,
                                 color: ColorConstants.whiteColor,
-                                border: GaugePointerBorder(color: ColorConstants.cyanColor, width: 8)),
-                            // pointer: GaugePointer.needle(
-                            //   size: Size(16, 100),
-                            //   borderRadius: 16,
-                            //   backgroundColor: Color(0xFF193663), width: null, height: null, color: null,
-                            // ),
+                                border: GaugePointerBorder(color: ColorConstants.cyanColor, width: 5)),
                             progressBar: GaugeProgressBar.rounded(
                               color: ColorConstants.transparent,
                             ),
@@ -153,7 +148,7 @@ class _ExpandedCreditScoreState extends State<ExpandedCreditScore> {
                         Container(
                           height: double.infinity,
                           width: double.infinity,
-                          margin: EdgeInsets.symmetric(horizontal: 45.sp) + EdgeInsets.only(top: 30.sp),
+                          margin: EdgeInsets.symmetric(horizontal: 30.sp) + EdgeInsets.only(top: 20.sp),
                           padding: EdgeInsets.symmetric(horizontal: 20.sp) + EdgeInsets.only(top: 10.sp),
                           decoration: BoxDecoration(
                               image: DecorationImage(image: AssetImage(AssetsImages.dotHalfCircleImage))),
@@ -167,12 +162,12 @@ class _ExpandedCreditScoreState extends State<ExpandedCreditScore> {
                           // ),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(top: 75.sp),
+                          padding: EdgeInsets.only(top: 50.sp),
                           child: Center(
                             child: Text('660',
                                 style: AppTextStyle()
                                     .boldText()
-                                    .copyWith(fontWeight: FontWeight.bold, fontSize: 45.sp, shadows: <Shadow>[
+                                    .copyWith(fontWeight: FontWeight.bold, fontSize: 35.sp, shadows: <Shadow>[
                                   Shadow(
                                     offset: Offset(0, 4),
                                     blurRadius: 3.0,
@@ -185,10 +180,11 @@ class _ExpandedCreditScoreState extends State<ExpandedCreditScore> {
                     ),
                   ),
                   SizedBox(
-                      height: 130.sp,
+                      height: 110.sp,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          SizedBox(),
                           Row(
                             children:
                                 List.generate(homeProvider.displayedMonthsOnCreditScore.length, (index) {

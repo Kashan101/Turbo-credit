@@ -5,7 +5,7 @@ import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 Decoration appBackgroundDecorationSetting({BorderRadiusGeometry? borderRadius}) => BoxDecoration(
       borderRadius: borderRadius,
       gradient: RadialGradient(colors: [
-        ColorConstants.gradientColor.withOpacity(0.2),
+        ColorConstants.blueColor2.withOpacity(0.2),
         Colors.white,
       ], focalRadius: 200, radius: 0.6, center: Alignment.bottomCenter),
     );
@@ -21,8 +21,8 @@ Decoration appHeaderDecorationSetting(
         end: Alignment.bottomRight,
         colors: gradientColors ??
             [
-              ColorConstants.gradientSecondColor,
-              ColorConstants.gradientFirstColor,
+              ColorConstants.pinkColor,
+              ColorConstants.blueColor1,
             ],
       ),
     );

@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
-import 'package:turbo_credit/Models/AppHomeModel/HomeBottomButtonModel.dart';
+import 'package:turbo_credit/Models/AppHomeModel/HomeModel.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
@@ -20,8 +20,8 @@ class HomeBottomNavigation extends StatelessWidget {
         decoration: appHeaderDecorationSetting(
             borderRadius: BorderRadius.all(Radius.circular(50.sp)),
             gradientColors: [
-              ColorConstants.gradientFirstColor,
-              ColorConstants.gradientSecondColor,
+              ColorConstants.blueColor1,
+              ColorConstants.pinkColor,
             ]),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -29,7 +29,7 @@ class HomeBottomNavigation extends StatelessWidget {
             var data = homeBottomButtonData[index];
             return InkWell(
               onTap: () {
-                homeProvider.setPageNumber(index);
+                homeProvider.setPageNumber(context, index);
               },
               child: Container(
                 height: homeProvider.currentSelectPage == index ? 50.sp : null,

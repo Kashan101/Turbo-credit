@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class HomeProvider extends ChangeNotifier {
   int currentSelectPage = 0;
   List<String> displayedMonthsOnCreditScore = [];
   int? currentMonthIndex;
 
-  setPageNumber(int pageNumber) {
-    currentSelectPage = pageNumber;
+  bool showMoreLocList = false;
+
+  setShowMoreLocList(bool value) {
+    showMoreLocList = value;
+    notifyListeners();
+  }
+
+  setPageNumber(BuildContext context, int pageNumber) {
+    // currentSelectPage = pageNumber;
+    if (pageNumber == 1) {
+      Navigator.of(context).pushNamed(RouteConstant.chartAnalyzeScreenUI);
+    }
     notifyListeners();
   }
 

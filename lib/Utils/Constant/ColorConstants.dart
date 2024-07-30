@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 class ColorConstants {
   static Color appPrimaryColor = Color(0xff5927CC);
   static Color transparent = Colors.transparent;
-  static Color gradientFirstColor = Color(0xff5E21EE);
-  static Color gradientColor = Color(0xff5B1DEE);
-  static Color gradientSecondColor = Color(0xffC84DAC);
-  static Color gradientFirstLightBlueColor = Color(0xff5E21EE);
-  static Color gradientSecondDarkBlueColor = Color(0xff00A4D5CC);
+  static Color blueColor1 = Color(0xff5E21EE);
+  static Color blueColor2 = Color(0xff5B1DEE);
+  static Color blueColor3 = Color(0xff502394);
+  static Color blueColor4 = Color(0xff5E21EE);
+  static Color blueColor5 = Color(0xff00A4D5CC);
+  static Color pinkColor = Color(0xffC84DAC);
   static Color iconColor = Color(0xff8924E2);
   static Color fieldColor = Color(0xffE8E8E8);
   static Color hintColor = Color(0xff888888);
@@ -18,6 +19,5 @@ class ColorConstants {
   static Color redColor = Colors.red;
   static Color headingBlackColor = Color(0xff010101);
 
-  static Gradient? buttonGradient =
-      LinearGradient(colors: [gradientFirstColor, gradientSecondColor]);
+  static Gradient? buttonGradient = LinearGradient(colors: [blueColor1, pinkColor]);
 }

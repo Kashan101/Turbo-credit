@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
-import 'package:turbo_credit/Models/AppHomeModel/HomeBottomButtonModel.dart';
+import 'package:turbo_credit/Models/AppHomeModel/HomeModel.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/UI/Home/Widgets/HomeCreditScore.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
@@ -95,6 +95,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                           Stack(
                             children: [
                               Container(
+                                width: double.infinity,
                                 padding: EdgeInsets.only(left: 20.sp, top: 30.sp, bottom: 10.sp),
                                 margin: EdgeInsets.only(left: 15.sp, top: 28.sp),
                                 decoration: BoxDecoration(
@@ -112,28 +113,45 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                 child: SingleChildScrollView(
                                   scrollDirection: Axis.horizontal,
                                   child: Row(
-                                    children: List.generate(homeLocData.length, (index) {
+                                    children: List.generate(
+                                        homeLocData.length > 2
+                                            ? homeProvider.showMoreLocList
+                                                ? homeLocData.length
+                                                : 2
+                                            : 0, (index) {
                                       var locData = homeLocData[index];
                                       return Row(
                                         children: [
                                           SizedBox(
                                             height: 214.sp,
-                                            width: 150.sp,
+                                            width: 145.sp,
                                             child: Stack(
                                               children: [
                                                 Align(
                                                   alignment: Alignment.centerRight,
                                                   child: Container(
-                                                    margin: EdgeInsets.only(right: 12.sp),
+                                                    margin: EdgeInsets.only(right: 8.sp),
                                                     padding: EdgeInsets.all(12.sp),
                                                     decoration: BoxDecoration(
-                                                      color: index.isEven
-                                                          ? ColorConstants.appPrimaryColor
-                                                          : ColorConstants.gradientSecondColor,
-                                                      borderRadius: BorderRadius.all(Radius.circular(30.sp)),
+                                                      color: index == 2
+                                                          ? ColorConstants.blueColor3
+                                                          : index.isEven
+                                                              ? ColorConstants.appPrimaryColor
+                                                              : ColorConstants.pinkColor,
+                                                      gradient: index == 3
+                                                          ? LinearGradient(
+                                                              begin: Alignment.topLeft,
+                                                              end: Alignment.bottomRight,
+                                                              colors: [
+                                                                  ColorConstants.blueColor3,
+                                                                  ColorConstants.pinkColor,
+                                                                  ColorConstants.cyanColor
+                                                                ])
+                                                          : null,
+                                                      borderRadius: BorderRadius.all(Radius.circular(25.sp)),
                                                     ),
                                                     height: 204.sp,
-                                                    width: 135.sp,
+                                                    width: 130.sp,
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
@@ -144,16 +162,15 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                             Text(locData.title!,
                                                                 style: AppTextStyle().boldText().copyWith(
                                                                     color: ColorConstants.whiteColor,
-                                                                    fontSize: 30.sp)),
+                                                                    fontSize: index == 3 ? 18.sp : 30.sp)),
                                                             Text(locData.description!,
                                                                 style: AppTextStyle().regularText().copyWith(
-                                                                    color: ColorConstants.whiteColor,
-                                                                    fontSize: 12.sp,
-                                                                    height: 0.1)),
+                                                                      color: ColorConstants.whiteColor,
+                                                                      fontSize: index == 3 ? 8.sp : 12.sp,
+                                                                    )),
                                                           ],
                                                         )),
-                                                        Expanded(
-                                                            child: Align(
+                                                        Align(
                                                           alignment: Alignment.bottomRight,
                                                           child: CustomCircleIconButton(
                                                             icon: AppIcons.lock,
@@ -162,7 +179,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                             height: 30.sp,
                                                             width: 30.sp,
                                                           ),
-                                                        )),
+                                                        ),
                                                       ],
                                                     ),
                                                   ),
@@ -170,24 +187,32 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                 Align(
                                                   alignment: Alignment.bottomLeft,
                                                   child: CustomCircleIconButton(
-                                                    padding: EdgeInsets.all(5.sp),
+                                                    padding: EdgeInsets.all(3.sp),
                                                     iconImage: Image.asset(locData.image!),
-                                                    height: 84.sp,
-                                                    width: 84.sp,
+                                                    height: 70.sp,
+                                                    width: 70.sp,
                                                   ),
                                                 )
                                               ],
                                             ),
                                           ),
-                                          index + 1 == homeLocData.length
+                                          (homeLocData.length > 2
+                                                      ? homeProvider.showMoreLocList
+                                                          ? false
+                                                          : true
+                                                      : false) &&
+                                                  index + 1 == 2
                                               ? CustomCircleIconButton(
                                                   icon: AppIcons.arrowForward,
-                                                  margin: EdgeInsets.symmetric(horizontal: 8.sp),
+                                                  // margin: EdgeInsets.symmetric(horizontal: 8.sp),
                                                   boxColor: ColorConstants.appPrimaryColor,
                                                   iconColor: ColorConstants.whiteColor,
                                                   iconSize: 18.sp,
                                                   height: 30.sp,
                                                   width: 30.sp,
+                                                  onTap: () {
+                                                    homeProvider.setShowMoreLocList(true);
+                                                  },
                                                 )
                                               : SizedBox(),
                                         ],

@@ -11,4 +11,5 @@ class RouteConstant {
   static const String referFriendInviteLinkUI = 'refer_friend_invite_link_screen';
   static const String inviteFriendStatusUI = 'invite_friend_status_screen';
   static const String appHomeScreenUI = 'app_home_page_screen';
+  static const String chartAnalyzeScreenUI = 'chart_analyze_screen';
 }
