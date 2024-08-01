@@ -10,6 +10,10 @@ class CustomCircleIconButton extends StatelessWidget {
   EdgeInsetsGeometry? padding, margin;
   IconData? icon;
   bool? userCard;
+  BoxShape? boxShape;
+  BoxBorder? boxBorder;
+  BorderRadiusGeometry? borderRadius;
+  ShapeBorder? cardShapeBorder;
   void Function()? onTap;
 
   CustomCircleIconButton(
@@ -20,6 +24,10 @@ class CustomCircleIconButton extends StatelessWidget {
       this.iconImage,
       this.padding,
       this.margin,
+      this.cardShapeBorder,
+      this.borderRadius,
+      this.boxBorder,
+      this.boxShape,
       this.userCard = false,
       this.boxGradientColors,
       this.iconSize,
@@ -41,17 +49,19 @@ class CustomCircleIconButton extends StatelessWidget {
               child: Card(
                 elevation: 8,
                 shadowColor: ColorConstants.blackColor.withOpacity(0.5),
-                color: boxColor??ColorConstants.whiteColor.withOpacity(0.7),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(100.0)),
-                child: Center(
-                  child: iconImage ??
-                      Icon(
-                        icon,
-                        size: iconSize ?? 24.sp,
-                        weight: 1,
-                        color: iconColor ?? ColorConstants.blackColor,
-                      ),
+                color: boxColor ?? ColorConstants.whiteColor.withOpacity(0.7),
+                shape: cardShapeBorder ?? RoundedRectangleBorder(borderRadius: BorderRadius.circular(100.0)),
+                child: Padding(
+                  padding: padding ?? EdgeInsets.zero,
+                  child: Center(
+                    child: iconImage ??
+                        Icon(
+                          icon,
+                          size: iconSize ?? 24.sp,
+                          weight: 1,
+                          color: iconColor ?? ColorConstants.blackColor,
+                        ),
+                  ),
                 ),
               ),
             )
@@ -63,7 +73,9 @@ class CustomCircleIconButton extends StatelessWidget {
               decoration: BoxDecoration(
                 color: boxColor ?? ColorConstants.whiteColor,
                 gradient: boxGradientColors,
-                shape: BoxShape.circle,
+                shape: boxShape ?? BoxShape.circle,
+                border: boxBorder,
+                borderRadius: borderRadius,
                 boxShadow: [
                   BoxShadow(
                     color: boxShadowColor ?? ColorConstants.transparent,

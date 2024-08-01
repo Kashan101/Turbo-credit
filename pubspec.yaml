@@ -50,6 +50,9 @@ dependencies:
   gauge_indicator: ^0.4.3
   expansion_widget: ^0.1.0
   dots_indicator: ^3.0.0
+  dio:
+  shared_preferences:
+  another_flushbar: ^1.12.30
 
 
 

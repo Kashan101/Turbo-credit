@@ -22,4 +22,14 @@ class AssetsImages {
   static const String dotHalfCircleImage = 'assets/images/dotHalfCircle.png';
   static const String arrowIcon = 'assets/icons/arrowIcon.svg';
   static const String noImageIcon = 'assets/icons/no_image.png';
+  static const String cameraIcon = 'assets/icons/camera.png';
+  static const String addPersonIcon = 'assets/icons/addPerson.png';
+  static const String cardIcon = 'assets/icons/card.png';
+  static const String personIcon = 'assets/icons/person.png';
+  static const String lockIcon = 'assets/icons/lock.png';
+  static const String logoutIcon = 'assets/icons/logout.png';
+  static const String messageQuestionIcon = 'assets/icons/message-question.png';
+  static const String notificationIcon = 'assets/icons/notification.png';
+  static const String securityIcon = 'assets/icons/security.png';
+  static const String toggleOffCircleIcon = 'assets/icons/toggle-off-circle.png';
 }

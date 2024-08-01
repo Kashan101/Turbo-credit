@@ -6,7 +6,7 @@ Decoration appBackgroundDecorationSetting({BorderRadiusGeometry? borderRadius}) 
       borderRadius: borderRadius,
       gradient: RadialGradient(colors: [
         ColorConstants.blueColor2.withOpacity(0.2),
-        Colors.white,
+        ColorConstants.whiteColor,
       ], focalRadius: 200, radius: 0.6, center: Alignment.bottomCenter),
     );
 
