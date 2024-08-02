@@ -55,6 +55,9 @@ dependencies:
   dio:
   shared_preferences:
   another_flushbar: ^1.12.30
+  dropdown_search:
+  file_picker:
+  image_picker:
 
 
 

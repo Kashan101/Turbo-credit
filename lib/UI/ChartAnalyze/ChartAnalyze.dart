@@ -55,13 +55,15 @@ class ChartAnalyzeScreen extends StatelessWidget {
                     children: [
                       Align(
                         child: Container(
-                          width: 80.sp,
+                          width: 100.sp,
                           child: CustomDropDownButton(
                             itemsList: [
-                              'english',
-                              'arabic',
+                              'October',
+                              'November',
+                              'December',
+                              'January',
                             ],
-                            selectedText: "english",
+                            selectedText: "December",
                             onChanged: (String? value) {},
                           ),
                         ),

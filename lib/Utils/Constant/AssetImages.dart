@@ -21,6 +21,9 @@ class AssetsImages {
   static const String moneyBagImage = 'assets/images/moneyBag.png';
   static const String deepHalfCircleImage = 'assets/images/deepHalfCircle.png';
   static const String dotHalfCircleImage = 'assets/images/dotHalfCircle.png';
+  static const String bankCardVectorImage = 'assets/images/bankCardVector.png';
+  static const String compassImage = 'assets/images/compass.png';
+  static const String documentVectorImage = 'assets/images/documentVector.png';
   static const String arrowIcon = 'assets/icons/arrowIcon.svg';
   static const String noImageIcon = 'assets/icons/no_image.png';
   static const String cameraIcon = 'assets/icons/camera.png';
@@ -33,4 +36,6 @@ class AssetsImages {
   static const String notificationIcon = 'assets/icons/notification.png';
   static const String securityIcon = 'assets/icons/security.png';
   static const String toggleOffCircleIcon = 'assets/icons/toggle-off-circle.png';
+  static const String calenderIcon = 'assets/icons/calender.png';
+  static const String outlineCameraIcon = 'assets/icons/outlineCamera.png';
 }

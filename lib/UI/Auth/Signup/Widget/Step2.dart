@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:turbo_credit/Components/Calender/SelectDate.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomTextField.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class Step2 extends StatefulWidget {
   @override
@@ -30,20 +32,6 @@ class _Step2State extends State<Step2> {
     _zipCodeController.dispose();
     _dobController.dispose();
     super.dispose();
-  }
-
-  Future<void> _selectDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(DateTime.now().year - 100, 1),
-      lastDate: DateTime.now(),
-    );
-    if (picked != null) {
-      setState(() {
-        _dobController.text = "${picked.day}/${picked.month}/${picked.year}";
-      });
-    }
   }
 
   @override
@@ -108,7 +96,13 @@ class _Step2State extends State<Step2> {
             hintText: 'DD/MM/YYYY',
             controller: _dobController,
             readOnly: true,
-            onTap: () => _selectDate(context),
+            onTap: () {
+              SelectDateCalender().selectDateCalender(context, (value) {
+                setState(() {
+                  _dobController.text = HelperFunction().changeDateTimeFormat("dd/MM/yyyy", "$value");
+                });
+              });
+            },
             inputType: TextInputType.text,
           ),
         ],

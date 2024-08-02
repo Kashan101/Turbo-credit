@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
+import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentBody.dart';
+import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
+import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
+
+class LocRentPaymentScreen extends StatelessWidget {
+  const LocRentPaymentScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: ColorConstants.whiteColor,
+      body: Column(
+        children: [
+          Container(
+            height: 100.sp,
+            width: double.infinity,
+            padding: EdgeInsets.only(bottom: 15.sp) + EdgeInsets.symmetric(horizontal: 15.sp),
+            decoration: BoxDecoration(
+              color: ColorConstants.whiteColor,
+              boxShadow: <BoxShadow>[
+                BoxShadow(color: ColorConstants.fieldColor, blurRadius: 1.0, offset: Offset(0.0, 0.1))
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                CustomCircleIconButton(
+                  userCard: true,
+                  icon: AppIcons.keyboardArrowBack,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      "LOC",
+                      style: AppTextStyle().boldText(),
+                    ),
+                    Text(
+                      "on Rent Payment",
+                      style: AppTextStyle().mediumText().copyWith(fontSize: 14.sp),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 44.sp,
+                  width: 44.sp,
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: LocRentPaymentBody()),
+          Container(
+            height: 60.sp,
+            width: double.infinity,
+            alignment: Alignment.center,
+            color: ColorConstants.whiteColor,
+            child: CustomCircleIconButton(
+              userCard: true,
+              icon: AppIcons.keyboardArrowForward,
+              onTap: () {
+                Navigator.of(context).pushNamed(RouteConstant.locRentPaymentFormScreenUI);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

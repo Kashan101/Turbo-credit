@@ -79,7 +79,12 @@ class CustomTextFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       autovalidateMode: autoValidateMode,
-      style: TextStyle(fontSize: 15.sp, color: ColorConstants.blackColor, fontWeight: FontWeight.w400),
+      style: TextStyle(
+        fontSize: 14.sp,
+        color: ColorConstants.blackColor,
+        fontWeight: FontWeight.w400,
+        fontFamily: engRegular,
+      ),
       cursorColor: cursorColor ?? ColorConstants.appPrimaryColor,
       autofocus: autofocus,
       enabled: isEnable,
@@ -119,7 +124,7 @@ class CustomTextFormField extends StatelessWidget {
               TextStyle(
                   fontFamily: engRegular,
                   color: ColorConstants.blackColor.withOpacity(0.5),
-                  fontSize: 14.sp,
+                  fontSize: 12.sp,
                   height: 1.5),
           border: OutlineInputBorder(
               borderSide: BorderSide(color: borderColor!, width: borderWidth!),

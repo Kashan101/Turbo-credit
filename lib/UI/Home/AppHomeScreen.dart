@@ -10,6 +10,8 @@ import 'package:turbo_credit/UI/Home/Widgets/HomeCreditScore.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
+import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 import 'Widgets/HomeBottomNavigation.dart';
 import 'Widgets/HomeHeader.dart';
 
@@ -21,6 +23,13 @@ class AppHomeScreen extends StatefulWidget {
 }
 
 class _AppHomeScreenState extends State<AppHomeScreen> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    HelperFunction().setStatusBarSetting();
+  }
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -120,102 +129,113 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                 : 2
                                             : 0, (index) {
                                       var locData = homeLocData[index];
-                                      return Row(
-                                        children: [
-                                          SizedBox(
-                                            height: 214.sp,
-                                            width: 145.sp,
-                                            child: Stack(
-                                              children: [
-                                                Align(
-                                                  alignment: Alignment.centerRight,
-                                                  child: Container(
-                                                    margin: EdgeInsets.only(right: 8.sp),
-                                                    padding: EdgeInsets.all(12.sp),
-                                                    decoration: BoxDecoration(
-                                                      color: index == 2
-                                                          ? ColorConstants.blueColor3
-                                                          : index.isEven
-                                                              ? ColorConstants.appPrimaryColor
-                                                              : ColorConstants.pinkColor,
-                                                      gradient: index == 3
-                                                          ? LinearGradient(
-                                                              begin: Alignment.topLeft,
-                                                              end: Alignment.bottomRight,
-                                                              colors: [
-                                                                  ColorConstants.blueColor3,
-                                                                  ColorConstants.pinkColor,
-                                                                  ColorConstants.cyanColor
-                                                                ])
-                                                          : null,
-                                                      borderRadius: BorderRadius.all(Radius.circular(25.sp)),
-                                                    ),
-                                                    height: 204.sp,
-                                                    width: 130.sp,
-                                                    child: Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                                      children: [
-                                                        Expanded(
-                                                            child: Column(
-                                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                                          children: [
-                                                            Text(locData.title!,
-                                                                style: AppTextStyle().boldText().copyWith(
-                                                                    color: ColorConstants.whiteColor,
-                                                                    fontSize: index == 3 ? 18.sp : 30.sp)),
-                                                            Text(locData.description!,
-                                                                style: AppTextStyle().regularText().copyWith(
+                                      return InkWell(
+                                        onTap: () {
+                                          if (index == 0) {
+                                            Navigator.of(context)
+                                                .pushNamed(RouteConstant.locRentPaymentScreenUI);
+                                          }
+                                        },
+                                        child: Row(
+                                          children: [
+                                            SizedBox(
+                                              height: 214.sp,
+                                              width: 145.sp,
+                                              child: Stack(
+                                                children: [
+                                                  Align(
+                                                    alignment: Alignment.centerRight,
+                                                    child: Container(
+                                                      margin: EdgeInsets.only(right: 8.sp),
+                                                      padding: EdgeInsets.all(12.sp),
+                                                      decoration: BoxDecoration(
+                                                        color: index == 2
+                                                            ? ColorConstants.blueColor3
+                                                            : index.isEven
+                                                                ? ColorConstants.appPrimaryColor
+                                                                : ColorConstants.pinkColor,
+                                                        gradient: index == 3
+                                                            ? LinearGradient(
+                                                                begin: Alignment.topLeft,
+                                                                end: Alignment.bottomRight,
+                                                                colors: [
+                                                                    ColorConstants.blueColor3,
+                                                                    ColorConstants.pinkColor,
+                                                                    ColorConstants.cyanColor
+                                                                  ])
+                                                            : null,
+                                                        borderRadius:
+                                                            BorderRadius.all(Radius.circular(25.sp)),
+                                                      ),
+                                                      height: 204.sp,
+                                                      width: 130.sp,
+                                                      child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Expanded(
+                                                              child: Column(
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                            children: [
+                                                              Text(locData.title!,
+                                                                  style: AppTextStyle().boldText().copyWith(
                                                                       color: ColorConstants.whiteColor,
-                                                                      fontSize: index == 3 ? 8.sp : 12.sp,
-                                                                    )),
-                                                          ],
-                                                        )),
-                                                        Align(
-                                                          alignment: Alignment.bottomRight,
-                                                          child: CustomCircleIconButton(
-                                                            icon: AppIcons.lock,
-                                                            iconColor: ColorConstants.appPrimaryColor,
-                                                            iconSize: 18.sp,
-                                                            height: 30.sp,
-                                                            width: 30.sp,
+                                                                      fontSize: index == 3 ? 18.sp : 30.sp)),
+                                                              Text(locData.description!,
+                                                                  style: AppTextStyle()
+                                                                      .regularText()
+                                                                      .copyWith(
+                                                                        color: ColorConstants.whiteColor,
+                                                                        fontSize: index == 3 ? 8.sp : 12.sp,
+                                                                      )),
+                                                            ],
+                                                          )),
+                                                          Align(
+                                                            alignment: Alignment.bottomRight,
+                                                            child: CustomCircleIconButton(
+                                                              icon: AppIcons.lock,
+                                                              iconColor: ColorConstants.appPrimaryColor,
+                                                              iconSize: 18.sp,
+                                                              height: 30.sp,
+                                                              width: 30.sp,
+                                                            ),
                                                           ),
-                                                        ),
-                                                      ],
+                                                        ],
+                                                      ),
                                                     ),
                                                   ),
-                                                ),
-                                                Align(
-                                                  alignment: Alignment.bottomLeft,
-                                                  child: CustomCircleIconButton(
-                                                    padding: EdgeInsets.all(3.sp),
-                                                    iconImage: Image.asset(locData.image!),
-                                                    height: 70.sp,
-                                                    width: 70.sp,
-                                                  ),
-                                                )
-                                              ],
+                                                  Align(
+                                                    alignment: Alignment.bottomLeft,
+                                                    child: CustomCircleIconButton(
+                                                      padding: EdgeInsets.all(3.sp),
+                                                      iconImage: Image.asset(locData.image!),
+                                                      height: 70.sp,
+                                                      width: 70.sp,
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                          (homeLocData.length > 2
-                                                      ? homeProvider.showMoreLocList
-                                                          ? false
-                                                          : true
-                                                      : false) &&
-                                                  index + 1 == 2
-                                              ? CustomCircleIconButton(
-                                                  icon: AppIcons.arrowForward,
-                                                  // margin: EdgeInsets.symmetric(horizontal: 8.sp),
-                                                  boxColor: ColorConstants.appPrimaryColor,
-                                                  iconColor: ColorConstants.whiteColor,
-                                                  iconSize: 18.sp,
-                                                  height: 30.sp,
-                                                  width: 30.sp,
-                                                  onTap: () {
-                                                    homeProvider.setShowMoreLocList(true);
-                                                  },
-                                                )
-                                              : SizedBox(),
-                                        ],
+                                            (homeLocData.length > 2
+                                                        ? homeProvider.showMoreLocList
+                                                            ? false
+                                                            : true
+                                                        : false) &&
+                                                    index + 1 == 2
+                                                ? CustomCircleIconButton(
+                                                    icon: AppIcons.arrowForward,
+                                                    // margin: EdgeInsets.symmetric(horizontal: 8.sp),
+                                                    boxColor: ColorConstants.appPrimaryColor,
+                                                    iconColor: ColorConstants.whiteColor,
+                                                    iconSize: 18.sp,
+                                                    height: 30.sp,
+                                                    width: 30.sp,
+                                                    onTap: () {
+                                                      homeProvider.setShowMoreLocList(true);
+                                                    },
+                                                  )
+                                                : SizedBox(),
+                                          ],
+                                        ),
                                       );
                                     }),
                                   ),

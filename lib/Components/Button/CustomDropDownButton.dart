@@ -36,7 +36,7 @@ class CustomDropDownButton extends StatelessWidget {
         hint: Text(
           selectedText!,
           style: TextStyle(
-              fontSize: 15.sp, fontWeight: FontWeight.w700, color: ColorConstants.greyColor.withOpacity(0.6)),
+              fontSize: 12.sp, fontWeight: FontWeight.w700, color: ColorConstants.greyColor.withOpacity(0.6)),
           overflow: TextOverflow.ellipsis,
         ),
         items: itemsList
@@ -45,7 +45,7 @@ class CustomDropDownButton extends StatelessWidget {
                   child: Text(
                     item,
                     style: TextStyle(
-                        fontSize: 15.sp, fontWeight: FontWeight.w400, color: ColorConstants.blackColor),
+                        fontSize: 12.sp, fontWeight: FontWeight.w400, color: ColorConstants.blackColor),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ))
@@ -53,28 +53,28 @@ class CustomDropDownButton extends StatelessWidget {
         value: null,
         onChanged: onChanged,
         buttonStyleData: ButtonStyleData(
-          width: 40.sp,
+          width: 30.sp,
         ),
         iconStyleData: IconStyleData(
           icon: Icon(
             AppIcons.arrowDown,
             color: ColorConstants.greyColor,
           ),
-          iconSize: 20.sp,
+          iconSize: 16.sp,
           // iconEnabledColor: Colors.yellow,
           // iconDisabledColor: Colors.grey,
         ),
         dropdownStyleData: DropdownStyleData(
           width: 100.sp,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: ColorConstants.blueColor1,
-          ),
-          offset: const Offset(-20, 0),
+              borderRadius: BorderRadius.circular(12.sp),
+              color: ColorConstants.fieldColor,
+              border: Border.all(color: ColorConstants.whiteColor)),
+          offset: const Offset(0, 0),
           scrollbarTheme: ScrollbarThemeData(
             radius: const Radius.circular(40),
-            thickness: MaterialStateProperty.all<double>(6),
-            thumbVisibility: MaterialStateProperty.all<bool>(true),
+            thickness: WidgetStateProperty.all<double>(6),
+            thumbVisibility: WidgetStateProperty.all<bool>(true),
           ),
         ),
         menuItemStyleData: const MenuItemStyleData(
