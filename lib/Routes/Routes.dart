@@ -13,6 +13,7 @@ import 'package:turbo_credit/UI/UserProfile/ReferFriend/InviteFriendStatusScreen
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/ReferFriendInviteLinkScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/StartingReferFriendScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/TermsPrivacyPolicy/TermsPrivacyPolicyScreen.dart';
+import 'package:turbo_credit/UI/UserProfile/UserAccount/UserAccount.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class RouteGenerator {
@@ -21,13 +22,10 @@ class RouteGenerator {
     final routeArgs = settings.arguments;
     switch (settings.name) {
       case RouteConstant.initialRoute:
-        return PageTransition(
-            child: const SplashScreen(), type: PageTransitionType.fade, duration: animationDuration);
+        return PageTransition(child: const SplashScreen(), type: PageTransitionType.fade, duration: animationDuration);
       case RouteConstant.appOnBoardingUI:
         return PageTransition(
-            child: const AppOnBoardingScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: const AppOnBoardingScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.loginUI:
         return PageTransition(
             child: LoginScreen(
@@ -36,8 +34,7 @@ class RouteGenerator {
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       case RouteConstant.signupUI:
-        return PageTransition(
-            child: SignupScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+        return PageTransition(child: SignupScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.codeVerificationUI:
         return PageTransition(
             child: CodeVerificationScreen(
@@ -53,30 +50,25 @@ class RouteGenerator {
             child: PasswordResetScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.termsPrivacyPolicyUI:
         return PageTransition(
-            child: TermsPrivacyPolicyScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: TermsPrivacyPolicyScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.startingReferFriendUI:
         return PageTransition(
-            child: StartingReferFriendScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: StartingReferFriendScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.referFriendInviteLinkUI:
         return PageTransition(
-            child: ReferFriendInviteLinkScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: ReferFriendInviteLinkScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.inviteFriendStatusUI:
         return PageTransition(
-            child: InviteFriendStatusScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: InviteFriendStatusScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.appHomeScreenUI:
         return PageTransition(
             child: AppHomeScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.chartAnalyzeScreenUI:
         return PageTransition(
             child: ChartAnalyzeScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.userAccountScreenUI:
+        return PageTransition(
+            child: UserAccountScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       default:
         return _errorRoute();
     }

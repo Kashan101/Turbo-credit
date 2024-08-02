@@ -14,6 +14,8 @@ class AppIcons {
   static const IconData keyboardArrowForward = Icons.arrow_forward_rounded;
   static const IconData arrowDown = Icons.keyboard_arrow_down;
   static const IconData lock = Icons.lock_outline_rounded;
+  static const IconData chat = Icons.mark_unread_chat_alt_rounded;
+  static const IconData addPerson = Icons.person_add_outlined;
   static const IconData arrowUp = Icons.keyboard_arrow_up_rounded;
   static const IconData arrowBack = Icons.keyboard_arrow_left_rounded;
   static const IconData person = Icons.person;

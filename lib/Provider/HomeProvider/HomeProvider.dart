@@ -18,6 +18,9 @@ class HomeProvider extends ChangeNotifier {
     if (pageNumber == 1) {
       Navigator.of(context).pushNamed(RouteConstant.chartAnalyzeScreenUI);
     }
+    if (pageNumber == 2) {
+      Navigator.of(context).pushNamed(RouteConstant.userAccountScreenUI);
+    }
     notifyListeners();
   }
 

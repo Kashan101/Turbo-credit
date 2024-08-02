@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
-import 'package:turbo_credit/Utils/Constant/KeyConstant.dart';
+import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
 
 Widget appNetworkImage(String? url, double? width, double? height, BoxFit boxFit,
     {Color? imageColor,
@@ -36,7 +36,7 @@ Widget appNetworkImage(String? url, double? width, double? height, BoxFit boxFit
                             alignment: Alignment.center,
                             color: shimmerBackgroundColor ?? Colors.grey,
                             child: Text(
-                              KeyConstant.appName,
+                              KeysConstant.appName,
                             ),
                           ),
                         )
@@ -60,7 +60,7 @@ Widget appNetworkImage(String? url, double? width, double? height, BoxFit boxFit
                               alignment: Alignment.center,
                               color: shimmerBackgroundColor ?? Colors.grey,
                               child: Text(
-                                KeyConstant.appName,
+                                KeysConstant.appName,
                               ),
                             ),
                           )
