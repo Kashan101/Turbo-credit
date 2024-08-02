@@ -10,6 +10,7 @@ class AssetsImages {
   static const String carImage = 'assets/images/car.png';
   static const String bankImage = 'assets/images/bank.png';
   static const String homeImage = 'assets/images/home.png';
+  static const String sadImage = 'assets/images/sad.png';
   static const String personSitImage = 'assets/images/personSit.png';
   static const String moneyImage = 'assets/images/money.png';
   static const String diamondImage = 'assets/images/diamond.png';
