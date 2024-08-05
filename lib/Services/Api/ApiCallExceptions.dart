@@ -40,3 +40,7 @@ class InternalServerException extends ApiCallException {
 class ServerNotFoundException extends ApiCallException {
   ServerNotFoundException([message]) : super(message, "Server Not Found");
 }
+
+class UserAlreadyExit extends ApiCallException {
+  UserAlreadyExit([message]) : super(message, "User Already Exit");
+}

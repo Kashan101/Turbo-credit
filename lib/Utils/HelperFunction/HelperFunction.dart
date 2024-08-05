@@ -27,4 +27,23 @@ class HelperFunction {
 
     return DateFormat(format ?? 'EEEE, d MMM, yyyy').format(dateTime);
   }
+
+  String formatHHMMSS(int? seconds) {
+    if (seconds != null && seconds != 0) {
+      int hours = (seconds / 3600).truncate();
+      seconds = (seconds % 3600).truncate();
+      int minutes = (seconds / 60).truncate();
+
+      String hoursStr = (hours).toString().padLeft(2, '0');
+      String minutesStr = (minutes).toString().padLeft(2, '0');
+      String secondsStr = (seconds % 60).toString().padLeft(2, '0');
+
+      if (hours == 0) {
+        return "$minutesStr:$secondsStr";
+      }
+      return "$hoursStr:$minutesStr:$secondsStr";
+    } else {
+      return "";
+    }
+  }
 }

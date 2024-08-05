@@ -1,13 +1,22 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+import 'package:turbo_credit/Components/AppLoader/ShowLoaderLayer.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomPinPutBox.dart';
+import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
+import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
+import 'package:turbo_credit/Services/AuthServices/VerifyServices/VerifyOTPServices.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
+import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class CodeVerificationScreen extends StatefulWidget {
   var data;
@@ -20,98 +29,173 @@ class CodeVerificationScreen extends StatefulWidget {
 
 class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
   final _formKey = GlobalKey<FormState>();
-  FocusNode pinFocusNode = FocusNode();
-  final TextEditingController _pinController = TextEditingController();
+  String secondsRemaining = "";
+
+  Timer? timer;
+
+  codeResendTimer(context) {
+    int seconds = 120;
+    secondsRemaining = "";
+    timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      setState(() {
+        if (secondsRemaining != "00:01") {
+          secondsRemaining = HelperFunction().formatHHMMSS(seconds--);
+        } else {
+          timer.cancel();
+          ShowToast().showFlushBar(context, message: "OTP expired please resend again", error: true);
+        }
+      });
+    });
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => codeResendTimer(context));
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ColorConstants.whiteColor,
-      body: Form(
-        key: _formKey,
-        child: Padding(
-          padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 15.sp),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Consumer2<AuthProvider, LoadingProvider>(builder: (context, authProvider, loadingProvider, _) {
+      return Scaffold(
+        backgroundColor: ColorConstants.whiteColor,
+        body: ShowLoaderLayer(
+          startLoading: loadingProvider.isLoading,
+          child: Form(
+            key: _formKey,
+            child: Padding(
+              padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 15.sp),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Align(
-                    alignment: Alignment.topLeft,
-                    child: CustomCircleIconButton(
-                      userCard: true,
-                      icon: AppIcons.keyboardArrowBack,
-                      onTap: () {
-                        Navigator.of(context).pop();
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: CustomCircleIconButton(
+                          userCard: true,
+                          icon: AppIcons.keyboardArrowBack,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: CustomCircleIconButton(
+                          userCard: true,
+                          icon: AppIcons.questionMark,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 15.sp,
+                  ),
+                  Text(
+                    "Verification code",
+                    style: AppTextStyle().boldText(),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20.sp),
+                    child: CustomPinPutBox(
+                      boxLength: 6,
+                      node: authProvider.otpFocusNode,
+                      controller: authProvider.otpController,
+                      validator: (value) => value != null && value.isNotEmpty
+                          ? value.length == 6
+                              ? null
+                              : "Please enter valid otp"
+                          : "Please enter a otp",
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 15.sp),
+                    child: CustomFilledButton(
+                      disableButton: false,
+                      title: "Verify",
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          loadingProvider.callUnFocus(context);
+                          loadingProvider.setLoading(true);
+                          VerifyOTPServices().callVerifyOTPServices(context).then((response) {
+                            loadingProvider.setLoading(false);
+                            if (response.responseData!.statusCode == 200 ||
+                                response.responseData!.statusCode == 201) {
+                              if (widget.data['comeFromForgetPassword']) {
+                                Navigator.of(context).pushReplacementNamed(RouteConstant.passwordResetUI);
+                              } else {
+                                Navigator.of(context).pushNamed(RouteConstant.pinCodeUI);
+                              }
+                            } else {
+                              ShowToast().showFlushBar(context,
+                                  message: response.responseData!.message!, error: true);
+                            }
+                          });
+                        }
                       },
                     ),
                   ),
                   Align(
-                    alignment: Alignment.topRight,
-                    child: CustomCircleIconButton(
-                      userCard: true,
-                      icon: AppIcons.questionMark,
+                    alignment: Alignment.center,
+                    child: RichText(
+                      text: TextSpan(
+                          text: 'Check your Phone Number Or Email\n',
+                          style: AppTextStyle()
+                              .regularText()
+                              .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp, height: 1.5),
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: 'Resending',
+                              recognizer: TapGestureRecognizer()..onTap = () {},
+                              style: AppTextStyle()
+                                  .mediumText()
+                                  .copyWith(fontSize: 13.sp, decoration: TextDecoration.underline),
+                            ),
+                            TextSpan(
+                              text: ' code in 2 mint ',
+                              style: AppTextStyle()
+                                  .regularText()
+                                  .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp),
+                            ),
+                            TextSpan(
+                              text: timer != null && timer!.isActive ? secondsRemaining : 'resend me',
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  timer != null && timer!.isActive ? null : codeResendTimer(context);
+                                },
+                              style: AppTextStyle()
+                                  .mediumText()
+                                  .copyWith(fontSize: 13.sp, decoration: TextDecoration.underline),
+                            ),
+                            timer != null && timer!.isActive
+                                ? TextSpan()
+                                : TextSpan(
+                                    text: ' or ',
+                                    style: AppTextStyle()
+                                        .regularText()
+                                        .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp),
+                                  ),
+                            timer != null && timer!.isActive
+                                ? TextSpan()
+                                : TextSpan(
+                                    text: 'call me',
+                                    recognizer: TapGestureRecognizer()..onTap = () {},
+                                    style: AppTextStyle()
+                                        .mediumText()
+                                        .copyWith(fontSize: 13.sp, decoration: TextDecoration.underline),
+                                  ),
+                          ]),
                     ),
                   ),
                 ],
               ),
-              SizedBox(
-                height: 15.sp,
-              ),
-              Text(
-                "Verification code",
-                style: AppTextStyle().boldText(),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 20.sp),
-                child: CustomPinPutBox(
-                  boxLength: 6,
-                  node: pinFocusNode,
-                  controller: _pinController,
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 15.sp),
-                child: CustomFilledButton(
-                  disableButton: false,
-                  title: "Verify",
-                  onPressed: () {
-                    if (widget.data['comeFromForgetPassword']) {
-                      Navigator.of(context).pushReplacementNamed(RouteConstant.passwordResetUI);
-                    } else {
-                      Navigator.of(context).pushNamed(RouteConstant.pinCodeUI);
-                    }
-                  },
-                ),
-              ),
-              Align(
-                alignment: Alignment.center,
-                child: RichText(
-                  text: TextSpan(
-                      text: 'Check your Phone Number Or Email\n',
-                      style: AppTextStyle()
-                          .regularText()
-                          .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp, height: 1.5),
-                      children: <TextSpan>[
-                        TextSpan(
-                          text: 'Resending',
-                          recognizer: TapGestureRecognizer()..onTap = () {},
-                          style: AppTextStyle().mediumText().copyWith(fontSize: 13.sp),
-                        ),
-                        TextSpan(
-                          text: ' code in 10 mint resend me or call me',
-                          style: AppTextStyle()
-                              .regularText()
-                              .copyWith(color: ColorConstants.greyColor, fontSize: 13.sp),
-                        ),
-                      ]),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

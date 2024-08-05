@@ -10,11 +10,15 @@ class CustomPinPutBox extends StatefulWidget {
   final FocusNode? node;
   int? boxLength;
   bool? circleBox;
+  String? Function(String?)? validator;
+  bool? isObscure;
 
   CustomPinPutBox(
       {this.onCompleted,
       this.controller,
       this.node,
+      this.isObscure = false,
+      this.validator,
       this.boxLength,
       this.circleBox = false});
 
@@ -23,24 +27,12 @@ class CustomPinPutBox extends StatefulWidget {
 }
 
 class _CustomPinPutBoxState extends State<CustomPinPutBox> {
-  @override
-  void dispose() {
-    widget.node!.dispose();
-    widget.controller!.dispose();
-    super.dispose();
-  }
-
-  bool showError = false;
 
   @override
   Widget build(BuildContext context) {
-    Color borderColor = widget.circleBox!
-            ? ColorConstants.blackColor
-            : ColorConstants.transparent,
+    Color borderColor = widget.circleBox! ? ColorConstants.blackColor : ColorConstants.transparent,
         errorColor = ColorConstants.redColor,
-        fillColor = widget.circleBox!
-            ? ColorConstants.transparent
-            : ColorConstants.fieldColor;
+        fillColor = widget.circleBox! ? ColorConstants.transparent : ColorConstants.fieldColor;
     final defaultPinTheme = PinTheme(
       width: widget.circleBox! ? 14.sp : 45.sp,
       height: widget.circleBox! ? 14.sp : 45.sp,
@@ -59,7 +51,7 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
       controller: widget.controller,
       focusNode: widget.node,
       showCursor: widget.circleBox! ? false : true,
-      obscureText: true,
+      obscureText: widget.isObscure!,
       defaultPinTheme: defaultPinTheme,
       hapticFeedbackType: HapticFeedbackType.lightImpact,
       cursor: widget.circleBox!
@@ -69,12 +61,12 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
               children: [
                 CircleAvatar(
                   radius: 10.sp,
-                  backgroundColor:
-                      ColorConstants.appPrimaryColor.withOpacity(0.3),
+                  backgroundColor: ColorConstants.appPrimaryColor.withOpacity(0.3),
                 )
               ],
             ),
       onCompleted: widget.onCompleted,
+      validator: widget.validator,
       focusedPinTheme: defaultPinTheme.copyWith(
         width: widget.circleBox! ? 18.sp : 50.sp,
         height: widget.circleBox! ? 18.sp : 50.sp,
@@ -85,8 +77,7 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
       ),
       submittedPinTheme: widget.circleBox!
           ? defaultPinTheme.copyWith(
-              decoration: defaultPinTheme.decoration!
-                  .copyWith(color: ColorConstants.blackColor))
+              decoration: defaultPinTheme.decoration!.copyWith(color: ColorConstants.blackColor))
           : null,
       errorPinTheme: defaultPinTheme.copyWith(
         decoration: BoxDecoration(

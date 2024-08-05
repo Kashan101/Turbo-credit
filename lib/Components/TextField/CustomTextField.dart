@@ -140,7 +140,7 @@ class CustomTextFormField extends StatelessWidget {
               borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           focusedErrorBorder: OutlineInputBorder(
               borderSide: BorderSide(color: Colors.red, width: borderWidth!),
-              borderRadius: BorderRadius.all(Radius.circular(8.sp))),
+              borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           errorStyle: TextStyle(color: ColorConstants.redColor, height: 1.1, fontSize: 13.sp),
           errorMaxLines: 3,
           contentPadding: contentPadding ?? EdgeInsets.symmetric(vertical: 8.sp, horizontal: 8.sp),

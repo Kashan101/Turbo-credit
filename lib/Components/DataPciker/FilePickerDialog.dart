@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
@@ -5,7 +8,7 @@ import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class FilePickerDialog {
-  filePickerDialog(BuildContext context, {Function(XFile data)? selectData}) {
+  filePickerDialog(BuildContext context, {Function(File data)? selectData}) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -18,7 +21,7 @@ class FilePickerDialog {
                   final ImagePicker picker = ImagePicker();
                   final XFile? photo = await picker.pickImage(source: ImageSource.camera);
                   if (photo != null) {
-                    selectData!(photo);
+                    selectData!(File(photo.path));
                   }
                 },
                 child: Text('Take a picture',
@@ -32,7 +35,15 @@ class FilePickerDialog {
                 child: Divider(),
               ),
               SimpleDialogOption(
-                onPressed: () {},
+                onPressed: () async {
+                  FilePickerResult? result = await FilePicker.platform.pickFiles(
+                    type: FileType.custom,
+                    allowedExtensions: ['jpg', 'pdf', 'doc', "ppt", "png", "jpeg"],
+                  );
+                  if (result != null) {
+                    selectData!(File(result.files.first.path!));
+                  }
+                },
                 child: Text('Upload file',
                     textAlign: TextAlign.center,
                     style: AppTextStyle()
@@ -48,7 +59,7 @@ class FilePickerDialog {
                   final ImagePicker picker = ImagePicker();
                   final XFile? photo = await picker.pickImage(source: ImageSource.gallery);
                   if (photo != null) {
-                    selectData!(photo);
+                    selectData!(File(photo.path));
                   }
                 },
                 child: Text('Choose from gallery',

@@ -11,7 +11,8 @@ import 'ApiCallExceptions.dart';
 class Api {
   Dio _dio = Dio();
 
-  Future<dynamic> getRequest(String apiEndPoint, BuildContext context, {bool sendToken = true, int? index}) async {
+  Future<dynamic> getRequest(String apiEndPoint, BuildContext context,
+      {bool sendToken = true, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     String? token = await SharedPreferencesService().getString(KeysConstant.accessToken);
@@ -65,9 +66,14 @@ class Api {
       responseJson = _returnListResponse(response);
       return responseJson;
     } on DioException catch (e) {
-      if (e.response!.data["message"].runtimeType == String) {
-      } else {}
-      return null;
+      // print(e);
+      // print(e.error);
+      // print(e.response);
+      // print(e.response!.data);
+      // if (e.response!.data["message"].runtimeType == String) {
+      // } else {}
+      responseJson = _returnListResponse(e.response!);
+      return responseJson;
     }
   }
 
@@ -102,7 +108,8 @@ class Api {
     }
   }
 
-  Future<dynamic> deleteRequest(String apiEndPoint, BuildContext context, {bool sendToken = true, int? index}) async {
+  Future<dynamic> deleteRequest(String apiEndPoint, BuildContext context,
+      {bool sendToken = true, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     var responseJson;
@@ -130,17 +137,21 @@ dynamic _returnListResponse(Response<dynamic> response) {
     case 201:
       var responseJson = response.data;
       return responseJson;
+    case 409:
+      var responseJson = response.data;
+      return responseJson;
+    case 404:
+      var responseJson = response.data;
+      return responseJson;
+    case 400:
+      throw BadRequestException(response.data.toString());
     case 400:
       throw BadRequestException(response.data.toString());
     case 401:
       throw UnauthorisedException(response.data.toString());
-    case 404:
-      throw RequestNotFoundException(response.data.toString());
     case 403:
       throw UnAuthorizationException(response.data.toString());
-    case 409:
-      var responseJson = json.decode(response.data.toString());
-      return responseJson;
+
     case 500:
       throw InternalServerException(response.data.toString());
     case 503:

@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:turbo_credit/Components/AppLoader/ShowLoaderLayer.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
+import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
+import 'package:turbo_credit/Services/AuthServices/SignupService/SignupService.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
@@ -34,70 +38,108 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => Provider.of<AuthProvider>(context, listen: false).reset());
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorConstants.whiteColor,
-      body: Consumer<AuthProvider>(builder: (context, authProvider, _) {
-        return Container(
-          height: double.infinity,
-          padding: EdgeInsets.only(top: 15.sp),
-          decoration: appBackgroundDecorationSetting(),
-          child: Padding(
-            padding: EdgeInsets.all(15.sp),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Align(
-                        alignment: Alignment.topLeft,
-                        child: CustomCircleIconButton(
-                          userCard: true,
-                          icon: AppIcons.keyboardArrowBack,
-                          onTap: () {
-                            if (authProvider.signupCurrentStep == 0) {
-                              Navigator.of(context).pop();
-                            } else {
-                              authProvider.setSignupStep(authProvider.signupCurrentStep - 1);
+      body: Consumer2<AuthProvider, LoadingProvider>(builder: (context, authProvider, loadingProvider, _) {
+        return ShowLoaderLayer(
+          startLoading: loadingProvider.isLoading,
+          child: Container(
+            height: double.infinity,
+            padding: EdgeInsets.only(top: 15.sp),
+            decoration: appBackgroundDecorationSetting(),
+            child: Padding(
+              padding: EdgeInsets.all(15.sp),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Align(
+                          alignment: Alignment.topLeft,
+                          child: CustomCircleIconButton(
+                            userCard: true,
+                            icon: AppIcons.keyboardArrowBack,
+                            onTap: () {
+                              if (authProvider.signupCurrentStep == 0) {
+                                Navigator.of(context).pop();
+                              } else {
+                                authProvider.setSignupStep(authProvider.signupCurrentStep - 1);
+                              }
+                            },
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.topRight,
+                          child: CustomCircleIconButton(
+                            userCard: true,
+                            icon: AppIcons.questionMark,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(top: 12.sp, bottom: 20.sp),
+                      child: Text(
+                        'Signup',
+                        style: AppTextStyle().boldText(),
+                      ),
+                    ),
+                    _buildStep(authProvider.signupCurrentStep),
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 20.sp),
+                      child: CustomFilledButton(
+                        disableButton: false,
+                        title: authProvider.signupCurrentStep != 0 ? "Continue" : "Join turbo credit",
+                        onPressed: () {
+                          if (authProvider.signupCurrentStep == 2) {
+                            if (authProvider.globalKeySignupStep3.currentState!.validate()) {
+                              if (authProvider.checkTermCondition) {
+                                loadingProvider.callUnFocus(context);
+                                loadingProvider.setLoading(true);
+                                SignupService().callSignupService(context).then((response) {
+                                  loadingProvider.setLoading(false);
+                                  print("Re: ${response.responseData!.toJson()}");
+                                  if (response.responseData!.statusCode == 200 ||
+                                      response.responseData!.statusCode == 201) {
+                                    Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
+                                        arguments: {"comeFromForgetPassword": false});
+                                  } else {
+                                    ShowToast().showFlushBar(context,
+                                        message: response.responseData!.message!, error: true);
+                                  }
+                                });
+                              } else {
+                                ShowToast().showFlushBar(context,
+                                    message: "Please check the terms & privacy policy", error: true);
+                              }
                             }
-                          },
-                        ),
+                          } else {
+                            if (authProvider.signupCurrentStep == 0) {
+                              if (authProvider.globalKeySignupStep1.currentState!.validate()) {
+                                authProvider.setSignupStep(authProvider.signupCurrentStep + 1);
+                              }
+                            } else {
+                              if (authProvider.globalKeySignupStep2.currentState!.validate()) {
+                                authProvider.setSignupStep(authProvider.signupCurrentStep + 1);
+                              }
+                            }
+                          }
+                        },
                       ),
-                      Align(
-                        alignment: Alignment.topRight,
-                        child: CustomCircleIconButton(
-                          userCard: true,
-                          icon: AppIcons.questionMark,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(top: 12.sp, bottom: 20.sp),
-                    child: Text(
-                      'Signup',
-                      style: AppTextStyle().boldText(),
                     ),
-                  ),
-                  _buildStep(authProvider.signupCurrentStep),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 20.sp),
-                    child: CustomFilledButton(
-                      disableButton: false,
-                      title: authProvider.signupCurrentStep != 0 ? "Continue" : "Join turbo credit",
-                      onPressed: () {
-                        if (authProvider.signupCurrentStep == 2) {
-                          Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
-                              arguments: {"comeFromForgetPassword": false});
-                        } else {
-                          authProvider.setSignupStep(authProvider.signupCurrentStep + 1);
-                        }
-                      },
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
