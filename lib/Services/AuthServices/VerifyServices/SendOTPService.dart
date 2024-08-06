@@ -1,28 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:turbo_credit/Models/AuthModel/VerifyModel/VerifyOTPRequestModel.dart';
-import 'package:turbo_credit/Models/AuthModel/VerifyModel/VerifyOTPResponseModel.dart';
+import 'package:turbo_credit/Models/AuthModel/VerifyModel/SendOTPRequestModel.dart';
+import 'package:turbo_credit/Models/AuthModel/VerifyModel/SendOTPResponseModel.dart';
 import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
 import 'package:turbo_credit/Services/Api/ApiCallExceptions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallFunctions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallResponse.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 
-class VerifyOTPServices {
-  Future<ApiCallResponse<VerifyOTPResponseModel>> callVerifyOTPServices(
+class SendOTPService {
+  Future<ApiCallResponse<SendOTPResponseModel>> callSendOTPService(
     BuildContext context,
   ) async {
     try {
       var authProvider = Provider.of<AuthProvider>(context, listen: false);
-      VerifyOTPRequestModel requestModel = VerifyOTPRequestModel(
+      SendOTPRequestModel requestModel = SendOTPRequestModel(
         email: authProvider.emailController.text,
-        otp: int.parse(authProvider.otpController.text),
       );
-      debugPrint("SignupRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.verifyOtp, requestModel.toJson(), context);
-      debugPrint("VerifyOTPResponse: $response");
-      VerifyOTPResponseModel responseModel = VerifyOTPResponseModel.fromJson(response);
-      debugPrint("VerifyOTPResponseModel: ${responseModel.toJson()}");
+      debugPrint("SendOTPRequestModel: ${requestModel.toJson()}");
+      var response = await Api().postRequest(ApiUrl.sendOtp, requestModel.toJson(), context);
+      debugPrint("SendOTPResponse: $response");
+      SendOTPResponseModel responseModel = SendOTPResponseModel.fromJson(response);
+      debugPrint("SendOTPResponseModel: ${responseModel.toJson()}");
       return ApiCallResponse.completed(responseModel);
     } on BadRequestException {
       return ApiCallResponse.error('Bad Request Exception');

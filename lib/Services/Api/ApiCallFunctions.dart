@@ -103,6 +103,7 @@ class Api {
       if (e.response!.data["message"].runtimeType == String) {
       } else {}
       print(e.message);
+      responseJson = _returnListResponse(e.response!);
       ShowToast().showToast(context, e.message, error: true);
       return null;
     }
@@ -143,12 +144,13 @@ dynamic _returnListResponse(Response<dynamic> response) {
     case 404:
       var responseJson = response.data;
       return responseJson;
-    case 400:
-      throw BadRequestException(response.data.toString());
-    case 400:
-      throw BadRequestException(response.data.toString());
     case 401:
-      throw UnauthorisedException(response.data.toString());
+      var responseJson = response.data;
+      return responseJson;
+    case 400:
+      throw BadRequestException(response.data.toString());
+    case 400:
+      throw BadRequestException(response.data.toString());
     case 403:
       throw UnAuthorizationException(response.data.toString());
 

@@ -12,9 +12,12 @@ import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomPinPutBox.dart';
 import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
-import 'package:turbo_credit/Services/AuthServices/VerifyServices/VerifyOTPServices.dart';
+import 'package:turbo_credit/Services/AuthServices/VerifyServices/SendOTPService.dart';
+import 'package:turbo_credit/Services/AuthServices/VerifyServices/VerifyOTPService.dart';
+import 'package:turbo_credit/Services/SharePreferencesService/SharePreferenceService.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
@@ -124,10 +127,13 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                             loadingProvider.setLoading(false);
                             if (response.responseData!.statusCode == 200 ||
                                 response.responseData!.statusCode == 201) {
+                              timer!.cancel();
+                              SharedPreferencesService()
+                                  .setString(KeysConstant.accessToken, response.responseData!.accessToken);
                               if (widget.data['comeFromForgetPassword']) {
                                 Navigator.of(context).pushReplacementNamed(RouteConstant.passwordResetUI);
                               } else {
-                                Navigator.of(context).pushNamed(RouteConstant.pinCodeUI);
+                                Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI);
                               }
                             } else {
                               ShowToast().showFlushBar(context,
@@ -164,7 +170,20 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                               text: timer != null && timer!.isActive ? secondsRemaining : 'resend me',
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
-                                  timer != null && timer!.isActive ? null : codeResendTimer(context);
+                                  if (timer != null && timer!.isActive) {
+                                  } else {
+                                    SendOTPService().callSendOTPService(context).then((response) {
+                                      if (response.responseData!.statusCode == 200 ||
+                                          response.responseData!.statusCode == 201) {
+                                        ShowToast()
+                                            .showFlushBar(context, message: response.responseData!.message!);
+                                      } else {
+                                        ShowToast().showFlushBar(context,
+                                            message: response.responseData!.message!, error: true);
+                                      }
+                                    });
+                                    codeResendTimer(context);
+                                  }
                                 },
                               style: AppTextStyle()
                                   .mediumText()
@@ -182,7 +201,23 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                                 ? TextSpan()
                                 : TextSpan(
                                     text: 'call me',
-                                    recognizer: TapGestureRecognizer()..onTap = () {},
+                                    recognizer: TapGestureRecognizer()
+                                      ..onTap = () {
+                                        if (timer != null && timer!.isActive) {
+                                        } else {
+                                          SendOTPService().callSendOTPService(context).then((response) {
+                                            if (response.responseData!.statusCode == 200 ||
+                                                response.responseData!.statusCode == 201) {
+                                              ShowToast().showFlushBar(context,
+                                                  message: response.responseData!.message!);
+                                            } else {
+                                              ShowToast().showFlushBar(context,
+                                                  message: response.responseData!.message!, error: true);
+                                            }
+                                          });
+                                          codeResendTimer(context);
+                                        }
+                                      },
                                     style: AppTextStyle()
                                         .mediumText()
                                         .copyWith(fontSize: 13.sp, decoration: TextDecoration.underline),

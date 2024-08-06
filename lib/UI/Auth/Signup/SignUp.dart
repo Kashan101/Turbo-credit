@@ -109,11 +109,19 @@ class _SignupScreenState extends State<SignupScreen> {
                                 loadingProvider.setLoading(true);
                                 SignupService().callSignupService(context).then((response) {
                                   loadingProvider.setLoading(false);
-                                  print("Re: ${response.responseData!.toJson()}");
                                   if (response.responseData!.statusCode == 200 ||
                                       response.responseData!.statusCode == 201) {
                                     Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
                                         arguments: {"comeFromForgetPassword": false});
+                                  } else if (response.responseData!.statusCode == 409 &&
+                                      response.responseData!.data != null &&
+                                      response.responseData!.data!.isVerified == false) {
+                                    Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
+                                        arguments: {"comeFromForgetPassword": false});
+                                  } else if (response.responseData!.statusCode == 409 &&
+                                      response.responseData!.data != null &&
+                                      response.responseData!.data!.pinCode == null) {
+                                    Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI);
                                   } else {
                                     ShowToast().showFlushBar(context,
                                         message: response.responseData!.message!, error: true);

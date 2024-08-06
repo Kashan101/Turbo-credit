@@ -36,7 +36,7 @@ class ShowToast {
                   child: Icon(
                     AppIcons.close,
                     size: 20.sp,
-                    color: ColorConstants.appPrimaryColor,
+                    color: error ? ColorConstants.redColor : ColorConstants.greenColor,
                   ),
                 ),
               ),
