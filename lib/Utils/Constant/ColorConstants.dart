@@ -19,6 +19,7 @@ class ColorConstants {
   static Color blackColor = Colors.black;
   static Color greyColor = Colors.grey;
   static Color redColor = Colors.red;
+  static Color redLight = Colors.redAccent;
   static Color greenColor = Colors.green;
   static Color headingBlackColor = Color(0xff010101);
 

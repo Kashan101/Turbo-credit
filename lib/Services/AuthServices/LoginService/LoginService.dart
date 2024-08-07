@@ -17,7 +17,7 @@ class LoginService {
       LoginRequestModel requestModel = LoginRequestModel(
           email: authProvider.emailController.text, password: authProvider.passwordController.text);
       debugPrint("LoginRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.login, requestModel.toJson(), context);
+      var response = await Api().postRequest(ApiUrl.login, requestModel.toJson());
       debugPrint("LoginResponse: $response");
       LoginResponseModel responseModel = LoginResponseModel.fromJson(response);
       debugPrint("LoginResponseModel: ${responseModel.toJson()}");

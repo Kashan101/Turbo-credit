@@ -10,7 +10,7 @@ class EditProfileService {
       BuildContext context, dynamic requestData) async {
     try {
       debugPrint("EditProfileRequest: $requestData");
-      var response = await Api().patchRequest(ApiUrl.editProfile, requestData, context, sendToken: true);
+      var response = await Api().patchRequest(ApiUrl.editProfile, requestData, sendToken: true);
       debugPrint("EditProfileResponse: $response");
       EditProfileResponseModel responseModel = EditProfileResponseModel.fromJson(response);
       debugPrint("EditProfileResponseModel: ${responseModel.toJson()}");

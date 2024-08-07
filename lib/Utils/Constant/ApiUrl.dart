@@ -6,4 +6,6 @@ class ApiUrl {
   static const String verifyOtp = "verify-otp";
   static const String editProfile = "edit-profile";
   static const String resetPassword = "reset-password";
+  static const String getProfile = "get-profile";
+  static const String uploadFile = "upload-file";
 }

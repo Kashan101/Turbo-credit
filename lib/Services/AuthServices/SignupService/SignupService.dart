@@ -29,7 +29,7 @@ class SignupService {
             zipCode: authProvider.zipCodeController.text,
           ));
       debugPrint("SignupRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.userRegister, requestModel.toJson(), context);
+      var response = await Api().postRequest(ApiUrl.userRegister, requestModel.toJson());
       debugPrint("SignupResponse: $response");
       SignupResponseModel responseModel = SignupResponseModel.fromJson(response);
       debugPrint("SignupResponseModel: ${responseModel.toJson()}");

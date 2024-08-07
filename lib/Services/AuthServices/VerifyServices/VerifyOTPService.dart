@@ -19,7 +19,7 @@ class VerifyOTPServices {
         otp: int.parse(authProvider.otpController.text),
       );
       debugPrint("VerifyOTPRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.verifyOtp, requestModel.toJson(), context);
+      var response = await Api().postRequest(ApiUrl.verifyOtp, requestModel.toJson());
       debugPrint("VerifyOTPResponse: $response");
       VerifyOTPResponseModel responseModel = VerifyOTPResponseModel.fromJson(response);
       debugPrint("VerifyOTPResponseModel: ${responseModel.toJson()}");

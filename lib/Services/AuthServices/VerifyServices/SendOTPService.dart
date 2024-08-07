@@ -18,7 +18,7 @@ class SendOTPService {
         email: authProvider.emailController.text,
       );
       debugPrint("SendOTPRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.sendOtp, requestModel.toJson(), context);
+      var response = await Api().postRequest(ApiUrl.sendOtp, requestModel.toJson());
       debugPrint("SendOTPResponse: $response");
       SendOTPResponseModel responseModel = SendOTPResponseModel.fromJson(response);
       debugPrint("SendOTPResponseModel: ${responseModel.toJson()}");

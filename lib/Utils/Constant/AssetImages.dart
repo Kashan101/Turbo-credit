@@ -12,6 +12,7 @@ class AssetsImages {
   static const String homeImage = 'assets/images/home.png';
   static const String sadImage = 'assets/images/sad.png';
   static const String personSitImage = 'assets/images/personSit.png';
+  static const String profileImage = 'assets/images/profile.png';
   static const String moneyImage = 'assets/images/money.png';
   static const String diamondImage = 'assets/images/diamond.png';
   static const String documentImage = 'assets/images/document.png';
@@ -38,4 +39,6 @@ class AssetsImages {
   static const String toggleOffCircleIcon = 'assets/icons/toggle-off-circle.png';
   static const String calenderIcon = 'assets/icons/calender.png';
   static const String outlineCameraIcon = 'assets/icons/outlineCamera.png';
+  static const String errorIcon = 'assets/icons/error.png';
+  static const String galleryIcon = 'assets/icons/gallery.png';
 }

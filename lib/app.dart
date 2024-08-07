@@ -7,10 +7,9 @@ import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
+import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
 import 'package:turbo_credit/Routes/Routes.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
-
-import 'Provider/UserProvider/UserProvider.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -27,7 +26,7 @@ class MyApp extends StatelessWidget {
               ChangeNotifierProvider<LoadingProvider>(create: (context) => LoadingProvider()),
               ChangeNotifierProvider<LocPaymentProvider>(create: (context) => LocPaymentProvider()),
               ChangeNotifierProvider<HomeProvider>(create: (context) => HomeProvider()),
-              ChangeNotifierProvider<UserProvider>(create: (context) => UserProvider()),
+              ChangeNotifierProvider<UserProfileProvider>(create: (context) => UserProfileProvider()),
               ChangeNotifierProvider<AppPolicyAndSettingProvider>(
                   create: (context) => AppPolicyAndSettingProvider()),
             ],

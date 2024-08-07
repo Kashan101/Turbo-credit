@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/Services/SharePreferencesService/SharePreferenceService.dart';
 import 'package:turbo_credit/UI/UserProfile/UserAccount/Widgets/UserAccountHeader.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class UserAccountScreen extends StatelessWidget {
   UserAccountScreen({super.key});
@@ -22,7 +24,8 @@ class UserAccountScreen extends StatelessWidget {
             width: double.infinity,
             decoration: BoxDecoration(
                 color: ColorConstants.whiteColor,
-                borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                borderRadius:
+                    BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
             margin: EdgeInsets.only(top: 220.sp),
             padding: EdgeInsets.all(15.sp),
             child: ListView(
@@ -99,30 +102,38 @@ class UserAccountScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 6.sp),
-                  child: Row(
-                    children: [
-                      CustomCircleIconButton(
-                        iconImage: Image.asset(AssetsImages.logoutIcon),
-                        boxBorder: Border.all(color: ColorConstants.fieldColor),
-                        boxShape: BoxShape.rectangle,
-                        borderRadius: BorderRadius.all(Radius.circular(10.sp)),
-                        padding: EdgeInsets.all(9.sp),
-                        boxColor: ColorConstants.whiteColor,
-                        userCard: true,
-                        cardShapeBorder: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(9.sp),
-                            side: BorderSide(color: ColorConstants.fieldColor)),
-                      ),
-                      SizedBox(
-                        width: 7.sp,
-                      ),
-                      Text(
-                        "Log Out",
-                        style: AppTextStyle().mediumText().copyWith(fontWeight: FontWeight.w400),
-                      ),
-                    ],
+                InkWell(
+                  onTap: () {
+                    SharedPreferencesService().remove(KeysConstant.accessToken);
+                    SharedPreferencesService().remove(KeysConstant.userId);
+                    Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,
+                        arguments: {"comeFromPinCode": false});
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 6.sp),
+                    child: Row(
+                      children: [
+                        CustomCircleIconButton(
+                          iconImage: Image.asset(AssetsImages.logoutIcon),
+                          boxBorder: Border.all(color: ColorConstants.fieldColor),
+                          boxShape: BoxShape.rectangle,
+                          borderRadius: BorderRadius.all(Radius.circular(10.sp)),
+                          padding: EdgeInsets.all(9.sp),
+                          boxColor: ColorConstants.whiteColor,
+                          userCard: true,
+                          cardShapeBorder: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(9.sp),
+                              side: BorderSide(color: ColorConstants.fieldColor)),
+                        ),
+                        SizedBox(
+                          width: 7.sp,
+                        ),
+                        Text(
+                          "Log Out",
+                          style: AppTextStyle().mediumText().copyWith(fontWeight: FontWeight.w400),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],

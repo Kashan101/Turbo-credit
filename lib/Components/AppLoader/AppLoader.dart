@@ -5,8 +5,9 @@ import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 class AppLoader extends StatelessWidget {
   bool showScaffold;
   Color? loaderColor;
+  double? loaderSize;
 
-  AppLoader({this.showScaffold = false, this.loaderColor});
+  AppLoader({this.showScaffold = false, this.loaderColor, this.loaderSize});
 
   @override
   Widget build(BuildContext context) {
@@ -15,12 +16,12 @@ class AppLoader extends StatelessWidget {
             backgroundColor: ColorConstants.appPrimaryColor,
             body: Center(
                 child: CupertinoActivityIndicator(
-              radius: 18,
+              radius: loaderSize ?? 18,
               color: loaderColor ?? ColorConstants.whiteColor,
             )))
         : Center(
             child: CupertinoActivityIndicator(
-            radius: 18,
+            radius: loaderSize ?? 18,
             color: loaderColor ?? ColorConstants.whiteColor,
           ));
   }

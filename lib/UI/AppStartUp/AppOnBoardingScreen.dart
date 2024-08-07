@@ -4,9 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/AppOnBoardingModel/AppOnBoardingModel.dart';
-import 'package:turbo_credit/UI/Auth/Signup/SignUp.dart';
+import 'package:turbo_credit/Services/SharePreferencesService/SharePreferenceService.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class AppOnBoardingScreen extends StatefulWidget {
@@ -113,6 +114,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                     if (_currentIndex + 1 != appOnBoardingData.length) {
                       _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeIn);
                     } else {
+                      SharedPreferencesService().setString(KeysConstant.onBoardingScreenComplete, "true");
                       Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,
                           arguments: {"comeFromPinCode": false});
                     }

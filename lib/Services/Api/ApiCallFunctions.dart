@@ -11,8 +11,7 @@ import 'ApiCallExceptions.dart';
 class Api {
   Dio _dio = Dio();
 
-  Future<dynamic> getRequest(String apiEndPoint, BuildContext context,
-      {bool sendToken = true, int? index}) async {
+  Future<dynamic> getRequest(String apiEndPoint, {bool sendToken = true, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     String? token = await SharedPreferencesService().getString(KeysConstant.accessToken);
@@ -38,7 +37,7 @@ class Api {
     }
   }
 
-  Future<dynamic> postRequest(String apiEndPoint, dynamic body, BuildContext context,
+  Future<dynamic> postRequest(String apiEndPoint, dynamic body,
       {bool sendToken = false, int? index, bool uploadDocument = false}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
 
@@ -53,6 +52,7 @@ class Api {
                   ? {
                       'accept': 'application/json',
                       'Content-Type': 'multipart/form-data',
+                      "Authorization": "Bearer $token",
                     }
                   : sendToken
                       ? {
@@ -77,7 +77,7 @@ class Api {
     }
   }
 
-  Future<dynamic> patchRequest(String apiEndPoint, Map<String, dynamic> body, BuildContext context,
+  Future<dynamic> patchRequest(String apiEndPoint, Map<String, dynamic> body,
       {bool sendToken = false, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
 
@@ -104,13 +104,11 @@ class Api {
       } else {}
       print(e.message);
       responseJson = _returnListResponse(e.response!);
-      ShowToast().showToast(context, e.message, error: true);
       return null;
     }
   }
 
-  Future<dynamic> deleteRequest(String apiEndPoint, BuildContext context,
-      {bool sendToken = true, int? index}) async {
+  Future<dynamic> deleteRequest(String apiEndPoint, {bool sendToken = true, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     var responseJson;

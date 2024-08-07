@@ -8,7 +8,7 @@ import 'package:turbo_credit/UI/Auth/Signup/SignUp.dart';
 import 'package:turbo_credit/UI/Auth/Verification/CodeVerificationScreen.dart';
 import 'package:turbo_credit/UI/Auth/Verification/PinCodeScreen.dart';
 import 'package:turbo_credit/UI/ChartAnalyze/ChartAnalyze.dart';
-import 'package:turbo_credit/UI/Home/AppHomeScreen.dart';
+import 'package:turbo_credit/UI/Home/GeneralHomePage.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocRentPayment.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocRentPaymentForm.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocRentPaymentUploadDocument.dart';
@@ -77,7 +77,7 @@ class RouteGenerator {
             duration: animationDuration);
       case RouteConstant.appHomeScreenUI:
         return PageTransition(
-            child: AppHomeScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+            child: GeneralHomePage(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.chartAnalyzeScreenUI:
         return PageTransition(
             child: ChartAnalyzeScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);

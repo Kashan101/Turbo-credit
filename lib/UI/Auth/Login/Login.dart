@@ -21,6 +21,7 @@ import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
+import 'package:turbo_credit/Utils/Globals.dart' as globals;
 
 class LoginScreen extends StatefulWidget {
   var data;
@@ -218,6 +219,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                       response.responseData!.statusCode == 201) {
                                     SharedPreferencesService().setString(
                                         KeysConstant.accessToken, response.responseData!.accessToken);
+                                    SharedPreferencesService()
+                                        .setString(KeysConstant.userId, "${response.responseData!.data!.id}");
+                                    globals.userId = response.responseData!.data!.id;
                                     if (response.responseData!.data!.isVerified == true &&
                                         response.responseData!.data!.pinCode != null) {
                                       if (widget.data["comeFromPinCode"]) {
