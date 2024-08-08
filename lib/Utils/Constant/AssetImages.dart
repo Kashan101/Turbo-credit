@@ -25,6 +25,17 @@ class AssetsImages {
   static const String bankCardVectorImage = 'assets/images/bankCardVector.png';
   static const String compassImage = 'assets/images/compass.png';
   static const String documentVectorImage = 'assets/images/documentVector.png';
+  static const String profileAvatar1Image = 'assets/images/profileAvatar1.png';
+  static const String profileAvatar2Image = 'assets/images/profileAvatar2.png';
+  static const String profileAvatar3Image = 'assets/images/profileAvatar3.png';
+  static const String profileAvatar4Image = 'assets/images/profileAvatar4.png';
+  static const String profileAvatar5Image = 'assets/images/profileAvatar5.png';
+  static const String profileAvatar6Image = 'assets/images/profileAvatar6.png';
+  static const String profileAvatar7Image = 'assets/images/profileAvatar7.png';
+  static const String profileAvatar8Image = 'assets/images/profileAvatar8.png';
+  static const String profileAvatar9Image = 'assets/images/profileAvatar9.png';
+  static const String profileAvatar10Image = 'assets/images/profileAvatar10.png';
+  static const String profileAvatar11Image = 'assets/images/profileAvatar11.png';
   static const String arrowIcon = 'assets/icons/arrowIcon.svg';
   static const String noImageIcon = 'assets/icons/no_image.png';
   static const String cameraIcon = 'assets/icons/camera.png';

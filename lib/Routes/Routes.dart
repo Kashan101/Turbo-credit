@@ -17,6 +17,7 @@ import 'package:turbo_credit/UI/UserProfile/ReferFriend/ReferFriendInviteLinkScr
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/StartingReferFriendScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/TermsPrivacyPolicy/TermsPrivacyPolicyScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/UserAccount/UserAccount.dart';
+import 'package:turbo_credit/UI/UserProfile/UserAccount/UserEditNameAndEmail.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class RouteGenerator {
@@ -95,6 +96,11 @@ class RouteGenerator {
       case RouteConstant.locRentPaymentUploadDocumentScreenUI:
         return PageTransition(
             child: LocRentPaymentUploadDocumentScreen(),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
+      case RouteConstant.editUserNameAndEmailAccountScreenUI:
+        return PageTransition(
+            child: UserEditNameAndEmailScreen(),
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       default:

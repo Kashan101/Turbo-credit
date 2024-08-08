@@ -13,6 +13,7 @@ import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 import 'ImagePickerBottomSheet.dart';
 
@@ -103,15 +104,17 @@ class UserAccountHeader extends StatelessWidget {
                       .copyWith(color: ColorConstants.whiteColor, fontSize: 14.sp),
                 ),
                 CustomFilledButton(
-                  width: 96.sp,
+                  width: 110.sp,
                   height: 30.sp,
                   btnRadius: 8.sp,
                   buttonGradients:
                       LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
                   disableButton: false,
                   title: "Edit Profile",
-                  fontSize: 9.sp,
+                  fontSize: 10.sp,
                   textColor: ColorConstants.blackColor,
+                  onPressed: () =>
+                      Navigator.of(context).pushNamed(RouteConstant.editUserNameAndEmailAccountScreenUI),
                 ),
               ],
             ),

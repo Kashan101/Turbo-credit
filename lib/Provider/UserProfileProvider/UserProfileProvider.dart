@@ -1,18 +1,28 @@
 import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Models/ProfileModel/UserProfileResponseModel.dart';
-import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
+import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class UserProfileProvider extends ChangeNotifier {
   UserProfileResponseModel? userProfileResponse;
   File? userImage;
+  String? selectUserAvatar;
 
   setProfileResponse(UserProfileResponseModel response) {
     userProfileResponse = response;
+    notifyListeners();
+  }
+
+  setSelectUserAvatar(String selectImage) {
+    selectUserAvatar = selectImage;
+    if (selectUserAvatar != null) {
+      // HelperFunction().getImageFileFromAssets(selectUserAvatar!).then((response){
+      //   print('Image file path: ${response.path}');
+      // });
+    }
     notifyListeners();
   }
 

@@ -1,7 +1,10 @@
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter/services.dart' as rootServices;
 
 class HelperFunction {
   setStatusBarSetting({Brightness? brightness}) {
@@ -46,4 +49,13 @@ class HelperFunction {
       return "";
     }
   }
+
+// Future<File> getImageFileFromAssets(String path) async {
+//   final byteData = await rootServices.load(path);
+//
+//   final file = File('${(await getTemporaryDirectory()).path}/${path.substring(7)}');
+//   await file.writeAsBytes(byteData.buffer.asUint8List(byteData.offsetInBytes, byteData.lengthInBytes));
+//
+//   return file;
+// }
 }

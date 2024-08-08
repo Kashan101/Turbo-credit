@@ -13,6 +13,7 @@ class RouteConstant {
   static const String appHomeScreenUI = 'app_home_page_screen';
   static const String chartAnalyzeScreenUI = 'chart_analyze_screen';
   static const String userAccountScreenUI = 'user_account_screen';
+  static const String editUserNameAndEmailAccountScreenUI = 'edit_user_name_email_account_screen';
   static const String locRentPaymentScreenUI = 'loc_rent_payment_screen';
   static const String locRentPaymentFormScreenUI = 'loc_rent_payment_form_screen';
   static const String locRentPaymentUploadDocumentScreenUI = 'loc_rent_payment_upload_document_screen';
