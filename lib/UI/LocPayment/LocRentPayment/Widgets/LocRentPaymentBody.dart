@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
-import 'package:turbo_credit/UI/LocPayment/Widgets/LocPaymentStepCard.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocPaymentStepCard.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 

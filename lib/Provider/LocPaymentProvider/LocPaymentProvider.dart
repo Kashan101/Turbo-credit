@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
+import 'package:turbo_credit/Models/UserLocInstallment/UserLocInstallmentResponseModel.dart';
 
 class LocPaymentProvider extends ChangeNotifier {
   List<File> documentList = [];
@@ -17,6 +18,28 @@ class LocPaymentProvider extends ChangeNotifier {
     "11 Month",
     "12 Month",
   ];
+  UserLocInstallmentResponseModel? userLocInstallmentResponseModel;
+  int? paymentPlanDuration;
+  int? paymentType;
+  int? installmentType = 0;
+  DateTime? startDate;
+  DateTime? endDate;
+  TextEditingController amount = TextEditingController();
+
+  setUserLocInstallmentResponse(UserLocInstallmentResponseModel response) {
+    userLocInstallmentResponseModel = response;
+    notifyListeners();
+  }
+
+  setStartAndEndDate(DateTime dateTime, {bool isStartDate = true}) {
+    if (isStartDate) {
+      startDate = dateTime;
+    } else {
+      endDate = dateTime;
+    }
+
+    notifyListeners();
+  }
 
   setDocumentFiles(context, File file) {
     bool checkFileExist = documentList.where((element) => element.path == file.path).isEmpty;
@@ -29,5 +52,13 @@ class LocPaymentProvider extends ChangeNotifier {
     }
     print(documentList);
     notifyListeners();
+  }
+
+  reset() {
+    amount.clear();
+    paymentPlanDuration = null;
+    paymentType = null;
+    startDate = null;
+    endDate = null;
   }
 }

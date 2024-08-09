@@ -6,6 +6,7 @@ import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/AppHomeModel/HomeModel.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
+import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/UI/Home/Widgets/HomeCreditScore.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
@@ -34,7 +35,8 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Scaffold(
-      body: Consumer<HomeProvider>(builder: (context, homeProvider, _) {
+      body: Consumer2<HomeProvider, LocPaymentProvider>(
+          builder: (context, homeProvider, locPaymentProvider, _) {
         return Stack(
           children: [
             HomeHeader(),
@@ -132,6 +134,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                       return InkWell(
                                         onTap: () {
                                           if (index == 0) {
+                                            locPaymentProvider.installmentType = index + 1;
                                             Navigator.of(context)
                                                 .pushNamed(RouteConstant.locRentPaymentScreenUI);
                                           }

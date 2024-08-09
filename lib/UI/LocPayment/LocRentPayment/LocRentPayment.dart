@@ -1,14 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentBody.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
-class LocRentPaymentScreen extends StatelessWidget {
+class LocRentPaymentScreen extends StatefulWidget {
   const LocRentPaymentScreen({super.key});
+
+  @override
+  State<LocRentPaymentScreen> createState() => _LocRentPaymentScreenState();
+}
+
+class _LocRentPaymentScreenState extends State<LocRentPaymentScreen> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => Provider.of<LocPaymentProvider>(context, listen: false).reset());
+  }
 
   @override
   Widget build(BuildContext context) {
