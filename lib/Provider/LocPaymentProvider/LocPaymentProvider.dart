@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Models/UserLocInstallment/UserLocInstallmentResponseModel.dart';
+import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class LocPaymentProvider extends ChangeNotifier {
   List<File> documentList = [];
+  List<String> documentFileSizeList = [];
   List<String?> paymentPlanDurationList = [
     "3 Month",
     "4 Month",
@@ -18,10 +20,14 @@ class LocPaymentProvider extends ChangeNotifier {
     "11 Month",
     "12 Month",
   ];
+  List<String?> paymentTypePlan = [
+    "Bi Weekly",
+    "Bi Monthly",
+  ];
   UserLocInstallmentResponseModel? userLocInstallmentResponseModel;
   int? paymentPlanDuration;
   int? paymentType;
-  int? installmentType = 0;
+  int? locInstallmentType = 0;
   DateTime? startDate;
   DateTime? endDate;
   TextEditingController amount = TextEditingController();
@@ -41,21 +47,47 @@ class LocPaymentProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  setDocumentFiles(context, File file) {
-    bool checkFileExist = documentList.where((element) => element.path == file.path).isEmpty;
-
-    if (documentList.contains(file)) {
-      print("Already Exist");
-      ShowToast().showFlushBar(context, message: "File already exist", error: true);
+  setDocumentFiles(context, File? file, {List<File>? multiFiles}) {
+    if (multiFiles != null) {
+      for (var fileData in multiFiles) {
+        bool checkFileExist = documentList.where((element) => element.path == fileData.path).isEmpty;
+        if (checkFileExist) {
+          getDocumentFileSize(fileData).then((value) {
+            documentFileSizeList.add(value);
+            documentList.add(fileData);
+          });
+        } else {
+          ShowToast().showFlushBar(context, message: "File already exist", error: true);
+        }
+      }
     } else {
-      documentList.add(file);
+      bool checkFileExist = documentList.any((element) {
+        return element.absolute.path == file!.absolute.path;
+      });
+      if (checkFileExist) {
+        ShowToast().showFlushBar(context, message: "File already exist", error: true);
+      } else {
+        getDocumentFileSize(file!).then((value) {
+          documentFileSizeList.add(value);
+          documentList.add(file);
+        });
+      }
     }
+
     print(documentList);
     notifyListeners();
   }
 
+  Future<String> getDocumentFileSize(File file) async {
+    String fileSize = await HelperFunction().getFileSize(file.path, 1);
+
+    return fileSize;
+  }
+
   reset() {
     amount.clear();
+    documentFileSizeList.clear();
+    documentList.clear();
     paymentPlanDuration = null;
     paymentType = null;
     startDate = null;

@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
+import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/DataPciker/FilePickerDialog.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentHeader.dart';
+import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class LocRentPaymentUploadDocumentScreen extends StatelessWidget {
   const LocRentPaymentUploadDocumentScreen({super.key});
@@ -26,69 +30,242 @@ class LocRentPaymentUploadDocumentScreen extends StatelessWidget {
               height: double.infinity,
               width: double.infinity,
               decoration: appBackgroundDecorationSetting(
-                  borderRadius:
-                      BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                  borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
               margin: EdgeInsets.only(top: 200.sp),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Column(
-                    children: [
-                      Text(
-                        "Upload",
-                        style: AppTextStyle()
-                            .boldText()
-                            .copyWith(color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
-                      ),
-                      Text("your renal documents",
-                          style: AppTextStyle().regularText().copyWith(
-                                fontSize: 10.sp,
-                                color: ColorConstants.appPrimaryColor,
-                              )),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 15.sp,
-                  ),
-                  Container(
-                    height: 250.sp,
-                    width: double.infinity,
-                    margin: EdgeInsets.symmetric(horizontal: 40.sp) + EdgeInsets.only(bottom: 40.sp),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(30.sp)),
-                        border: Border.all(color: ColorConstants.appPrimaryColor)),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              child: locPaymentProvider.documentList != [] && locPaymentProvider.documentList.isNotEmpty
+                  ? ShowLocDocumentsList()
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SizedBox(),
-                        CustomCircleIconButton(
-                          height: 79.sp,
-                          width: 79.sp,
-                          boxColor: ColorConstants.appPrimaryColor,
-                          padding: EdgeInsets.all(20.sp),
-                          iconImage: Image.asset(AssetsImages.outlineCameraIcon),
-                          onTap: () {
-                            FilePickerDialog().filePickerDialog(context, selectData: (selectData) {
-                              print(selectData);
-                              locPaymentProvider.setDocumentFiles(context, selectData);
-                            });
-                          },
+                        Column(
+                          children: [
+                            Text(
+                              "Upload",
+                              style: AppTextStyle()
+                                  .boldText()
+                                  .copyWith(color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
+                            ),
+                            Text("your renal documents",
+                                style: AppTextStyle().regularText().copyWith(
+                                      fontSize: 10.sp,
+                                      color: ColorConstants.appPrimaryColor,
+                                    )),
+                          ],
                         ),
-                        Text("Supported Formates\nJPEG, PNG, PDF, WORD, PPT",
-                            textAlign: TextAlign.center,
-                            style: AppTextStyle().mediumText().copyWith(
-                                  fontSize: 10.sp,
-                                  color: ColorConstants.greyColor,
-                                )),
+                        SizedBox(
+                          height: 15.sp,
+                        ),
+                        Container(
+                          height: 250.sp,
+                          width: double.infinity,
+                          margin: EdgeInsets.symmetric(horizontal: 40.sp) + EdgeInsets.only(bottom: 40.sp),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(Radius.circular(30.sp)),
+                              border: Border.all(color: ColorConstants.appPrimaryColor)),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              SizedBox(),
+                              CustomCircleIconButton(
+                                height: 79.sp,
+                                width: 79.sp,
+                                boxColor: ColorConstants.appPrimaryColor,
+                                padding: EdgeInsets.all(20.sp),
+                                iconImage: Image.asset(AssetsImages.outlineCameraIcon),
+                                onTap: () {
+                                  FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
+                                    locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
+                                  });
+                                },
+                              ),
+                              Text("Supported Formates\nJPEG, PNG, PDF, WORD, PPT",
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyle().mediumText().copyWith(
+                                        fontSize: 10.sp,
+                                        color: ColorConstants.greyColor,
+                                      )),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-                ],
-              ),
             ),
           ],
         );
       }),
     );
+  }
+}
+
+class ShowLocDocumentsList extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<LocPaymentProvider>(builder: (context, locPaymentProvider, _) {
+      return Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: 12.sp),
+            child: CustomCircleIconButton(
+              height: 79.sp,
+              width: 79.sp,
+              userCard: true,
+              padding: EdgeInsets.all(18.sp),
+              iconImage: Image.asset(
+                AssetsImages.outlineCameraIcon,
+                color: ColorConstants.appPrimaryColor,
+              ),
+            ),
+          ),
+          Expanded(
+              child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 15.sp),
+            padding: EdgeInsets.all(15.sp),
+            decoration: BoxDecoration(
+              color: ColorConstants.whiteColor,
+              borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                    color: ColorConstants.blackColor.withOpacity(0.6),
+                    spreadRadius: 0.5,
+                    blurRadius: 4.0,
+                    offset: Offset(0.0, 0.8))
+              ],
+            ),
+            child: Column(
+              children: [
+                Expanded(
+                    child: ListView.builder(
+                        itemCount: locPaymentProvider.documentList.length,
+                        itemBuilder: (context, index) {
+                          var documentData = locPaymentProvider.documentList[index];
+                          var documentSize = locPaymentProvider.documentFileSizeList[index];
+                          return Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8.sp),
+                            child: Row(
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 12.sp),
+                                  child: CustomCircleIconButton(
+                                    height: 33.sp,
+                                    width: 33.sp,
+                                    userCard: true,
+                                    padding: EdgeInsets.all(3.sp),
+                                    iconImage: Text(
+                                      "View",
+                                      style: AppTextStyle()
+                                          .mediumText()
+                                          .copyWith(color: ColorConstants.whiteColor, fontSize: 8.sp),
+                                    ),
+                                    boxColor: ColorConstants.appPrimaryColor,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    height: 40.sp,
+                                    padding: EdgeInsets.all(4.sp),
+                                    width: double.infinity,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                        color: ColorConstants.whiteColor,
+                                        borderRadius: BorderRadius.all(Radius.circular(30.sp)),
+                                        boxShadow: <BoxShadow>[
+                                          BoxShadow(
+                                              color: ColorConstants.blackColor.withOpacity(0.6),
+                                              spreadRadius: 0.5,
+                                              blurRadius: 4.0,
+                                              offset: Offset(0.0, 0.8))
+                                        ],
+                                        border: Border.all(color: ColorConstants.appPrimaryColor, width: 1.2)),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Image.asset(
+                                          AssetsImages.documentIcon,
+                                          height: 28,
+                                          width: 28,
+                                        ),
+                                        Expanded(
+                                            child: Padding(
+                                          padding: EdgeInsets.symmetric(horizontal: 3.sp),
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                            children: [
+                                              Text(
+                                                documentData.path.split("/").last,
+                                                style: AppTextStyle().mediumText().copyWith(fontSize: 8.sp),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                              LinearPercentIndicator(
+                                                animationDuration: 1000,
+                                                animation: true,
+                                                padding: EdgeInsets.zero,
+                                                width: 0.38.sw,
+                                                lineHeight: 10,
+                                                percent: 1 / 1,
+                                                barRadius: Radius.circular(12.sp),
+                                                backgroundColor: ColorConstants.greyColor,
+                                                progressColor: ColorConstants.appPrimaryColor,
+                                              ),
+                                            ],
+                                          ),
+                                        )),
+                                        Text(
+                                          documentSize ?? "",
+                                          style: AppTextStyle().mediumText().copyWith(fontSize: 8.sp),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 12.sp),
+                                  child: Icon(
+                                    AppIcons.close,
+                                    color: ColorConstants.greyColor,
+                                    size: 16.sp,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        })),
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12.sp),
+                  child: Divider(),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CustomFilledButton(
+                      height: 33.sp,
+                      width: 126.sp,
+                      disableButton: false,
+                      buttonGradients:
+                          LinearGradient(colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
+                      fontSize: 9.sp,
+                      title: "Add more",
+                    ),
+                    CustomFilledButton(
+                      height: 33.sp,
+                      width: 126.sp,
+                      disableButton: false,
+                      buttonGradients: LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
+                      textColor: ColorConstants.appPrimaryColor,
+                      borderColor: ColorConstants.appPrimaryColor,
+                      fontSize: 9.sp,
+                      title: "Continue",
+                      onPressed: () {
+                        Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
+                      },
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ))
+        ],
+      );
+    });
   }
 }

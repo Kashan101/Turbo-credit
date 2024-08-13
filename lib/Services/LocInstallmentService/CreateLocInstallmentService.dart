@@ -15,7 +15,7 @@ class CreateLocInstallmentService {
     try {
       var locPaymentProvider = Provider.of<LocPaymentProvider>(context, listen: false);
       UserLocInstallmentRequestModel requestModel = UserLocInstallmentRequestModel(
-          locType: locPaymentProvider.installmentType,
+          locType: locPaymentProvider.locInstallmentType,
           planDuration: locPaymentProvider.paymentPlanDuration,
           startDate: locPaymentProvider.startDate,
           endDate: locPaymentProvider.endDate,

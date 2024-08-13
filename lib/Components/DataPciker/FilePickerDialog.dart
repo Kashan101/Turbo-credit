@@ -8,7 +8,7 @@ import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class FilePickerDialog {
-  filePickerDialog(BuildContext context, {Function(File data)? selectData}) {
+  filePickerDialog(BuildContext context, {Function(File? data, List<File>? multiFiles)? selectData}) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -21,14 +21,12 @@ class FilePickerDialog {
                   final ImagePicker picker = ImagePicker();
                   final XFile? photo = await picker.pickImage(source: ImageSource.camera);
                   if (photo != null) {
-                    selectData!(File(photo.path));
+                    selectData!(File(photo.path), null);
                   }
                 },
                 child: Text('Take a picture',
                     textAlign: TextAlign.center,
-                    style: AppTextStyle()
-                        .mediumText()
-                        .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
+                    style: AppTextStyle().mediumText().copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 50.sp),
@@ -38,17 +36,16 @@ class FilePickerDialog {
                 onPressed: () async {
                   FilePickerResult? result = await FilePicker.platform.pickFiles(
                     type: FileType.custom,
+                    allowMultiple: true,
                     allowedExtensions: ['jpg', 'pdf', 'doc', "ppt", "png", "jpeg"],
                   );
                   if (result != null) {
-                    selectData!(File(result.files.first.path!));
+                    selectData!(null, result.paths.map((path) => File(path!)).toList());
                   }
                 },
                 child: Text('Upload file',
                     textAlign: TextAlign.center,
-                    style: AppTextStyle()
-                        .mediumText()
-                        .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
+                    style: AppTextStyle().mediumText().copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 50.sp),
@@ -59,14 +56,12 @@ class FilePickerDialog {
                   final ImagePicker picker = ImagePicker();
                   final XFile? photo = await picker.pickImage(source: ImageSource.gallery);
                   if (photo != null) {
-                    selectData!(File(photo.path));
+                    selectData!(File(photo.path), null);
                   }
                 },
                 child: Text('Choose from gallery',
                     textAlign: TextAlign.center,
-                    style: AppTextStyle()
-                        .mediumText()
-                        .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
+                    style: AppTextStyle().mediumText().copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
               ),
             ],
           );

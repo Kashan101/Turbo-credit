@@ -133,8 +133,8 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                       var locData = homeLocData[index];
                                       return InkWell(
                                         onTap: () {
-                                          if (index == 0) {
-                                            locPaymentProvider.installmentType = index + 1;
+                                          if (index != 3) {
+                                            locPaymentProvider.locInstallmentType = index + 1;
                                             Navigator.of(context)
                                                 .pushNamed(RouteConstant.locRentPaymentScreenUI);
                                           }

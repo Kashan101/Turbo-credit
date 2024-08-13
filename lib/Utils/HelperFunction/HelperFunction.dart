@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -50,6 +51,16 @@ class HelperFunction {
     }
   }
 
+  getFileSize(String filepath, int decimals) async {
+    var file = File(filepath);
+    int bytes = await file.length();
+    if (bytes <= 0) return "0 B";
+    const suffixes = ["B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
+
+    var i = (log(bytes) / log(1024)).floor();
+    debugPrint("File Size: ${((bytes / pow(1024, i)).toStringAsFixed(decimals)) + ' ' + suffixes[i]}");
+    return ((bytes / pow(1024, i)).toStringAsFixed(decimals)) + ' ' + suffixes[i];
+  }
 // Future<File> getImageFileFromAssets(String path) async {
 //   final byteData = await rootServices.load(path);
 //

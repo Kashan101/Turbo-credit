@@ -19,8 +19,7 @@ class EditUserProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer2<UserProfileProvider, LoadingProvider>(
-        builder: (context, userProfileProvider, loadingProvider, _) {
+    return Consumer2<UserProfileProvider, LoadingProvider>(builder: (context, userProfileProvider, loadingProvider, _) {
       var userData = userProfileProvider.userProfileResponse!.data;
       return Container(
         padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 15.sp, bottom: -5.sp),
@@ -54,9 +53,7 @@ class EditUserProfileHeader extends StatelessWidget {
                           child: ShowLoaderLayer(
                             startLoading: loadingProvider.isLoading,
                             loaderSize: 12,
-                            child: userData != null &&
-                                    userData.userImage != null &&
-                                    userData.userImage!.isNotEmpty
+                            child: userData != null && userData.userImage != null && userData.userImage!.isNotEmpty
                                 ? appNetworkImage(
                                     userData.userImage,
                                     double.infinity,
@@ -81,8 +78,7 @@ class EditUserProfileHeader extends StatelessWidget {
                           iconImage: Image.asset(AssetsImages.cameraIcon),
                           onTap: () => ImagePickerBottomSheet().imagePickerBottomSheet(context, (response) {
                             if (response) {
-                              UploadFileService()
-                                  .callUploadFileService(context, userProfileProvider.userImage);
+                              UploadFileService().callUploadFileService(context, file: userProfileProvider.userImage);
                             }
                           }),
                         ),

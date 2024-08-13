@@ -52,4 +52,6 @@ class AssetsImages {
   static const String outlineCameraIcon = 'assets/icons/outlineCamera.png';
   static const String errorIcon = 'assets/icons/error.png';
   static const String galleryIcon = 'assets/icons/gallery.png';
+  static const String documentIcon = 'assets/icons/document.png';
+  static const String masterCardIcon = 'assets/icons/masterCard.png';
 }

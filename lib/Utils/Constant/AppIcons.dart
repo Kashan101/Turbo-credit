@@ -10,6 +10,7 @@ class AppIcons {
   static const IconData radioButton = Icons.radio_button_checked_rounded;
   static const IconData emptyCircle = Icons.circle_outlined;
   static const IconData checkCircle = Icons.check_circle_rounded;
+  static const IconData outlineCheckCircle = Icons.check_circle_outline_rounded;
   static const IconData keyboardArrowBack = Icons.keyboard_backspace_rounded;
   static const IconData keyboardArrowForward = Icons.arrow_forward_rounded;
   static const IconData arrowDown = Icons.keyboard_arrow_down;

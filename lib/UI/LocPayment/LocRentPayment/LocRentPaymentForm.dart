@@ -27,8 +27,7 @@ class LocRentPaymentFormScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer2<LocPaymentProvider, LoadingProvider>(
-          builder: (context, locPaymentProvider, loadingProvider, _) {
+      body: Consumer2<LocPaymentProvider, LoadingProvider>(builder: (context, locPaymentProvider, loadingProvider, _) {
         return ShowLoaderLayer(
           startLoading: loadingProvider.isLoading,
           child: Form(
@@ -40,12 +39,11 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                   height: double.infinity,
                   width: double.infinity,
                   decoration: appBackgroundDecorationSetting(
-                      borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                      borderRadius:
+                          BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
                   margin: EdgeInsets.only(top: 200.sp),
                   child: ClipRRect(
-                    borderRadius:
-                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
@@ -94,6 +92,39 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                locPaymentProvider.locInstallmentType == 2
+                                    ? Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Payment Type',
+                                            style: AppTextStyle().mediumText().copyWith(
+                                                  fontSize: 12.sp,
+                                                ),
+                                          ),
+                                          SizedBox(
+                                            height: 3.sp,
+                                          ),
+                                          SearchDropDown(
+                                            hintText: "Choose",
+                                            dropDownButton: Icon(
+                                              AppIcons.arrowDown,
+                                              size: 20.sp,
+                                              color: ColorConstants.greyColor,
+                                            ),
+                                            items: locPaymentProvider.paymentTypePlan,
+                                            onChange: (value) {
+                                              locPaymentProvider.paymentType = value;
+                                            },
+                                            validator: (value) =>
+                                                value != null && value.isNotEmpty ? null : "Please select payment type",
+                                          ),
+                                          SizedBox(
+                                            height: 8.sp,
+                                          ),
+                                        ],
+                                      )
+                                    : SizedBox(),
                                 Text(
                                   'Payment Plan Duration',
                                   style: AppTextStyle().mediumText().copyWith(
@@ -112,12 +143,10 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                                   ),
                                   items: locPaymentProvider.paymentPlanDurationList,
                                   onChange: (value) {
-                                    locPaymentProvider.paymentPlanDuration =
-                                        int.parse("$value".substring(0, 1));
+                                    locPaymentProvider.paymentPlanDuration = int.parse("$value".substring(0, 1));
                                   },
-                                  validator: (value) => value != null && value.isNotEmpty
-                                      ? null
-                                      : "Please select plan duration",
+                                  validator: (value) =>
+                                      value != null && value.isNotEmpty ? null : "Please select plan duration",
                                 ),
                                 SizedBox(
                                   height: 25.sp,
@@ -135,16 +164,14 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                                   hintText: "Start date on your rental agreement",
                                   controller: TextEditingController(
                                       text: locPaymentProvider.startDate != null
-                                          ? HelperFunction().changeDateTimeFormat(
-                                              "d MMMM, yyyy", "${locPaymentProvider.startDate}")
+                                          ? HelperFunction()
+                                              .changeDateTimeFormat("d MMMM, yyyy", "${locPaymentProvider.startDate}")
                                           : null),
                                   readOnly: true,
                                   onTap: () {
                                     SelectDateCalender().selectDateCalender(context, (dateTime) {
                                       locPaymentProvider.setStartAndEndDate(dateTime);
-                                    },
-                                        firstDate: DateTime.now(),
-                                        lastDate: DateTime(DateTime.now().year + 10, 1));
+                                    }, firstDate: DateTime.now(), lastDate: DateTime(DateTime.now().year + 10, 1));
                                   },
                                   prefixWidget: Container(
                                     width: 22.sp,
@@ -160,8 +187,7 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                                     AppIcons.arrowDown,
                                     color: ColorConstants.greyColor,
                                   ),
-                                  validator: (value) =>
-                                      value != null && value.isNotEmpty ? null : "Please start date",
+                                  validator: (value) => value != null && value.isNotEmpty ? null : "Please start date",
                                 ),
                                 Text(
                                   'Rental Agreement',
@@ -176,8 +202,8 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                                   hintText: "End date on your rental agreement",
                                   controller: TextEditingController(
                                       text: locPaymentProvider.endDate != null
-                                          ? HelperFunction().changeDateTimeFormat(
-                                              "d MMMM, yyyy", "${locPaymentProvider.endDate}")
+                                          ? HelperFunction()
+                                              .changeDateTimeFormat("d MMMM, yyyy", "${locPaymentProvider.endDate}")
                                           : null),
                                   readOnly: true,
                                   onTap: () {
@@ -188,9 +214,7 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                                         ShowToast().showFlushBar(context,
                                             message: "Please select valid end date", error: true);
                                       }
-                                    },
-                                        firstDate: DateTime.now(),
-                                        lastDate: DateTime(DateTime.now().year + 10, 1));
+                                    }, firstDate: DateTime.now(), lastDate: DateTime(DateTime.now().year + 10, 1));
                                   },
                                   prefixWidget: Container(
                                     width: 22.sp,

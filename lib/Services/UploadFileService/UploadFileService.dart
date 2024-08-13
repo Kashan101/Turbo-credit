@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Models/UploadFileModel/UploadFileResponseModel.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Services/Api/ApiCallExceptions.dart';
@@ -13,23 +14,44 @@ import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 
 class UploadFileService {
-  Future<ApiCallResponse<UploadFileResponseModel>> callUploadFileService(
-      BuildContext context, File? file) async {
+  Future<ApiCallResponse<UploadFileResponseModel>> callUploadFileService(BuildContext context,
+      {File? file, List<File>? files, String? id}) async {
     try {
       Provider.of<LoadingProvider>(context, listen: false).setLoading(true);
-      FormData formData = FormData.fromMap({
-        'file': await MultipartFile.fromFile(file!.path),
-      });
+      FormData formData = FormData();
+      if (files != null && id != null) {
+        formData.fields.add(MapEntry('user_loc_installment_id', id));
+        for (File fileData in files) {
+          formData.files.add(
+            MapEntry(
+              'files',
+              await MultipartFile.fromFile(
+                fileData.path,
+              ),
+            ),
+          );
+        }
+      } else if (file != null) {
+        formData = FormData.fromMap({
+          'file': await MultipartFile.fromFile(file.path),
+        });
+      } else {
+        ShowToast().showFlushBar(context, message: "You can't pass the correct data", error: true);
+      }
 
       debugPrint("UploadFileRequestModel: ${formData}");
-      var response =
-          await Api().postRequest(ApiUrl.uploadFile, formData, sendToken: true, uploadDocument: true);
+      var response = await Api().postRequest(
+          files != null && id != null ? ApiUrl.uploadMultiFiles : ApiUrl.uploadFile, formData,
+          sendToken: true, uploadDocument: true);
       debugPrint("UploadFileResponse: $response");
       UploadFileResponseModel responseModel = UploadFileResponseModel.fromJson(response);
       debugPrint("UploadFileResponseModel: ${responseModel.toJson()}");
-      await EditProfileService()
-          .callEditProfileService(context, {"user_image": "${ApiUrl.apiBaseUrl}${responseModel.filename}"});
-      await GetProfileService().callGetProfileService(context);
+      if (file != null) {
+        await EditProfileService()
+            .callEditProfileService(context, {"user_image": "${ApiUrl.apiBaseUrl}${responseModel.filename}"});
+        await GetProfileService().callGetProfileService(context);
+      }
+
       Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
       return ApiCallResponse.completed(responseModel);
     } on BadRequestException {

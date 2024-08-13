@@ -22,8 +22,7 @@ class UserAccountHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer2<UserProfileProvider, LoadingProvider>(
-        builder: (context, userProfileProvider, loadingProvider, _) {
+    return Consumer2<UserProfileProvider, LoadingProvider>(builder: (context, userProfileProvider, loadingProvider, _) {
       var userData = userProfileProvider.userProfileResponse!.data;
       return Container(
         padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 15.sp, bottom: 30.sp),
@@ -57,9 +56,7 @@ class UserAccountHeader extends StatelessWidget {
                           child: ShowLoaderLayer(
                             startLoading: loadingProvider.isLoading,
                             loaderSize: 12,
-                            child: userData != null &&
-                                    userData.userImage != null &&
-                                    userData.userImage!.isNotEmpty
+                            child: userData != null && userData.userImage != null && userData.userImage!.isNotEmpty
                                 ? appNetworkImage(
                                     userData.userImage,
                                     double.infinity,
@@ -84,8 +81,7 @@ class UserAccountHeader extends StatelessWidget {
                           iconImage: Image.asset(AssetsImages.cameraIcon),
                           onTap: () => ImagePickerBottomSheet().imagePickerBottomSheet(context, (response) {
                             if (response) {
-                              UploadFileService()
-                                  .callUploadFileService(context, userProfileProvider.userImage);
+                              UploadFileService().callUploadFileService(context, file: userProfileProvider.userImage);
                             }
                           }),
                         ),
@@ -99,22 +95,18 @@ class UserAccountHeader extends StatelessWidget {
                 ),
                 Text(
                   userData.email ?? "",
-                  style: AppTextStyle()
-                      .regularText()
-                      .copyWith(color: ColorConstants.whiteColor, fontSize: 14.sp),
+                  style: AppTextStyle().regularText().copyWith(color: ColorConstants.whiteColor, fontSize: 14.sp),
                 ),
                 CustomFilledButton(
                   width: 110.sp,
                   height: 30.sp,
                   btnRadius: 8.sp,
-                  buttonGradients:
-                      LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
+                  buttonGradients: LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
                   disableButton: false,
                   title: "Edit Profile",
                   fontSize: 10.sp,
                   textColor: ColorConstants.blackColor,
-                  onPressed: () =>
-                      Navigator.of(context).pushNamed(RouteConstant.editUserNameAndEmailAccountScreenUI),
+                  onPressed: () => Navigator.of(context).pushNamed(RouteConstant.editUserNameAndEmailAccountScreenUI),
                 ),
               ],
             ),
