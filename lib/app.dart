@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/AppPolicyAndSettingProvider/AppPolicyAndSettingProvider.dart';
 import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
+import 'package:turbo_credit/Provider/BankCardsProvider/BankCardsProvider.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
@@ -23,12 +24,12 @@ class MyApp extends StatelessWidget {
           return MultiProvider(
             providers: [
               ChangeNotifierProvider<AuthProvider>(create: (context) => AuthProvider()),
+              ChangeNotifierProvider<BankCardsProvider>(create: (context) => BankCardsProvider()),
               ChangeNotifierProvider<LoadingProvider>(create: (context) => LoadingProvider()),
               ChangeNotifierProvider<LocPaymentProvider>(create: (context) => LocPaymentProvider()),
               ChangeNotifierProvider<HomeProvider>(create: (context) => HomeProvider()),
               ChangeNotifierProvider<UserProfileProvider>(create: (context) => UserProfileProvider()),
-              ChangeNotifierProvider<AppPolicyAndSettingProvider>(
-                  create: (context) => AppPolicyAndSettingProvider()),
+              ChangeNotifierProvider<AppPolicyAndSettingProvider>(create: (context) => AppPolicyAndSettingProvider()),
             ],
             child: MaterialApp(
               title: 'Turbo Credit',

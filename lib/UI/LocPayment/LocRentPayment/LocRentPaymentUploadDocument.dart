@@ -1,13 +1,20 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
+import 'package:turbo_credit/Components/AppLoader/ShowLoaderLayer.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/DataPciker/FilePickerDialog.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
+import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentHeader.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
@@ -20,77 +27,80 @@ class LocRentPaymentUploadDocumentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer<LocPaymentProvider>(builder: (context, locPaymentProvider, _) {
-        return Stack(
-          children: [
-            LocRentPaymentHeader(
-              showPaymentDescription: false,
-            ),
-            Container(
-              height: double.infinity,
-              width: double.infinity,
-              decoration: appBackgroundDecorationSetting(
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
-              margin: EdgeInsets.only(top: 200.sp),
-              child: locPaymentProvider.documentList != [] && locPaymentProvider.documentList.isNotEmpty
-                  ? ShowLocDocumentsList()
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Column(
-                          children: [
-                            Text(
-                              "Upload",
-                              style: AppTextStyle()
-                                  .boldText()
-                                  .copyWith(color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
-                            ),
-                            Text("your renal documents",
-                                style: AppTextStyle().regularText().copyWith(
-                                      fontSize: 10.sp,
-                                      color: ColorConstants.appPrimaryColor,
-                                    )),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 15.sp,
-                        ),
-                        Container(
-                          height: 250.sp,
-                          width: double.infinity,
-                          margin: EdgeInsets.symmetric(horizontal: 40.sp) + EdgeInsets.only(bottom: 40.sp),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.all(Radius.circular(30.sp)),
-                              border: Border.all(color: ColorConstants.appPrimaryColor)),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      body: Consumer2<LocPaymentProvider, LoadingProvider>(builder: (context, locPaymentProvider, loadingProvider, _) {
+        return ShowLoaderLayer(
+          startLoading: loadingProvider.isLoading,
+          child: Stack(
+            children: [
+              LocRentPaymentHeader(
+                showPaymentDescription: false,
+              ),
+              Container(
+                height: double.infinity,
+                width: double.infinity,
+                decoration: appBackgroundDecorationSetting(
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                margin: EdgeInsets.only(top: 200.sp),
+                child: locPaymentProvider.documentList != [] && locPaymentProvider.documentList.isNotEmpty
+                    ? ShowLocDocumentsList()
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Column(
                             children: [
-                              SizedBox(),
-                              CustomCircleIconButton(
-                                height: 79.sp,
-                                width: 79.sp,
-                                boxColor: ColorConstants.appPrimaryColor,
-                                padding: EdgeInsets.all(20.sp),
-                                iconImage: Image.asset(AssetsImages.outlineCameraIcon),
-                                onTap: () {
-                                  FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
-                                    locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
-                                  });
-                                },
+                              Text(
+                                "Upload",
+                                style: AppTextStyle()
+                                    .boldText()
+                                    .copyWith(color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
                               ),
-                              Text("Supported Formates\nJPEG, PNG, PDF, WORD, PPT",
-                                  textAlign: TextAlign.center,
-                                  style: AppTextStyle().mediumText().copyWith(
+                              Text("your renal documents",
+                                  style: AppTextStyle().regularText().copyWith(
                                         fontSize: 10.sp,
-                                        color: ColorConstants.greyColor,
+                                        color: ColorConstants.appPrimaryColor,
                                       )),
                             ],
                           ),
-                        ),
-                      ],
-                    ),
-            ),
-          ],
+                          SizedBox(
+                            height: 15.sp,
+                          ),
+                          Container(
+                            height: 250.sp,
+                            width: double.infinity,
+                            margin: EdgeInsets.symmetric(horizontal: 40.sp) + EdgeInsets.only(bottom: 40.sp),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(30.sp)),
+                                border: Border.all(color: ColorConstants.appPrimaryColor)),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                SizedBox(),
+                                CustomCircleIconButton(
+                                  height: 79.sp,
+                                  width: 79.sp,
+                                  boxColor: ColorConstants.appPrimaryColor,
+                                  padding: EdgeInsets.all(20.sp),
+                                  iconImage: Image.asset(AssetsImages.outlineCameraIcon),
+                                  onTap: () {
+                                    FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
+                                      locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
+                                    });
+                                  },
+                                ),
+                                Text("Supported Formates\nJPEG, PNG, PDF, WORD, PPT",
+                                    textAlign: TextAlign.center,
+                                    style: AppTextStyle().mediumText().copyWith(
+                                          fontSize: 10.sp,
+                                          color: ColorConstants.greyColor,
+                                        )),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
         );
       }),
     );
@@ -114,6 +124,13 @@ class ShowLocDocumentsList extends StatelessWidget {
                 AssetsImages.outlineCameraIcon,
                 color: ColorConstants.appPrimaryColor,
               ),
+              onTap: () async {
+                final ImagePicker picker = ImagePicker();
+                final XFile? photo = await picker.pickImage(source: ImageSource.camera);
+                if (photo != null) {
+                  locPaymentProvider.setDocumentFiles(context, File(photo.path), multiFiles: null);
+                }
+              },
             ),
           ),
           Expanded(
@@ -189,6 +206,7 @@ class ShowLocDocumentsList extends StatelessWidget {
                                           padding: EdgeInsets.symmetric(horizontal: 3.sp),
                                           child: Column(
                                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 documentData.path.split("/").last,
@@ -220,10 +238,15 @@ class ShowLocDocumentsList extends StatelessWidget {
                                 ),
                                 Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 12.sp),
-                                  child: Icon(
-                                    AppIcons.close,
-                                    color: ColorConstants.greyColor,
-                                    size: 16.sp,
+                                  child: InkWell(
+                                    onTap: () {
+                                      locPaymentProvider.removeDocumentFromList(index);
+                                    },
+                                    child: Icon(
+                                      AppIcons.close,
+                                      color: ColorConstants.greyColor,
+                                      size: 16.sp,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -245,6 +268,11 @@ class ShowLocDocumentsList extends StatelessWidget {
                           LinearGradient(colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
                       fontSize: 9.sp,
                       title: "Add more",
+                      onPressed: () {
+                        FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
+                          locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
+                        });
+                      },
                     ),
                     CustomFilledButton(
                       height: 33.sp,
@@ -256,7 +284,19 @@ class ShowLocDocumentsList extends StatelessWidget {
                       fontSize: 9.sp,
                       title: "Continue",
                       onPressed: () {
-                        Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
+                        // Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
+                        UploadFileService()
+                            .callUploadMultiFilesService(context,
+                                files: locPaymentProvider.documentList,
+                                id: locPaymentProvider.userLocInstallmentResponseModel!.data!.id)
+                            .then((response) {
+                          if (response.responseData!.statusCode == 200 || response.responseData!.statusCode == 201) {
+                            ShowToast().showFlushBar(context, message: response.responseData!.message!);
+                            Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
+                          } else {
+                            ShowToast().showFlushBar(context, message: response.responseData!.message!, error: true);
+                          }
+                        });
                       },
                     ),
                   ],

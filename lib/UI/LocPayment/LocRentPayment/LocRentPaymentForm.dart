@@ -11,6 +11,7 @@ import 'package:turbo_credit/Components/TextField/CustomTextField.dart';
 import 'package:turbo_credit/Components/TextField/SearchDropdownTextField.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
+import 'package:turbo_credit/Services/BankCardService/UserBankCardsService.dart';
 import 'package:turbo_credit/Services/LocInstallmentService/CreateLocInstallmentService.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentHeader.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
@@ -267,6 +268,7 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                                         loadingProvider.setLoading(false);
                                         if (response.responseData!.statusCode == 200 ||
                                             response.responseData!.statusCode == 201) {
+                                          UserBankCardsService().callUserBankCardsService(context);
                                           Navigator.of(context)
                                               .pushNamed(RouteConstant.locRentPaymentUploadDocumentScreenUI);
                                         } else {

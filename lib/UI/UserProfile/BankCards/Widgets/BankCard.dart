@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/Models/BankCardModel/UserBankCardsResponseModel.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class BankCard extends StatelessWidget {
-  const BankCard({super.key});
+  CardData? bankCardData;
+
+  BankCard(this.bankCardData);
 
   @override
   Widget build(BuildContext context) {

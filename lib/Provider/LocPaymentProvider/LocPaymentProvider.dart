@@ -84,6 +84,12 @@ class LocPaymentProvider extends ChangeNotifier {
     return fileSize;
   }
 
+  removeDocumentFromList(int index) {
+    documentList.removeAt(index);
+    documentFileSizeList.removeAt(index);
+    notifyListeners();
+  }
+
   reset() {
     amount.clear();
     documentFileSizeList.clear();

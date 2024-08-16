@@ -111,12 +111,20 @@ class Api {
   Future<dynamic> deleteRequest(String apiEndPoint, {bool sendToken = true, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
+    String? token = await SharedPreferencesService().getString(KeysConstant.accessToken);
+    debugPrint("Token: $token");
     var responseJson;
     try {
       var response = await _dio.delete(apiURLAddress,
-          options: Options(headers: {
-            "Accept": "application/json",
-          }));
+          options: Options(
+              headers: sendToken
+                  ? {
+                      "accept": "application/json",
+                      "Authorization": "Bearer $token",
+                    }
+                  : {
+                      "accept": "application/json",
+                    }));
       responseJson = _returnListResponse(response);
       return responseJson;
     } on DioException catch (e) {

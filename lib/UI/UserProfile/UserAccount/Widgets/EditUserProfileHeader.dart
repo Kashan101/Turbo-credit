@@ -78,7 +78,7 @@ class EditUserProfileHeader extends StatelessWidget {
                           iconImage: Image.asset(AssetsImages.cameraIcon),
                           onTap: () => ImagePickerBottomSheet().imagePickerBottomSheet(context, (response) {
                             if (response) {
-                              UploadFileService().callUploadFileService(context, file: userProfileProvider.userImage);
+                              UploadFileService().callUploadFileService(context, userProfileProvider.userImage);
                             }
                           }),
                         ),
