@@ -87,7 +87,7 @@ class _ExpandedChooseAvatarState extends State<ExpandedChooseAvatar> {
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 5, crossAxisSpacing: 3, mainAxisSpacing: 3),
               itemBuilder: (_, index) => InkWell(
-                onTap: () => userProfileProvider.setSelectUserAvatar(chooseAvatarList[index]),
+                onTap: () => userProfileProvider.setSelectUserAvatar(context, chooseAvatarList[index]),
                 child: Stack(
                   children: [
                     Image.asset(

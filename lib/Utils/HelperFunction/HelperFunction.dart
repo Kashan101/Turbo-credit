@@ -61,12 +61,14 @@ class HelperFunction {
     debugPrint("File Size: ${((bytes / pow(1024, i)).toStringAsFixed(decimals)) + ' ' + suffixes[i]}");
     return ((bytes / pow(1024, i)).toStringAsFixed(decimals)) + ' ' + suffixes[i];
   }
-// Future<File> getImageFileFromAssets(String path) async {
-//   final byteData = await rootServices.load(path);
-//
-//   final file = File('${(await getTemporaryDirectory()).path}/${path.substring(7)}');
-//   await file.writeAsBytes(byteData.buffer.asUint8List(byteData.offsetInBytes, byteData.lengthInBytes));
-//
-//   return file;
-// }
+
+  Future<File> getImageFileFromAssets(String path) async {
+    final byteData = await rootBundle.load('assets/$path');
+
+    final file = File('${(await getTemporaryDirectory()).path}/$path');
+    await file.create(recursive: true);
+    await file.writeAsBytes(byteData.buffer.asUint8List(byteData.offsetInBytes, byteData.lengthInBytes));
+
+    return file;
+  }
 }

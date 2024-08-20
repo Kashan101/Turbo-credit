@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plaid_flutter/plaid_flutter.dart';
 import 'package:turbo_credit/Models/BankCardModel/UserBankCardsResponseModel.dart';
 
 class BankCardsProvider extends ChangeNotifier {
@@ -13,6 +14,14 @@ class BankCardsProvider extends ChangeNotifier {
   setUserBankCardsResponse(UserBankCardsResponseModel response) {
     userBankCardsResponse = response;
     notifyListeners();
+  }
+
+  plaidPayment() {
+    LinkConfiguration configuration = LinkTokenConfiguration(
+      token: "link-sandbox-c70f7fff-669d-4e95-92f4-45baf330124a",
+    );
+
+    PlaidLink.open(configuration: configuration);
   }
 
   reset() {

@@ -30,7 +30,6 @@ class UserProfileData {
   String? sSN;
   dynamic userAccountNumber;
   String? dob;
-  String? password;
   int? pinCode;
   bool? isVerified;
   bool? isSubscribed;
@@ -39,9 +38,12 @@ class UserProfileData {
   String? idFrontPic;
   String? idBackPic;
   String? userImage;
-  int? otp;
+  bool? idFrontPicVerified;
+  bool? idBackPicVerified;
+  bool? userImageVerified;
   String? createdAt;
   String? updatedAt;
+  Address? address;
 
   UserProfileData(
       {this.id,
@@ -51,7 +53,6 @@ class UserProfileData {
       this.sSN,
       this.userAccountNumber,
       this.dob,
-      this.password,
       this.pinCode,
       this.isVerified,
       this.isSubscribed,
@@ -60,9 +61,12 @@ class UserProfileData {
       this.idFrontPic,
       this.idBackPic,
       this.userImage,
-      this.otp,
+      this.idFrontPicVerified,
+      this.idBackPicVerified,
+      this.userImageVerified,
       this.createdAt,
-      this.updatedAt});
+      this.updatedAt,
+      this.address});
 
   UserProfileData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -72,7 +76,6 @@ class UserProfileData {
     sSN = json['SSN'];
     userAccountNumber = json['user_account_number'];
     dob = json['dob'];
-    password = json['password'];
     pinCode = json['pin_code'];
     isVerified = json['is_verified'];
     isSubscribed = json['is_subscribed'];
@@ -81,9 +84,12 @@ class UserProfileData {
     idFrontPic = json['id_front_pic'];
     idBackPic = json['id_back_pic'];
     userImage = json['user_image'];
-    otp = json['otp'];
+    idFrontPicVerified = json['id_front_pic_verified'];
+    idBackPicVerified = json['id_back_pic_verified'];
+    userImageVerified = json['user_image_verified'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    address = json['Address'] != null ? new Address.fromJson(json['Address']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -95,7 +101,6 @@ class UserProfileData {
     data['SSN'] = this.sSN;
     data['user_account_number'] = this.userAccountNumber;
     data['dob'] = this.dob;
-    data['password'] = this.password;
     data['pin_code'] = this.pinCode;
     data['is_verified'] = this.isVerified;
     data['is_subscribed'] = this.isSubscribed;
@@ -104,7 +109,61 @@ class UserProfileData {
     data['id_front_pic'] = this.idFrontPic;
     data['id_back_pic'] = this.idBackPic;
     data['user_image'] = this.userImage;
-    data['otp'] = this.otp;
+    data['id_front_pic_verified'] = this.idFrontPicVerified;
+    data['id_back_pic_verified'] = this.idBackPicVerified;
+    data['user_image_verified'] = this.userImageVerified;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
+    if (this.address != null) {
+      data['Address'] = this.address!.toJson();
+    }
+    return data;
+  }
+}
+
+class Address {
+  int? id;
+  int? userId;
+  String? streetAddress;
+  String? houseNumber;
+  String? city;
+  String? state;
+  String? zipCode;
+  String? createdAt;
+  String? updatedAt;
+
+  Address(
+      {this.id,
+      this.userId,
+      this.streetAddress,
+      this.houseNumber,
+      this.city,
+      this.state,
+      this.zipCode,
+      this.createdAt,
+      this.updatedAt});
+
+  Address.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['user_id'];
+    streetAddress = json['street_address'];
+    houseNumber = json['house_number'];
+    city = json['city'];
+    state = json['state'];
+    zipCode = json['zip_code'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['user_id'] = this.userId;
+    data['street_address'] = this.streetAddress;
+    data['house_number'] = this.houseNumber;
+    data['city'] = this.city;
+    data['state'] = this.state;
+    data['zip_code'] = this.zipCode;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     return data;
