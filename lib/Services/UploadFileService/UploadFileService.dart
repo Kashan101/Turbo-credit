@@ -10,14 +10,11 @@ import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Services/Api/ApiCallExceptions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallFunctions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallResponse.dart';
-import 'package:turbo_credit/Services/ProfileServices/EditProfileService.dart';
-import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 
 class UploadFileService {
   Future<ApiCallResponse<UploadFileResponseModel>> callUploadFileService(BuildContext context, File? file) async {
     try {
-      Provider.of<LoadingProvider>(context, listen: false).setLoading(true);
       FormData formData = FormData();
       if (file != null) {
         formData = FormData.fromMap({
@@ -32,12 +29,6 @@ class UploadFileService {
       debugPrint("UploadFileResponse: $response");
       UploadFileResponseModel responseModel = UploadFileResponseModel.fromJson(response);
       debugPrint("UploadFileResponseModel: ${responseModel.toJson()}");
-
-      await EditProfileService()
-          .callEditProfileService(context, {"user_image": "${ApiUrl.apiBaseUrl}${responseModel.filename}"});
-      await GetProfileService().callGetProfileService(context);
-
-      Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
       return ApiCallResponse.completed(responseModel);
     } on BadRequestException {
       Provider.of<LoadingProvider>(context, listen: false).setLoading(false);

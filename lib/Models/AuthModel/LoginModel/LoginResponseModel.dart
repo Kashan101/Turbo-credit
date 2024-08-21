@@ -44,6 +44,8 @@ class Data {
   String? userImage;
   String? createdAt;
   String? updatedAt;
+  String? isDocsVerified;
+  String? verificationDesc;
   Address? address;
 
   Data(
@@ -63,6 +65,8 @@ class Data {
       this.idFrontPic,
       this.idBackPic,
       this.userImage,
+      this.isDocsVerified,
+      this.verificationDesc,
       this.createdAt,
       this.updatedAt,
       this.address});
@@ -73,6 +77,8 @@ class Data {
     email = json['email'];
     phone = json['phone'];
     sSN = json['SSN'];
+    isDocsVerified = json['is_docs_verified'];
+    verificationDesc = json['verification_desc'];
     userAccountNumber = json['user_account_number'];
     dob = json['dob'];
     password = json['password'];
@@ -96,6 +102,8 @@ class Data {
     data['email'] = this.email;
     data['phone'] = this.phone;
     data['SSN'] = this.sSN;
+    data['is_docs_verified'] = this.isDocsVerified;
+    data['verification_desc'] = this.verificationDesc;
     data['user_account_number'] = this.userAccountNumber;
     data['dob'] = this.dob;
     data['password'] = this.password;

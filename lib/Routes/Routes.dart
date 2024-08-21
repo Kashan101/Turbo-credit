@@ -5,8 +5,10 @@ import 'package:turbo_credit/UI/AppStartUp/AppOnBoardingScreen.dart';
 import 'package:turbo_credit/UI/Auth/ForgetPassword/PasswordResetScreen.dart';
 import 'package:turbo_credit/UI/Auth/Login/Login.dart';
 import 'package:turbo_credit/UI/Auth/Signup/SignUp.dart';
-import 'package:turbo_credit/UI/Auth/Verification/CodeVerificationScreen.dart';
-import 'package:turbo_credit/UI/Auth/Verification/PinCodeScreen.dart';
+import 'package:turbo_credit/UI/Auth/Verification/CodeVerification/CodeVerificationScreen.dart';
+import 'package:turbo_credit/UI/Auth/Verification/CodeVerification/PinCodeScreen.dart';
+import 'package:turbo_credit/UI/Auth/Verification/IdCardVerification/TakeDocumentPictureScreen.dart';
+import 'package:turbo_credit/UI/Auth/Verification/IdCardVerification/VerifyYourIdentity.dart';
 import 'package:turbo_credit/UI/ChartAnalyze/ChartAnalyze.dart';
 import 'package:turbo_credit/UI/Home/GeneralHomePage.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocRentPayment.dart';
@@ -48,6 +50,16 @@ class RouteGenerator {
             ),
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
+      case RouteConstant.verifyYourIdentityUI:
+        return PageTransition(
+            child: VerifyYourIdentityScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
+      case RouteConstant.takeDocumentPictureUI:
+        return PageTransition(
+            child: TakeDocumentPictureScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.pinCodeUI:
         return PageTransition(
             child: PinCodeScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);

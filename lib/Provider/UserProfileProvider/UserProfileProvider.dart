@@ -2,9 +2,14 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Models/ProfileModel/UserProfileResponseModel.dart';
+import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
+import 'package:turbo_credit/Services/ProfileServices/EditProfileService.dart';
+import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
+import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class UserProfileProvider extends ChangeNotifier {
@@ -43,7 +48,18 @@ class UserProfileProvider extends ChangeNotifier {
     if (selectUserAvatar != null) {
       HelperFunction().getImageFileFromAssets(selectUserAvatar!.substring(7)).then((response) {
         print('Image file path: ${response.path}');
-        UploadFileService().callUploadFileService(context, response);
+        Provider.of<LoadingProvider>(context, listen: false).setLoading(true);
+        UploadFileService().callUploadFileService(context, response).then((response) {
+          if (response.responseData != null && response.responseData!.filename != null) {
+            EditProfileService().callEditProfileService(
+                context, {"user_image": "${ApiUrl.apiBaseUrl}${response.responseData!.filename}"}).then((response) {
+              GetProfileService().callGetProfileService(context);
+              Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+            });
+          } else {
+            ShowToast().showFlushBar(context, message: "File can't uploaded successfully", error: true);
+          }
+        });
       });
     }
     notifyListeners();

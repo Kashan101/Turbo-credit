@@ -7,10 +7,12 @@ import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/AppHomeModel/HomeModel.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
+import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
 import 'package:turbo_credit/UI/Home/Widgets/HomeCreditScore.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/DocumentStatus.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 import 'Widgets/HomeBottomNavigation.dart';
@@ -24,32 +26,97 @@ class AppHomeScreen extends StatefulWidget {
 }
 
 class _AppHomeScreenState extends State<AppHomeScreen> {
+  checkUserDocuments() {
+    var userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
+    if (userProfileProvider.userProfileResponse != null) {
+      var userProfileResponse = userProfileProvider.userProfileResponse!.data;
+      if (userProfileResponse!.isDocsVerified == documentStatus.pending.name ||
+          userProfileResponse.isDocsVerified == documentStatus.rejected.name) {
+        showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (BuildContext context) {
+              return SimpleDialog(
+                alignment: Alignment.center,
+                insetPadding: EdgeInsets.all(60.sp),
+                children: [
+                  SizedBox(
+                    height: 20.sp,
+                  ),
+                  Column(
+                    children: [
+                      SimpleDialogOption(
+                        onPressed: () {},
+                        child: Text("Please Upload Documents",
+                            textAlign: TextAlign.center,
+                            style: AppTextStyle()
+                                .mediumText()
+                                .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
+                      ),
+                      SizedBox(
+                        height: 20.sp,
+                      ),
+                      SimpleDialogOption(
+                        onPressed: () {
+                          Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+                            "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+                            "message": userProfileResponse.verificationDesc,
+                          });
+                        },
+                        child: CustomCircleIconButton(
+                          userCard: true,
+                          onTap: () {
+                            Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+                              "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+                              "message": userProfileResponse.verificationDesc,
+                            });
+                          },
+                          icon: AppIcons.keyboardArrowForward,
+                          boxColor: ColorConstants.appPrimaryColor,
+                          iconColor: ColorConstants.whiteColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 20.sp,
+                  ),
+                ],
+              );
+            });
+        Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+          "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+          "message": userProfileResponse.verificationDesc,
+        });
+      }
+    }
+  }
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+
     HelperFunction().setStatusBarSetting();
+    WidgetsBinding.instance.addPostFrameCallback((_) => checkUserDocuments());
   }
 
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Scaffold(
-      body: Consumer2<HomeProvider, LocPaymentProvider>(
-          builder: (context, homeProvider, locPaymentProvider, _) {
+      body: Consumer2<HomeProvider, LocPaymentProvider>(builder: (context, homeProvider, locPaymentProvider, _) {
         return Stack(
           children: [
             HomeHeader(),
             Container(
               decoration: appBackgroundDecorationSetting(
-                  borderRadius:
-                      BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                  borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
               margin: EdgeInsets.only(top: 220.sp),
               child: Column(children: [
                 Expanded(
                   child: ClipRRect(
-                    borderRadius:
-                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
@@ -87,8 +154,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                         padding: EdgeInsets.symmetric(vertical: 8.sp),
                                         child: Text('Get \$25 when you refer a friend',
                                             style: AppTextStyle().mediumText().copyWith(
-                                                fontWeight: FontWeight.bold,
-                                                color: ColorConstants.whiteColor)),
+                                                fontWeight: FontWeight.bold, color: ColorConstants.whiteColor)),
                                       ),
                                       Align(
                                         alignment: Alignment.bottomRight,
@@ -135,8 +201,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                         onTap: () {
                                           if (index != 3) {
                                             locPaymentProvider.locInstallmentType = index + 1;
-                                            Navigator.of(context)
-                                                .pushNamed(RouteConstant.locRentPaymentScreenUI);
+                                            Navigator.of(context).pushNamed(RouteConstant.locRentPaymentScreenUI);
                                           }
                                         },
                                         child: Row(
@@ -167,8 +232,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                                     ColorConstants.cyanColor
                                                                   ])
                                                             : null,
-                                                        borderRadius:
-                                                            BorderRadius.all(Radius.circular(25.sp)),
+                                                        borderRadius: BorderRadius.all(Radius.circular(25.sp)),
                                                       ),
                                                       height: 204.sp,
                                                       width: 130.sp,
@@ -184,9 +248,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                                       color: ColorConstants.whiteColor,
                                                                       fontSize: index == 3 ? 18.sp : 30.sp)),
                                                               Text(locData.description!,
-                                                                  style: AppTextStyle()
-                                                                      .regularText()
-                                                                      .copyWith(
+                                                                  style: AppTextStyle().regularText().copyWith(
                                                                         color: ColorConstants.whiteColor,
                                                                         fontSize: index == 3 ? 8.sp : 12.sp,
                                                                       )),

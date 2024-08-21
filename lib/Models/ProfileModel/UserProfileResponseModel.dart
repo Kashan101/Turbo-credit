@@ -42,6 +42,8 @@ class UserProfileData {
   bool? idBackPicVerified;
   bool? userImageVerified;
   String? createdAt;
+  String? isDocsVerified;
+  String? verificationDesc;
   String? updatedAt;
   Address? address;
 
@@ -59,6 +61,8 @@ class UserProfileData {
       this.role,
       this.status,
       this.idFrontPic,
+      this.isDocsVerified,
+      this.verificationDesc,
       this.idBackPic,
       this.userImage,
       this.idFrontPicVerified,
@@ -79,6 +83,8 @@ class UserProfileData {
     pinCode = json['pin_code'];
     isVerified = json['is_verified'];
     isSubscribed = json['is_subscribed'];
+    isDocsVerified = json['is_docs_verified'];
+    verificationDesc = json['verification_desc'];
     role = json['role'];
     status = json['status'];
     idFrontPic = json['id_front_pic'];
@@ -99,6 +105,8 @@ class UserProfileData {
     data['email'] = this.email;
     data['phone'] = this.phone;
     data['SSN'] = this.sSN;
+    data['is_docs_verified'] = this.isDocsVerified;
+    data['verification_desc'] = this.verificationDesc;
     data['user_account_number'] = this.userAccountNumber;
     data['dob'] = this.dob;
     data['pin_code'] = this.pinCode;

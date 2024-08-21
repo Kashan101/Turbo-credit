@@ -6,10 +6,14 @@ import 'package:turbo_credit/Components/AppNetworkImage/AppNetworkImage.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:turbo_credit/Services/ProfileServices/EditProfileService.dart';
+import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
+import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
@@ -81,7 +85,21 @@ class UserAccountHeader extends StatelessWidget {
                           iconImage: Image.asset(AssetsImages.cameraIcon),
                           onTap: () => ImagePickerBottomSheet().imagePickerBottomSheet(context, (response) {
                             if (response) {
-                              UploadFileService().callUploadFileService(context, userProfileProvider.userImage);
+                              loadingProvider.setLoading(true);
+                              UploadFileService()
+                                  .callUploadFileService(context, userProfileProvider.userImage)
+                                  .then((response) {
+                                if (response.responseData != null && response.responseData!.filename != null) {
+                                  EditProfileService().callEditProfileService(context, {
+                                    "user_image": "${ApiUrl.apiBaseUrl}${response.responseData!.filename}"
+                                  }).then((response) {
+                                    GetProfileService().callGetProfileService(context);
+                                    loadingProvider.setLoading(false);
+                                  });
+                                } else {
+                                  ShowToast().showToast(context, "File can't uploaded successfully");
+                                }
+                              });
                             }
                           }),
                         ),

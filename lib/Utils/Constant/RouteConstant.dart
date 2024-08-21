@@ -4,6 +4,8 @@ class RouteConstant {
   static const String loginUI = 'login_screen';
   static const String signupUI = 'signup_screen';
   static const String codeVerificationUI = 'code_verification_screen';
+  static const String verifyYourIdentityUI = 'verify_your_identity_screen';
+  static const String takeDocumentPictureUI = 'take_document_picture_screen';
   static const String pinCodeUI = 'pin_code_screen';
   static const String passwordResetUI = 'password_reset_screen';
   static const String termsPrivacyPolicyUI = 'terms_privacy_policy_screen';

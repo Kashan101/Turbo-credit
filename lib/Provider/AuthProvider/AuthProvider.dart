@@ -1,6 +1,16 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Models/AuthModel/LoginModel/LoginResponseModel.dart';
 import 'package:turbo_credit/Models/AuthModel/SignModel/SignupResponseModel.dart';
+import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
+import 'package:turbo_credit/Services/ProfileServices/EditProfileService.dart';
+import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
+import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
+import 'package:turbo_credit/Utils/Constant/DocumentStatus.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -31,6 +41,10 @@ class AuthProvider extends ChangeNotifier {
   final globalKeySignupStep3 = GlobalKey<FormState>();
   FocusNode otpFocusNode = FocusNode();
 
+  File? idCardFrontSideImage;
+  File? idCardBackSideImage;
+  File? userImage;
+
   setIsObscure() {
     isObscure = !isObscure;
     notifyListeners();
@@ -60,9 +74,53 @@ class AuthProvider extends ChangeNotifier {
     signupResponse = response;
     notifyListeners();
   }
+
   setDob(DateTime dateTime) {
     dobController.text = HelperFunction().changeDateTimeFormat("dd/MM/yyyy", "$dateTime");
     notifyListeners();
+  }
+
+  setUserDocumentImage(context, File? file, String dataType) {
+    if (dataType == "id_front") {
+      idCardFrontSideImage = file;
+      ShowToast().showFlushBar(context, message: "Now take card back side image", durationSecond: 5);
+    } else if (dataType == "id_back") {
+      idCardBackSideImage = file;
+      ShowToast().showFlushBar(context, message: "Now take selfie", durationSecond: 5);
+    } else if (dataType == "user_image") {
+      userImage = file;
+      uploadDocument(context);
+    } else {}
+    notifyListeners();
+  }
+
+  uploadDocument(context) async {
+    Provider.of<LoadingProvider>(context, listen: false).setLoading(true);
+    var idCardFront = await UploadFileService().callUploadFileService(context, idCardFrontSideImage);
+    var idCardBack = await UploadFileService().callUploadFileService(context, idCardBackSideImage);
+    var user = await UploadFileService().callUploadFileService(context, userImage);
+    if (idCardFront.responseData != null &&
+        idCardFront.responseData!.filename != null &&
+        idCardBack.responseData != null &&
+        idCardBack.responseData!.filename != null &&
+        user.responseData != null &&
+        user.responseData!.filename != null) {
+      EditProfileService().callEditProfileService(context, {
+        "id_front_pic": "${ApiUrl.apiBaseUrl}${idCardFront.responseData!.filename}",
+        "id_back_pic": "${ApiUrl.apiBaseUrl}${idCardBack.responseData!.filename}",
+        "user_image": "${ApiUrl.apiBaseUrl}${user.responseData!.filename}",
+        "is_docs_verified": documentStatus.uploaded.name,
+      }).then((response) {
+        Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+        ShowToast().showFlushBar(context, message: "File uploaded successfully");
+        Future.delayed(Duration(seconds: 2), () {
+          Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
+        });
+      });
+    } else {
+      Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+      ShowToast().showFlushBar(context, message: "File can't uploaded successfully", error: true);
+    }
   }
 
   reset() {
