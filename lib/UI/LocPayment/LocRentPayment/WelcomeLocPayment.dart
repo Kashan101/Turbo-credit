@@ -4,19 +4,21 @@ import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
-import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentBody.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/WelcomeLocPaymentBody.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
-class LocRentPaymentScreen extends StatefulWidget {
-  const LocRentPaymentScreen({super.key});
+class WelcomeLocPaymentScreen extends StatefulWidget {
+  var data;
+
+  WelcomeLocPaymentScreen({this.data});
 
   @override
-  State<LocRentPaymentScreen> createState() => _LocRentPaymentScreenState();
+  State<WelcomeLocPaymentScreen> createState() => _WelcomeLocPaymentScreenState();
 }
 
-class _LocRentPaymentScreenState extends State<LocRentPaymentScreen> {
+class _WelcomeLocPaymentScreenState extends State<WelcomeLocPaymentScreen> {
   @override
   void initState() {
     // TODO: implement initState
@@ -56,11 +58,11 @@ class _LocRentPaymentScreenState extends State<LocRentPaymentScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
-                      "LOC",
+                      widget.data['locTitle'],
                       style: AppTextStyle().boldText(),
                     ),
                     Text(
-                      "on Rent Payment",
+                      widget.data['locDescription'],
                       style: AppTextStyle().mediumText().copyWith(fontSize: 14.sp),
                     ),
                   ],
@@ -72,7 +74,10 @@ class _LocRentPaymentScreenState extends State<LocRentPaymentScreen> {
               ],
             ),
           ),
-          Expanded(child: LocRentPaymentBody()),
+          Expanded(
+              child: WelcomeLocPaymentBody(
+            data: widget.data,
+          )),
           Container(
             height: 60.sp,
             width: double.infinity,
@@ -82,7 +87,10 @@ class _LocRentPaymentScreenState extends State<LocRentPaymentScreen> {
               userCard: true,
               icon: AppIcons.keyboardArrowForward,
               onTap: () {
-                Navigator.of(context).pushNamed(RouteConstant.locRentPaymentFormScreenUI);
+                widget.data['locId'] == 4
+                    ? Navigator.of(context)
+                        .pushNamed(RouteConstant.locCreditBuilderFormScreenUI, arguments: widget.data)
+                    : Navigator.of(context).pushNamed(RouteConstant.locPaymentFormScreenUI, arguments: widget.data);
               },
             ),
           ),

@@ -26,77 +26,13 @@ class AppHomeScreen extends StatefulWidget {
 }
 
 class _AppHomeScreenState extends State<AppHomeScreen> {
-  checkUserDocuments() {
-    var userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
-    if (userProfileProvider.userProfileResponse != null) {
-      var userProfileResponse = userProfileProvider.userProfileResponse!.data;
-      if (userProfileResponse!.isDocsVerified == documentStatus.pending.name ||
-          userProfileResponse.isDocsVerified == documentStatus.rejected.name) {
-        showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (BuildContext context) {
-              return SimpleDialog(
-                alignment: Alignment.center,
-                insetPadding: EdgeInsets.all(60.sp),
-                children: [
-                  SizedBox(
-                    height: 20.sp,
-                  ),
-                  Column(
-                    children: [
-                      SimpleDialogOption(
-                        onPressed: () {},
-                        child: Text("Please Upload Documents",
-                            textAlign: TextAlign.center,
-                            style: AppTextStyle()
-                                .mediumText()
-                                .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
-                      ),
-                      SizedBox(
-                        height: 20.sp,
-                      ),
-                      SimpleDialogOption(
-                        onPressed: () {
-                          Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-                            "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
-                            "message": userProfileResponse.verificationDesc,
-                          });
-                        },
-                        child: CustomCircleIconButton(
-                          userCard: true,
-                          onTap: () {
-                            Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-                              "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
-                              "message": userProfileResponse.verificationDesc,
-                            });
-                          },
-                          icon: AppIcons.keyboardArrowForward,
-                          boxColor: ColorConstants.appPrimaryColor,
-                          iconColor: ColorConstants.whiteColor,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 20.sp,
-                  ),
-                ],
-              );
-            });
-        Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-          "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
-          "message": userProfileResponse.verificationDesc,
-        });
-      }
-    }
-  }
+  UserProfileProvider? userProfileProvider;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-
+    userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
     HelperFunction().setStatusBarSetting();
     WidgetsBinding.instance.addPostFrameCallback((_) => checkUserDocuments());
   }
@@ -199,10 +135,13 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                       var locData = homeLocData[index];
                                       return InkWell(
                                         onTap: () {
-                                          if (index != 3) {
-                                            locPaymentProvider.locInstallmentType = index + 1;
-                                            Navigator.of(context).pushNamed(RouteConstant.locRentPaymentScreenUI);
-                                          }
+                                          locPaymentProvider.locInstallmentType = index + 1;
+                                          Navigator.of(context).pushNamed(RouteConstant.WelcomeLocPaymentScreenUI,
+                                              arguments: {
+                                                "locTitle": locData.title!,
+                                                "locDescription": locData.description1!,
+                                                "locId": index + 1
+                                              });
                                         },
                                         child: Row(
                                           children: [
@@ -243,11 +182,17 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                               child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
-                                                              Text(locData.title!,
+                                                              Text(
+                                                                  index == 3
+                                                                      ? "${locData.title! + "\n" + locData.description1!}"
+                                                                      : locData.title!,
                                                                   style: AppTextStyle().boldText().copyWith(
                                                                       color: ColorConstants.whiteColor,
                                                                       fontSize: index == 3 ? 18.sp : 30.sp)),
-                                                              Text(locData.description!,
+                                                              Text(
+                                                                  index == 3
+                                                                      ? locData.description2!
+                                                                      : locData.description1!,
                                                                   style: AppTextStyle().regularText().copyWith(
                                                                         color: ColorConstants.whiteColor,
                                                                         fontSize: index == 3 ? 8.sp : 12.sp,
@@ -334,5 +279,87 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
         );
       }),
     );
+  }
+
+  checkUserDocuments() {
+    if (userProfileProvider!.userProfileResponse != null) {
+      var userProfileResponse = userProfileProvider!.userProfileResponse!.data;
+      if (userProfileResponse!.isDocsVerified == documentStatus.pending.name ||
+          userProfileResponse.isDocsVerified == documentStatus.rejected.name ||
+          userProfileResponse.isDocsVerified == documentStatus.uploaded.name) {
+        showDialog(
+            context: context,
+            barrierDismissible: false,
+            useRootNavigator: false,
+            builder: (BuildContext context) {
+              return PopScope(
+                canPop: false,
+                onPopInvoked: (value) {
+                  print(value);
+                },
+                child: SimpleDialog(
+                  alignment: Alignment.center,
+                  insetPadding: EdgeInsets.all(60.sp),
+                  children: [
+                    SizedBox(
+                      height: 20.sp,
+                    ),
+                    Column(
+                      children: [
+                        SimpleDialogOption(
+                          onPressed: () {},
+                          child: Text(
+                              userProfileResponse.isDocsVerified == documentStatus.uploaded.name
+                                  ? "Please wait, your document is pending verification by the admin."
+                                  : "Please Upload the Documents",
+                              textAlign: TextAlign.center,
+                              style: AppTextStyle()
+                                  .mediumText()
+                                  .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
+                        ),
+                        SizedBox(
+                          height: 20.sp,
+                        ),
+                        userProfileResponse.isDocsVerified == documentStatus.uploaded.name
+                            ? SizedBox()
+                            : SimpleDialogOption(
+                                onPressed: () {
+                                  Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+                                    "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+                                    "message": userProfileResponse.verificationDesc,
+                                  });
+                                },
+                                child: CustomCircleIconButton(
+                                  userCard: true,
+                                  onTap: () {
+                                    Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+                                      "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+                                      "message": userProfileResponse.verificationDesc,
+                                    });
+                                  },
+                                  icon: AppIcons.keyboardArrowForward,
+                                  boxColor: ColorConstants.appPrimaryColor,
+                                  iconColor: ColorConstants.whiteColor,
+                                ),
+                              ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 20.sp,
+                    ),
+                  ],
+                ),
+              );
+            });
+        if (userProfileResponse.isDocsVerified == documentStatus.uploaded.name ||
+            userProfileResponse.isDocsVerified == documentStatus.verified.name) {
+        } else {
+          Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+            "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+            "message": userProfileResponse.verificationDesc,
+          });
+        }
+      }
+    }
   }
 }

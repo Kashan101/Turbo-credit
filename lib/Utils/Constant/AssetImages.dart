@@ -5,6 +5,12 @@ class AssetsImages {
   static const String onBoardingImage1 = 'assets/images/appOnBoardingImage1.png';
   static const String onBoardingImage2 = 'assets/images/appOnBoardingImage2.png';
   static const String onBoardingImage3 = 'assets/images/appOnBoardingImage3.png';
+  static const String onBoardingImage4 = 'assets/images/appOnBoardingImage4.png';
+  static const String onBoardingImage5 = 'assets/images/appOnBoardingImage5.png';
+  static const String onBoardingImage6 = 'assets/images/appOnBoardingImage6.png';
+  static const String onBoardingImage7 = 'assets/images/appOnBoardingImage7.png';
+  static const String onBoardingImage8 = 'assets/images/appOnBoardingImage8.png';
+  static const String onBoardingImage9 = 'assets/images/appOnBoardingImage9.png';
   static const String moreCoinsImage = 'assets/images/moreCoins.png';
   static const String coinImage = 'assets/images/coin.png';
   static const String carImage = 'assets/images/car.png';
@@ -24,6 +30,7 @@ class AssetsImages {
   static const String dotHalfCircleImage = 'assets/images/dotHalfCircle.png';
   static const String bankCardVectorImage = 'assets/images/bankCardVector.png';
   static const String compassImage = 'assets/images/compass.png';
+  static const String twoHandImage = 'assets/images/twoHand.png';
   static const String documentVectorImage = 'assets/images/documentVector.png';
   static const String profileAvatar1Image = 'assets/images/profileAvatar1.png';
   static const String profileAvatar2Image = 'assets/images/profileAvatar2.png';
@@ -36,6 +43,16 @@ class AssetsImages {
   static const String profileAvatar9Image = 'assets/images/profileAvatar9.png';
   static const String profileAvatar10Image = 'assets/images/profileAvatar10.png';
   static const String profileAvatar11Image = 'assets/images/profileAvatar11.png';
+  static const String carOnHandImage = 'assets/images/carOnHand.png';
+  static const String clockImage = 'assets/images/clock.png';
+  static const String clockWithCashImage = 'assets/images/clockWithCash.png';
+  static const String housePaymentImage = 'assets/images/housePayment.png';
+  static const String mobileCardPaymentImage = 'assets/images/mobileCardPayment.png';
+  static const String openLockImage = 'assets/images/openLock.png';
+  static const String piChartImage = 'assets/images/piChart.png';
+  static const String saveCardMoneyImage = 'assets/images/saveCardMoney.png';
+  static const String timerImage = 'assets/images/timer.png';
+  static const String personHiImage = 'assets/images/personHi.png';
   static const String arrowIcon = 'assets/icons/arrowIcon.svg';
   static const String noImageIcon = 'assets/icons/no_image.png';
   static const String cameraIcon = 'assets/icons/camera.png';

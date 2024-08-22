@@ -13,15 +13,17 @@ import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/Services/BankCardService/UserBankCardsService.dart';
 import 'package:turbo_credit/Services/LocInstallmentService/CreateLocInstallmentService.dart';
-import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentHeader.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocPaymentHeader.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
-class LocRentPaymentFormScreen extends StatelessWidget {
-  LocRentPaymentFormScreen({super.key});
+class LocPaymentFormScreen extends StatelessWidget {
+  var data;
+
+  LocPaymentFormScreen({this.data});
 
   final _formKey = GlobalKey<FormState>();
 
@@ -35,7 +37,10 @@ class LocRentPaymentFormScreen extends StatelessWidget {
             key: _formKey,
             child: Stack(
               children: [
-                LocRentPaymentHeader(),
+                LocRentPaymentHeader(
+                  data: data,
+                  showPaymentDescription: data["locId"] == 1,
+                ),
                 Container(
                   height: double.infinity,
                   width: double.infinity,
@@ -270,7 +275,7 @@ class LocRentPaymentFormScreen extends StatelessWidget {
                                             response.responseData!.statusCode == 201) {
                                           UserBankCardsService().callUserBankCardsService(context);
                                           Navigator.of(context)
-                                              .pushNamed(RouteConstant.locRentPaymentUploadDocumentScreenUI);
+                                              .pushNamed(RouteConstant.locPaymentUploadDocumentScreenUI);
                                         } else {
                                           ShowToast().showFlushBar(context,
                                               message: response.responseData!.message!, error: true);

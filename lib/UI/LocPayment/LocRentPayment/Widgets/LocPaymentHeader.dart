@@ -8,8 +8,10 @@ import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class LocRentPaymentHeader extends StatelessWidget {
   bool showPaymentDescription;
+  var data;
+  Widget? descriptionWidget;
 
-  LocRentPaymentHeader({this.showPaymentDescription = true});
+  LocRentPaymentHeader({this.showPaymentDescription = true, this.data, this.descriptionWidget});
 
   @override
   Widget build(BuildContext context) {
@@ -38,13 +40,13 @@ class LocRentPaymentHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                "LOC",
+                data['locTitle'],
                 style: AppTextStyle()
                     .boldText()
                     .copyWith(color: ColorConstants.whiteColor, fontSize: 60.sp, height: 1),
               ),
               Text(
-                "on Rent Payment",
+                data['locDescription'],
                 style: AppTextStyle().mediumText().copyWith(
                       fontSize: 14.sp,
                       color: ColorConstants.whiteColor,
@@ -54,8 +56,9 @@ class LocRentPaymentHeader extends StatelessWidget {
                 height: 20.sp,
               ),
               showPaymentDescription
-                  ? Align(
-                      alignment: Alignment.center,
+                  ? descriptionWidget ??
+                      Align(
+                        alignment: Alignment.center,
                       child: RichText(
                         text: TextSpan(
                             text: 'Pay is low \$',

@@ -1,3 +1,4 @@
+import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -37,38 +38,13 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
             decoration: BoxDecoration(
                 image: DecorationImage(fit: BoxFit.cover, image: AssetImage(AssetsImages.onBoardingBG))),
           ),
-          Column(
-            children: [
-              SizedBox(height: 50),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(appOnBoardingData.length, (index) {
-                  return Flexible(
-                    child: Container(
-                      margin: EdgeInsets.symmetric(horizontal: 6.sp),
-                      width: double.infinity,
-                      height: 2,
-                      decoration: BoxDecoration(
-                          color: _currentIndex == index
-                              ? ColorConstants.whiteColor
-                              : ColorConstants.whiteColor.withOpacity(0.5),
-                          borderRadius: BorderRadius.all(Radius.circular(4.sp))),
-                    ),
-                  );
-                }),
-              ),
-              Expanded(
-                child: PageView(
-                    controller: _pageController,
-                    onPageChanged: _onPageChanged,
-                    children: List.generate(appOnBoardingData.length, (index) {
-                      var data = appOnBoardingData[_currentIndex];
-                      return _buildPage(
-                          title: data.title!, description: data.description!, imagePath: data.image!);
-                    })),
-              ),
-            ],
-          ),
+          PageView(
+              controller: _pageController,
+              onPageChanged: _onPageChanged,
+              children: List.generate(appOnBoardingData.length, (index) {
+                var data = appOnBoardingData[_currentIndex];
+                return _buildPage(title: data.title!, description: data.description!, imagePath: data.image!);
+              })),
         ],
       ),
     );
@@ -81,30 +57,36 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
   }) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 30.sp),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 20.0),
-              child: Image.asset(imagePath, fit: BoxFit.cover),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: AppTextStyle().boldText().copyWith(fontSize: 22.sp, color: ColorConstants.whiteColor),
             ),
+            Image.asset(imagePath, fit: BoxFit.cover),
             Column(
               children: [
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyle().boldText().copyWith(fontSize: 22.sp),
+                DotsIndicator(
+                  dotsCount: appOnBoardingData.length,
+                  position: _currentIndex,
+                  decorator: DotsDecorator(
+                    color: ColorConstants.whiteColor, // Inactive color
+                    activeColor: ColorConstants.appPrimaryColor,
+                    size: Size.square(16.0),
+                    activeSize: Size.square(16.0),
+                  ),
                 ),
-                SizedBox(height: 8.sp),
+                SizedBox(height: 30.sp),
                 Text(
                   description,
                   textAlign: TextAlign.center,
                   style: AppTextStyle()
-                      .regularText()
-                      .copyWith(color: ColorConstants.blackColor.withOpacity(0.6)),
+                      .regularText().copyWith(color: ColorConstants.blackColor),
                 ),
-                SizedBox(height: 30.sp),
+                SizedBox(height: 50.sp),
                 CustomFilledButton(
                   height: 56.sp,
                   disableButton: false,
@@ -128,3 +110,20 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
     );
   }
 }
+// Row(
+//   mainAxisAlignment: MainAxisAlignment.center,
+//   children: List.generate(appOnBoardingData.length, (index) {
+//     return Flexible(
+//       child: Container(
+//         margin: EdgeInsets.symmetric(horizontal: 6.sp),
+//         width: double.infinity,
+//         height: 2,
+//         decoration: BoxDecoration(
+//             color: _currentIndex == index
+//                 ? ColorConstants.whiteColor
+//                 : ColorConstants.whiteColor.withOpacity(0.5),
+//             borderRadius: BorderRadius.all(Radius.circular(4.sp))),
+//       ),
+//     );
+//   }),
+// ),

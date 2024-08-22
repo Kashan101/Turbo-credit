@@ -180,6 +180,7 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                     if (authProvider.idCardFrontSideImage != null &&
                         authProvider.idCardBackSideImage != null &&
                         authProvider.userImage != null) {
+                      authProvider.uploadDocument(context);
                     } else {
                       ShowToast().showFlushBar(context, message: "First please upload all document", error: true);
                     }

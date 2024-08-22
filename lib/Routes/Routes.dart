@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:turbo_credit/UI/AppStartUp/SplashScreen.dart';
 import 'package:turbo_credit/UI/AppStartUp/AppOnBoardingScreen.dart';
+import 'package:turbo_credit/UI/AppStartUp/WelcomeToFinancial.dart';
 import 'package:turbo_credit/UI/Auth/ForgetPassword/PasswordResetScreen.dart';
 import 'package:turbo_credit/UI/Auth/Login/Login.dart';
 import 'package:turbo_credit/UI/Auth/Signup/SignUp.dart';
@@ -11,9 +12,10 @@ import 'package:turbo_credit/UI/Auth/Verification/IdCardVerification/TakeDocumen
 import 'package:turbo_credit/UI/Auth/Verification/IdCardVerification/VerifyYourIdentity.dart';
 import 'package:turbo_credit/UI/ChartAnalyze/ChartAnalyze.dart';
 import 'package:turbo_credit/UI/Home/GeneralHomePage.dart';
-import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocRentPayment.dart';
-import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocRentPaymentForm.dart';
-import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocRentPaymentUploadDocument.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/WelcomeLocPayment.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocPaymentForm.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocPaymentUploadDocument.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuilderForm.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/AddBankCard.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/UserBankCards.dart';
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/InviteFriendStatusScreen.dart';
@@ -31,6 +33,9 @@ class RouteGenerator {
     switch (settings.name) {
       case RouteConstant.initialRoute:
         return PageTransition(child: const SplashScreen(), type: PageTransitionType.fade, duration: animationDuration);
+      case RouteConstant.welcomeToFinancialUI:
+        return PageTransition(
+            child: const WelcomeToFinancialScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.appOnBoardingUI:
         return PageTransition(
             child: const AppOnBoardingScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
@@ -87,16 +92,31 @@ class RouteGenerator {
       case RouteConstant.userAccountScreenUI:
         return PageTransition(
             child: UserAccountScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
-      case RouteConstant.locRentPaymentScreenUI:
+      case RouteConstant.WelcomeLocPaymentScreenUI:
         return PageTransition(
-            child: LocRentPaymentScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
-      case RouteConstant.locRentPaymentFormScreenUI:
-        return PageTransition(
-            child: LocRentPaymentFormScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
-      case RouteConstant.locRentPaymentUploadDocumentScreenUI:
-        return PageTransition(
-            child: LocRentPaymentUploadDocumentScreen(),
+            child: WelcomeLocPaymentScreen(
+              data: routeArgs,
+            ),
             type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
+      case RouteConstant.locPaymentFormScreenUI:
+        return PageTransition(
+            child: LocPaymentFormScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
+      case RouteConstant.locCreditBuilderFormScreenUI:
+        return PageTransition(
+            child: LocCreditBuilderFormScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
+
+      case RouteConstant.locPaymentUploadDocumentScreenUI:
+        return PageTransition(
+            child: LocPaymentUploadDocumentScreen(), type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       case RouteConstant.editUserNameAndEmailAccountScreenUI:
         return PageTransition(

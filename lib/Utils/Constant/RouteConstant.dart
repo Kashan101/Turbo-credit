@@ -1,5 +1,6 @@
 class RouteConstant {
   static const String initialRoute = '/';
+  static const String welcomeToFinancialUI = 'welcome_to_financial_screen';
   static const String appOnBoardingUI = 'app_on_boarding_screen';
   static const String loginUI = 'login_screen';
   static const String signupUI = 'signup_screen';
@@ -16,9 +17,10 @@ class RouteConstant {
   static const String chartAnalyzeScreenUI = 'chart_analyze_screen';
   static const String userAccountScreenUI = 'user_account_screen';
   static const String editUserNameAndEmailAccountScreenUI = 'edit_user_name_email_account_screen';
-  static const String locRentPaymentScreenUI = 'loc_rent_payment_screen';
-  static const String locRentPaymentFormScreenUI = 'loc_rent_payment_form_screen';
-  static const String locRentPaymentUploadDocumentScreenUI = 'loc_rent_payment_upload_document_screen';
+  static const String WelcomeLocPaymentScreenUI = 'welcome_loc_payment_screen';
+  static const String locPaymentFormScreenUI = 'loc_payment_form_screen';
+  static const String locCreditBuilderFormScreenUI = 'loc_credit_builder_form_screen';
+  static const String locPaymentUploadDocumentScreenUI = 'loc_payment_upload_document_screen';
   static const String userBankCardsScreenUI = 'user_bank_cards_screen';
   static const String userAddBankCardsScreenUI = 'user_add_bank_cards_screen';
 }

@@ -30,9 +30,9 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
 
   @override
   Widget build(BuildContext context) {
-    Color borderColor = widget.circleBox! ? ColorConstants.blackColor : ColorConstants.transparent,
+    Color borderColor = widget.circleBox! ? ColorConstants.blackColor : ColorConstants.fieldColor,
         errorColor = ColorConstants.redColor,
-        fillColor = widget.circleBox! ? ColorConstants.transparent : ColorConstants.fieldColor;
+        fillColor = widget.circleBox! ? ColorConstants.transparent : ColorConstants.transparent;
     final defaultPinTheme = PinTheme(
       width: widget.circleBox! ? 14.sp : 45.sp,
       height: widget.circleBox! ? 14.sp : 45.sp,

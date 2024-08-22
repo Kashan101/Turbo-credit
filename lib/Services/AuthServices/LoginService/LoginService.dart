@@ -7,6 +7,7 @@ import 'package:turbo_credit/Services/Api/ApiCallExceptions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallFunctions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallResponse.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
+import 'package:turbo_credit/Utils/Globals.dart' as globals;
 
 class LoginService {
   Future<ApiCallResponse<LoginResponseModel>> callLoginService(
@@ -15,7 +16,12 @@ class LoginService {
     try {
       var authProvider = Provider.of<AuthProvider>(context, listen: false);
       LoginRequestModel requestModel = LoginRequestModel(
-          email: authProvider.emailController.text, password: authProvider.passwordController.text);
+          email: authProvider.emailController.text.isNotEmpty ? authProvider.emailController.text : null,
+          password: authProvider.passwordController.text.isNotEmpty ? authProvider.passwordController.text : null,
+          deviceToken: globals.fcmToken,
+          pinCode: authProvider.emailController.text.isNotEmpty && authProvider.passwordController.text.isNotEmpty
+              ? null
+              : int.parse(authProvider.confirmPinCodeController.text));
       debugPrint("LoginRequestModel: ${requestModel.toJson()}");
       var response = await Api().postRequest(ApiUrl.login, requestModel.toJson());
       debugPrint("LoginResponse: $response");

@@ -105,6 +105,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           size: 24.sp,
                         ),
                       ),
+                      onChange: (value) {
+                        _formKey.currentState!.validate();
+                      },
                       validator: (value) => value != null && value.isNotEmpty
                           ? value.length >= 8
                               ? null
@@ -149,64 +152,73 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     Column(
                       children: [
-                        Text("Or"),
-                        Text(
-                          "pin code",
-                          style: AppTextStyle().mediumText(),
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        CustomPinPutBox(
-                          controller: authProvider.confirmPinCodeController,
-                          isObscure: true,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        InkWell(
-                          onTap: () {
-                            if (authProvider.emailController.text != "" &&
-                                authProvider.emailController.text.isNotEmpty) {
-                              loadingProvider.callUnFocus(context);
-                              loadingProvider.setLoading(true);
-                              SendOTPService().callSendOTPService(context).then((response) {
-                                loadingProvider.setLoading(false);
-                                if (response.responseData!.statusCode == 200 ||
-                                    response.responseData!.statusCode == 201) {
-                                  ShowToast().showFlushBar(context, message: response.responseData!.message!);
-                                  Future.delayed(Duration(seconds: 2), () {
-                                    Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
-                                        arguments: {"comeFromForgetPassword": false});
-                                  });
-                                } else {
-                                  ShowToast()
-                                      .showFlushBar(context, message: response.responseData!.message!, error: true);
-                                }
-                              });
-                            } else {
-                              ShowToast().showFlushBar(context,
-                                  message: "Please enter email address to reset the password", error: true);
-                            }
-                          },
-                          child: Align(
-                            alignment: Alignment.topRight,
-                            child: Text(
-                              'Forgot pin',
-                              style: AppTextStyle().regularText().copyWith(
-                                    fontSize: 12.sp,
-                                    decoration: TextDecoration.underline,
+                        globals.isUserEnableThePin!
+                            ? Column(
+                                children: [
+                                  Text("Or"),
+                                  Text(
+                                    "pin code",
+                                    style: AppTextStyle().mediumText(),
                                   ),
-                            ),
-                          ),
-                        ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  CustomPinPutBox(
+                                    controller: authProvider.confirmPinCodeController,
+                                    isObscure: true,
+                                  ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      if (authProvider.emailController.text != "" &&
+                                          authProvider.emailController.text.isNotEmpty) {
+                                        loadingProvider.callUnFocus(context);
+                                        loadingProvider.setLoading(true);
+                                        SendOTPService().callSendOTPService(context).then((response) {
+                                          loadingProvider.setLoading(false);
+                                          if (response.responseData!.statusCode == 200 ||
+                                              response.responseData!.statusCode == 201) {
+                                            ShowToast().showFlushBar(context, message: response.responseData!.message!);
+                                            Future.delayed(Duration(seconds: 2), () {
+                                              Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
+                                                  arguments: {"comeFromForgetPassword": false});
+                                            });
+                                          } else {
+                                            ShowToast().showFlushBar(context,
+                                                message: response.responseData!.message!, error: true);
+                                          }
+                                        });
+                                      } else {
+                                        ShowToast().showFlushBar(context,
+                                            message: "Please enter email address to reset the password", error: true);
+                                      }
+                                    },
+                                    child: Align(
+                                      alignment: Alignment.topRight,
+                                      child: Text(
+                                        'Forgot pin',
+                                        style: AppTextStyle().regularText().copyWith(
+                                              fontSize: 12.sp,
+                                              decoration: TextDecoration.underline,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : SizedBox(),
                         Padding(
                           padding: EdgeInsets.symmetric(vertical: 15.sp),
                           child: CustomFilledButton(
                             disableButton: false,
                             title: "Sign in",
                             onPressed: () {
-                              if (_formKey.currentState!.validate()) {
+                              if ((authProvider.emailController.text.isNotEmpty &&
+                                      authProvider.passwordController.text.isNotEmpty &&
+                                      _formKey.currentState!.validate()) ||
+                                  authProvider.confirmPinCodeController.text.isNotEmpty) {
                                 loadingProvider.callUnFocus(context);
                                 loadingProvider.setLoading(true);
                                 LoginService().callLoginService(context).then((response) {
@@ -215,11 +227,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                       response.responseData!.statusCode == 201) {
                                     SharedPreferencesService()
                                         .setString(KeysConstant.accessToken, response.responseData!.accessToken);
-                                    SharedPreferencesService()
-                                        .setString(KeysConstant.userId, "${response.responseData!.data!.id}");
+
                                     globals.userId = response.responseData!.data!.id;
                                     if (response.responseData!.data!.isVerified == true &&
                                         response.responseData!.data!.pinCode != null) {
+                                      SharedPreferencesService()
+                                          .setString(KeysConstant.userId, "${response.responseData!.data!.id}");
                                       if (widget.data["comeFromPinCode"]) {
                                         Navigator.of(context).pushNamedAndRemoveUntil(
                                             RouteConstant.termsPrivacyPolicyUI, (route) => false);
@@ -238,6 +251,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                         .showFlushBar(context, message: response.responseData!.message!, error: true);
                                   }
                                 });
+                              } else {
+                                ShowToast()
+                                    .showFlushBar(context, message: "Please enter login credentials", error: true);
                               }
                             },
                           ),

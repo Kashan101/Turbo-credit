@@ -17,19 +17,21 @@ List<HomeBottomButtonModel> homeBottomButtonData = [
 
 class HomeLocModel {
   String? title;
-  String? description;
+  String? description1;
+  String? description2;
   String? image;
 
-  HomeLocModel({this.description, this.title, this.image});
+  HomeLocModel({this.description1, this.title, this.image, this.description2});
 }
 
 List<HomeLocModel> homeLocData = [
-  HomeLocModel(title: "LOC", description: "on rent payment", image: AssetsImages.onBoardingImage3),
-  HomeLocModel(title: "LOC", description: "on car payment", image: AssetsImages.carImage),
-  HomeLocModel(title: "LOC", description: "on house instalment", image: AssetsImages.homeImage),
+  HomeLocModel(title: "LOC", description1: "on rent payment", description2: "", image: AssetsImages.onBoardingImage3),
+  HomeLocModel(title: "LOC", description1: "on car payment", description2: "", image: AssetsImages.carImage),
+  HomeLocModel(title: "LOC", description1: "on house instalment", description2: "", image: AssetsImages.homeImage),
   HomeLocModel(
-      title: "Credit Builder Plan ",
-      description: "5 Month Credit builder plan as low as 10\$/Month",
+      title: "Credit",
+      description1: "Builder Plan",
+      description2: "5 Month Credit builder plan as low as 10\$/Month",
       image: AssetsImages.bankImage),
 ];
 

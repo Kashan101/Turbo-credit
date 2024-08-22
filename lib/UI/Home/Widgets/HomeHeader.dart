@@ -95,10 +95,11 @@ class HomeHeader extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomSwitchButton(
-                  value: false,
-                  onChange: (value) {},
-                ),
+                // CustomSwitchButton(
+                //   value: false,
+                //   onChange: (value) {},
+                // ),
+                SizedBox(),
                 InkWell(
                   onTap: () {
                     _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeIn);

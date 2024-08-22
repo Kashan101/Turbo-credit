@@ -7,6 +7,7 @@ import 'package:turbo_credit/Services/Api/ApiCallExceptions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallFunctions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallResponse.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
+import 'package:turbo_credit/Utils/Globals.dart' as globals;
 
 class SignupService {
   Future<ApiCallResponse<SignupResponseModel>> callSignupService(
@@ -21,6 +22,7 @@ class SignupService {
           phone: authProvider.phoneNumberController.text,
           sSN: authProvider.ssnController.text,
           dob: authProvider.dobController.text,
+          deviceToken: globals.fcmToken,
           address: Address(
             streetAddress: authProvider.streetController.text,
             houseNumber: authProvider.houseNoController.text,

@@ -1,0 +1,22 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "turbo-credit-b553f",
+          "appId": "1:524171450408:android:8be2b165410f33e6b47d1d",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "turbo-credit-b553f",
+          "configurations": {
+            "android": "1:524171450408:android:8be2b165410f33e6b47d1d",
+            "ios": "1:524171450408:ios:ba7efc68c3e58b6ab47d1d"
+          }
+        }
+      }
+    }
+  }
+}

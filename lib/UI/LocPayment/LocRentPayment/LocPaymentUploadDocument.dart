@@ -10,19 +10,20 @@ import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
 import 'package:turbo_credit/Components/DataPciker/FilePickerDialog.dart';
+import 'package:turbo_credit/Components/SelectFileView/SelectFileView.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
-import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocRentPaymentHeader.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocPaymentHeader.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
-class LocRentPaymentUploadDocumentScreen extends StatelessWidget {
-  const LocRentPaymentUploadDocumentScreen({super.key});
+class LocPaymentUploadDocumentScreen extends StatelessWidget {
+  const LocPaymentUploadDocumentScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -174,6 +175,16 @@ class ShowLocDocumentsList extends StatelessWidget {
                                           .copyWith(color: ColorConstants.whiteColor, fontSize: 8.sp),
                                     ),
                                     boxColor: ColorConstants.appPrimaryColor,
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => SelectFileView(
+                                            filePath: documentData.path,
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
                                 Expanded(

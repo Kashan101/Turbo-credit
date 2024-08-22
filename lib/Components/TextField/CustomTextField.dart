@@ -38,7 +38,7 @@ class CustomTextFormField extends StatelessWidget {
   CustomTextFormField(
       {this.validator,
       this.borderRadius,
-      this.borderColor = Colors.transparent,
+      this.borderColor,
       this.textFieldTextColor,
       this.initialValue,
       this.borderWidth = 1.0,
@@ -109,7 +109,7 @@ class CustomTextFormField extends StatelessWidget {
           prefixIconConstraints: prefixIconConstraints,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           counterText: counterText,
-          fillColor: fillColor ?? ColorConstants.fieldColor,
+          fillColor: fillColor ?? ColorConstants.transparent,
           counterStyle: TextStyle(color: ColorConstants.appPrimaryColor),
           suffixIcon: suffixWidget,
           suffixIconConstraints: suffixIconConstraints,
@@ -127,16 +127,16 @@ class CustomTextFormField extends StatelessWidget {
                   fontSize: 12.sp,
                   height: 1.5),
           border: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderSide: BorderSide(color: borderColor ?? ColorConstants.fieldColor, width: borderWidth!),
               borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderSide: BorderSide(color: borderColor ?? ColorConstants.fieldColor, width: borderWidth!),
               borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderSide: BorderSide(color: borderColor ?? ColorConstants.fieldColor, width: borderWidth!),
               borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           errorBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: borderColor!, width: borderWidth!),
+              borderSide: BorderSide(color: borderColor ?? ColorConstants.fieldColor, width: borderWidth!),
               borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),
           focusedErrorBorder: OutlineInputBorder(
               borderSide: BorderSide(color: Colors.red, width: borderWidth!),

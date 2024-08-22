@@ -29,7 +29,7 @@ class _Step2State extends State<Step2> {
               height: 5.sp,
             ),
             CustomTextFormField(
-              hintText: 'Enter your name',
+              hintText: 'Enter your full legal name',
               controller: authProvider.nameController,
               inputType: TextInputType.text,
               validator: (value) => value != null && value.isNotEmpty ? null : "Please enter a name",

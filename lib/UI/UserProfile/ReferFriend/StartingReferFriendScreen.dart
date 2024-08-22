@@ -25,7 +25,11 @@ class StartingReferFriendScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.symmetric(vertical: 28.sp),
-              child: Icon(AppIcons.close),
+              child: InkWell(
+                  onTap: () {
+                    Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
+                  },
+                  child: Icon(AppIcons.close)),
             ),
             Expanded(
                 child: Column(

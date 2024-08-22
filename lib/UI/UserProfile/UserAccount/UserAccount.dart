@@ -37,11 +37,7 @@ class UserAccountScreen extends StatelessWidget {
                     children: List.generate(userAccountDataList.length, (index) {
                       var userAccountData = userAccountDataList[index];
                       return InkWell(
-                        onTap: () {
-                          if (index == 3) {
-                            bankCardsProvider.plaidPayment();
-                          }
-                        },
+                        onTap: () {},
                         child: Padding(
                           padding: EdgeInsets.symmetric(vertical: 6.sp),
                           child: Row(

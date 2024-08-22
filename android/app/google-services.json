@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "524171450408",
+    "project_id": "turbo-credit-b553f",
+    "storage_bucket": "turbo-credit-b553f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:524171450408:android:8be2b165410f33e6b47d1d",
+        "android_client_info": {
+          "package_name": "com.classic.turbo_credit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAOi9ZLZqpf3XVlBA5sAY8174yTICNTGV0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

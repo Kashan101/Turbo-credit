@@ -5,7 +5,9 @@ import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.da
 import 'package:turbo_credit/Services/Api/ApiCallExceptions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallFunctions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallResponse.dart';
+import 'package:turbo_credit/Services/SharePreferencesService/SharePreferenceService.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
+import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
 import 'package:turbo_credit/Utils/Globals.dart' as globals;
 
 class GetProfileService {
@@ -17,6 +19,9 @@ class GetProfileService {
       UserProfileResponseModel responseModel = UserProfileResponseModel.fromJson(response);
       debugPrint("GetProfileResponseModel: ${responseModel.toJson()}");
       userProfileProvider.setProfileResponse(responseModel);
+      if (responseModel.data!.pinCode != null) {
+        SharedPreferencesService().setString(KeysConstant.isUserEnableThePin, "true");
+      }
       return ApiCallResponse.completed(responseModel);
     } on BadRequestException {
       return ApiCallResponse.error('Bad Request Exception');

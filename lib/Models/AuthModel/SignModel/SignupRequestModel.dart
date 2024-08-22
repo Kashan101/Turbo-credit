@@ -10,6 +10,7 @@ class SignupRequestModel {
   String? idFrontPic;
   String? idBackPic;
   String? userImage;
+  String? deviceToken;
   Address? address;
 
   SignupRequestModel(
@@ -17,6 +18,7 @@ class SignupRequestModel {
       this.email,
       this.phone,
       this.sSN,
+      this.deviceToken,
       this.userAccountNumber,
       this.dob,
       this.password,
@@ -30,6 +32,7 @@ class SignupRequestModel {
     name = json['name'];
     email = json['email'];
     phone = json['phone'];
+    deviceToken = json['device_token'];
     sSN = json['SSN'];
     userAccountNumber = json['user_account_number'];
     dob = json['dob'];
@@ -45,6 +48,7 @@ class SignupRequestModel {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['name'] = this.name;
     data['email'] = this.email;
+    data['device_token'] = this.deviceToken;
     data['phone'] = this.phone;
     data['SSN'] = this.sSN;
     data['user_account_number'] = this.userAccountNumber;

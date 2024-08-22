@@ -8,7 +8,6 @@ import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/BankCardModel/UserBankCardsResponseModel.dart';
 import 'package:turbo_credit/Provider/BankCardsProvider/BankCardsProvider.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
-import 'package:turbo_credit/Services/BankCardService/UserBankCardsService.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 import 'Widgets/BankCard.dart';
