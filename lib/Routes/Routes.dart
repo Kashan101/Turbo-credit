@@ -15,6 +15,7 @@ import 'package:turbo_credit/UI/Home/GeneralHomePage.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/WelcomeLocPayment.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocPaymentForm.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocPaymentUploadDocument.dart';
+import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuilderApproved.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuilderForm.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/AddBankCard.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/UserBankCards.dart';
@@ -113,10 +114,15 @@ class RouteGenerator {
             ),
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
-
+      case RouteConstant.locCreditBuilderApprovedScreenUI:
+        return PageTransition(
+            child: LocCreditBuilderApprovedScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.locPaymentUploadDocumentScreenUI:
         return PageTransition(
-            child: LocPaymentUploadDocumentScreen(), type: PageTransitionType.rightToLeft,
+            child: LocPaymentUploadDocumentScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       case RouteConstant.editUserNameAndEmailAccountScreenUI:
         return PageTransition(

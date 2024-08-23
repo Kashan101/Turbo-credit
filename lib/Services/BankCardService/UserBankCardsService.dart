@@ -11,7 +11,7 @@ class UserBankCardsService {
   Future<ApiCallResponse<UserBankCardsResponseModel>> callUserBankCardsService(BuildContext context) async {
     try {
       var bankCardsProvider = Provider.of<BankCardsProvider>(context, listen: false);
-      var response = await Api().getRequest(ApiUrl.userBankCards, sendToken: true);
+      var response = await Api().getRequest(context, ApiUrl.userBankCards, sendToken: true);
       debugPrint("UserBankCardsResponse: $response");
       UserBankCardsResponseModel responseModel = UserBankCardsResponseModel.fromJson(response);
       debugPrint("UserBankCardsResponseModel: ${responseModel.toJson()}");

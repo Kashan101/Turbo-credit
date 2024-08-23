@@ -75,8 +75,8 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                   decorator: DotsDecorator(
                     color: ColorConstants.whiteColor, // Inactive color
                     activeColor: ColorConstants.appPrimaryColor,
-                    size: Size.square(16.0),
-                    activeSize: Size.square(16.0),
+                    size: Size.square(14.0),
+                    activeSize: Size.square(14.0),
                   ),
                 ),
                 SizedBox(height: 30.sp),
@@ -110,20 +110,3 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
     );
   }
 }
-// Row(
-//   mainAxisAlignment: MainAxisAlignment.center,
-//   children: List.generate(appOnBoardingData.length, (index) {
-//     return Flexible(
-//       child: Container(
-//         margin: EdgeInsets.symmetric(horizontal: 6.sp),
-//         width: double.infinity,
-//         height: 2,
-//         decoration: BoxDecoration(
-//             color: _currentIndex == index
-//                 ? ColorConstants.whiteColor
-//                 : ColorConstants.whiteColor.withOpacity(0.5),
-//             borderRadius: BorderRadius.all(Radius.circular(4.sp))),
-//       ),
-//     );
-//   }),
-// ),

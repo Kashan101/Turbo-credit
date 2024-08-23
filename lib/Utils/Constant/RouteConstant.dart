@@ -20,6 +20,7 @@ class RouteConstant {
   static const String WelcomeLocPaymentScreenUI = 'welcome_loc_payment_screen';
   static const String locPaymentFormScreenUI = 'loc_payment_form_screen';
   static const String locCreditBuilderFormScreenUI = 'loc_credit_builder_form_screen';
+  static const String locCreditBuilderApprovedScreenUI = 'loc_credit_builder_approved_screen';
   static const String locPaymentUploadDocumentScreenUI = 'loc_payment_upload_document_screen';
   static const String userBankCardsScreenUI = 'user_bank_cards_screen';
   static const String userAddBankCardsScreenUI = 'user_add_bank_cards_screen';

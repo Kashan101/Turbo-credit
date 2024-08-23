@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:turbo_credit/Models/AuthModel/LoginModel/LoginRequestModel.dart';
-import 'package:turbo_credit/Models/AuthModel/LoginModel/LoginResponseModel.dart';
 import 'package:turbo_credit/Models/BankCardModel/AddBankCardRequestModel.dart';
 import 'package:turbo_credit/Models/BankCardModel/AddBankCardResponseModel.dart';
-import 'package:turbo_credit/Provider/AuthProvider/AuthProvider.dart';
 import 'package:turbo_credit/Provider/BankCardsProvider/BankCardsProvider.dart';
 import 'package:turbo_credit/Services/Api/ApiCallExceptions.dart';
 import 'package:turbo_credit/Services/Api/ApiCallFunctions.dart';
@@ -29,7 +26,7 @@ class AddBankCardService {
         cardCvc: int.parse(bankCardsProvider.cvvController.text),
       );
       debugPrint("AddBankCardRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.userBankCard, requestModel.toJson(), sendToken: true);
+      var response = await Api().postRequest(context, ApiUrl.userBankCard, requestModel.toJson(), sendToken: true);
       debugPrint("AddBankCardResponse: $response");
       AddBankCardResponseModel responseModel = AddBankCardResponseModel.fromJson(response);
       debugPrint("AddBankCardResponseModel: ${responseModel.toJson()}");

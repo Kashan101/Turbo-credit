@@ -233,6 +233,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         response.responseData!.data!.pinCode != null) {
                                       SharedPreferencesService()
                                           .setString(KeysConstant.userId, "${response.responseData!.data!.id}");
+                                      authProvider.reset();
                                       if (widget.data["comeFromPinCode"]) {
                                         Navigator.of(context).pushNamedAndRemoveUntil(
                                             RouteConstant.termsPrivacyPolicyUI, (route) => false);

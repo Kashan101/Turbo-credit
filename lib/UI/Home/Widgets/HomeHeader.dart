@@ -99,7 +99,9 @@ class HomeHeader extends StatelessWidget {
                 //   value: false,
                 //   onChange: (value) {},
                 // ),
-                SizedBox(),
+                SizedBox(
+                  height: 30.sp,
+                ),
                 InkWell(
                   onTap: () {
                     _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeIn);

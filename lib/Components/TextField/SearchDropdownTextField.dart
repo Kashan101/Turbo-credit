@@ -72,7 +72,7 @@ class SearchDropDown extends StatelessWidget {
                 color: ColorConstants.blackColor.withOpacity(0.5),
                 fontSize: 12.sp,
                 height: 1.5),
-        contentPadding: EdgeInsets.all(20),
+        contentPadding: EdgeInsets.symmetric(vertical: 8.sp, horizontal: 8.sp),
         border: OutlineInputBorder(
             borderSide: BorderSide(color: borderColor ?? ColorConstants.fieldColor, width: borderWidth!),
             borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 30.sp))),

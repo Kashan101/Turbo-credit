@@ -32,7 +32,7 @@ class UserProfileProvider extends ChangeNotifier {
       var userData = userProfileResponse!.data;
       var userAddressData = userProfileResponse!.data!.address;
       nameController.text = userData!.name!;
-      emailController.text = userData.email!;
+      emailController.text = userData.email!.toLowerCase();
       phoneNumberController.text = userData.phone!;
       streetController.text = userAddressData!.streetAddress!;
       houseNoController.text = userAddressData.houseNumber!;

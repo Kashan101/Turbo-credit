@@ -11,7 +11,7 @@ class GetPlaidTokenService {
   Future<ApiCallResponse<PlaidLinkResponseModel>> callGetPlaidTokenService(BuildContext context) async {
     try {
       var bankCardsProvider = Provider.of<BankCardsProvider>(context, listen: false);
-      var response = await Api().getRequest(ApiUrl.createPlaidLinkToken, sendToken: true);
+      var response = await Api().getRequest(context, ApiUrl.createPlaidLinkToken, sendToken: true);
       debugPrint("PlaidLinkResponse: $response");
       PlaidLinkResponseModel responseModel = PlaidLinkResponseModel.fromJson(response);
       debugPrint("PlaidLinkResponseModel: ${responseModel.toJson()}");

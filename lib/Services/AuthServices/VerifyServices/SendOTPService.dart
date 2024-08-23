@@ -15,10 +15,10 @@ class SendOTPService {
     try {
       var authProvider = Provider.of<AuthProvider>(context, listen: false);
       SendOTPRequestModel requestModel = SendOTPRequestModel(
-        email: authProvider.emailController.text,
+        email: authProvider.emailController.text.toLowerCase(),
       );
       debugPrint("SendOTPRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.sendOtp, requestModel.toJson());
+      var response = await Api().postRequest(context, ApiUrl.sendOtp, requestModel.toJson());
       debugPrint("SendOTPResponse: $response");
       SendOTPResponseModel responseModel = SendOTPResponseModel.fromJson(response);
       debugPrint("SendOTPResponseModel: ${responseModel.toJson()}");

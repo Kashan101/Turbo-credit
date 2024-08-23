@@ -25,7 +25,8 @@ class UploadFileService {
       }
 
       debugPrint("UploadFileRequestModel: ${formData}");
-      var response = await Api().postRequest(ApiUrl.uploadFile, formData, sendToken: true, uploadDocument: true);
+      var response =
+          await Api().postRequest(context, ApiUrl.uploadFile, formData, sendToken: true, uploadDocument: true);
       debugPrint("UploadFileResponse: $response");
       UploadFileResponseModel responseModel = UploadFileResponseModel.fromJson(response);
       debugPrint("UploadFileResponseModel: ${responseModel.toJson()}");
@@ -79,7 +80,8 @@ class UploadFileService {
       }
 
       debugPrint("UploadFileRequestModel: ${formData}");
-      var response = await Api().postRequest(ApiUrl.uploadMultiFiles, formData, sendToken: true, uploadDocument: true);
+      var response =
+          await Api().postRequest(context, ApiUrl.uploadMultiFiles, formData, sendToken: true, uploadDocument: true);
       debugPrint("UploadMultiFilesResponse: $response");
       UploadMultiFilesResponseModel responseModel = UploadMultiFilesResponseModel.fromJson(response);
       debugPrint("UploadMultiFilesResponseModel: ${responseModel.toJson()}");

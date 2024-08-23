@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/AppLoader/ShowLoaderLayer.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomFillButton.dart';
-import 'package:turbo_credit/Components/Calender/SelectDate.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Components/TextField/CustomTextField.dart';
@@ -15,10 +14,8 @@ import 'package:turbo_credit/Services/BankCardService/UserBankCardsService.dart'
 import 'package:turbo_credit/Services/LocInstallmentService/CreateLocInstallmentService.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocPaymentHeader.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
-import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
-import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class LocCreditBuilderFormScreen extends StatelessWidget {
   var data;
@@ -131,8 +128,8 @@ class LocCreditBuilderFormScreen extends StatelessWidget {
                                   loadingProvider.setLoading(false);
                                   if (response.responseData!.statusCode == 200 ||
                                       response.responseData!.statusCode == 201) {
-                                    UserBankCardsService().callUserBankCardsService(context);
-                                    Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
+                                    Navigator.of(context)
+                                        .pushReplacementNamed(RouteConstant.locCreditBuilderApprovedScreenUI);
                                   } else {
                                     ShowToast()
                                         .showFlushBar(context, message: response.responseData!.message!, error: true);

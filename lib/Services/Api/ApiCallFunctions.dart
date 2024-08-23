@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Services/SharePreferencesService/SharePreferenceService.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
@@ -10,7 +11,7 @@ import 'ApiCallExceptions.dart';
 class Api {
   Dio _dio = Dio();
 
-  Future<dynamic> getRequest(String apiEndPoint, {bool sendToken = true, int? index}) async {
+  Future<dynamic> getRequest(context, String apiEndPoint, {bool sendToken = true, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     String? token = await SharedPreferencesService().getString(KeysConstant.accessToken);
@@ -32,11 +33,16 @@ class Api {
     } on DioException catch (e) {
       if (e.response!.data["message"].runtimeType == String) {
       } else {}
+      print("Get Api Call Error: $e");
+      print("Get Api Call Error: ${e.error}");
+      print(e.response);
+      print(e.response!.data);
+      ShowToast().showFlushBar(context, message: "${e.response!}", error: true);
       return null;
     }
   }
 
-  Future<dynamic> postRequest(String apiEndPoint, dynamic body,
+  Future<dynamic> postRequest(context, String apiEndPoint, dynamic body,
       {bool sendToken = false, int? index, bool uploadDocument = false}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
 
@@ -65,18 +71,19 @@ class Api {
       responseJson = _returnListResponse(response);
       return responseJson;
     } on DioException catch (e) {
-      // print(e);
-      // print(e.error);
-      // print(e.response);
-      // print(e.response!.data);
+      print("Post Api Call Error: $e");
+      print("Post Api Call Error: ${e.error}");
+      print(e.response);
+      print(e.response!.data);
       // if (e.response!.data["message"].runtimeType == String) {
       // } else {}
+      ShowToast().showFlushBar(context, message: "${e.response!}", error: true);
       responseJson = _returnListResponse(e.response!);
       return responseJson;
     }
   }
 
-  Future<dynamic> patchRequest(String apiEndPoint, Map<String, dynamic> body,
+  Future<dynamic> patchRequest(context, String apiEndPoint, Map<String, dynamic> body,
       {bool sendToken = false, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
 
@@ -103,11 +110,16 @@ class Api {
       } else {}
       print(e.message);
       responseJson = _returnListResponse(e.response!);
+      print("Update Api Call Error: $e");
+      print("Update Api Call Error: ${e.error}");
+      print(e.response);
+      print(e.response!.data);
+      ShowToast().showFlushBar(context, message: "${e.response!}", error: true);
       return null;
     }
   }
 
-  Future<dynamic> deleteRequest(String apiEndPoint, {bool sendToken = true, int? index}) async {
+  Future<dynamic> deleteRequest(context, String apiEndPoint, {bool sendToken = true, int? index}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     String? token = await SharedPreferencesService().getString(KeysConstant.accessToken);
@@ -129,6 +141,11 @@ class Api {
     } on DioException catch (e) {
       if (e.response!.data["message"].runtimeType == String) {
       } else {}
+      print("Delete Api Call Error: $e");
+      print("Delete Api Call Error: ${e.error}");
+      print(e.response);
+      print(e.response!.data);
+      ShowToast().showFlushBar(context, message: "${e.response!}", error: true);
       return null;
     }
   }

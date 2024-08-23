@@ -23,7 +23,9 @@ import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class LocPaymentUploadDocumentScreen extends StatelessWidget {
-  const LocPaymentUploadDocumentScreen({super.key});
+  var data;
+
+  LocPaymentUploadDocumentScreen({this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +36,7 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
           child: Stack(
             children: [
               LocRentPaymentHeader(
+                data: data,
                 showPaymentDescription: false,
               ),
               Container(

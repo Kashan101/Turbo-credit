@@ -16,14 +16,18 @@ class LoginService {
     try {
       var authProvider = Provider.of<AuthProvider>(context, listen: false);
       LoginRequestModel requestModel = LoginRequestModel(
-          email: authProvider.emailController.text.isNotEmpty ? authProvider.emailController.text : null,
-          password: authProvider.passwordController.text.isNotEmpty ? authProvider.passwordController.text : null,
+          email: authProvider.emailController.text.isNotEmpty && authProvider.passwordController.text.isNotEmpty
+              ? authProvider.emailController.text.toLowerCase()
+              : null,
+          password: authProvider.emailController.text.isNotEmpty && authProvider.passwordController.text.isNotEmpty
+              ? authProvider.passwordController.text
+              : null,
           deviceToken: globals.fcmToken,
           pinCode: authProvider.emailController.text.isNotEmpty && authProvider.passwordController.text.isNotEmpty
               ? null
               : int.parse(authProvider.confirmPinCodeController.text));
       debugPrint("LoginRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.login, requestModel.toJson());
+      var response = await Api().postRequest(context, ApiUrl.login, requestModel.toJson());
       debugPrint("LoginResponse: $response");
       LoginResponseModel responseModel = LoginResponseModel.fromJson(response);
       debugPrint("LoginResponseModel: ${responseModel.toJson()}");

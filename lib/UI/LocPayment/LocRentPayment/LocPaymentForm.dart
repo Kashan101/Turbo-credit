@@ -274,8 +274,9 @@ class LocPaymentFormScreen extends StatelessWidget {
                                         if (response.responseData!.statusCode == 200 ||
                                             response.responseData!.statusCode == 201) {
                                           UserBankCardsService().callUserBankCardsService(context);
-                                          Navigator.of(context)
-                                              .pushNamed(RouteConstant.locPaymentUploadDocumentScreenUI);
+                                          Navigator.of(context).pushNamed(
+                                              RouteConstant.locPaymentUploadDocumentScreenUI,
+                                              arguments: data);
                                         } else {
                                           ShowToast().showFlushBar(context,
                                               message: response.responseData!.message!, error: true);

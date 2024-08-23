@@ -9,7 +9,7 @@ import 'package:turbo_credit/Utils/Globals.dart' as globals;
 class DeleteBankCardsService {
   Future<ApiCallResponse<DeleteBankCardResponseModel>> callDeleteBankCardsService(BuildContext context) async {
     try {
-      var response = await Api().deleteRequest(ApiUrl.userBankCard + "${globals.userId}", sendToken: true);
+      var response = await Api().deleteRequest(context, ApiUrl.userBankCard + "${globals.userId}", sendToken: true);
       debugPrint("DeleteBankCardResponse: $response");
       DeleteBankCardResponseModel responseModel = DeleteBankCardResponseModel.fromJson(response);
       debugPrint("DeleteBankCardResponseModel: ${responseModel.toJson()}");

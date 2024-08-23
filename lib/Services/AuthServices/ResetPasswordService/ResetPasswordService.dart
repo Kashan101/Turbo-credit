@@ -17,7 +17,7 @@ class ResetPasswordService {
       ResetPasswordRequestModel requestModel =
           ResetPasswordRequestModel(password: authProvider.confirmPasswordController.text);
       debugPrint("ResetPasswordRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.resetPassword, requestModel.toJson(), sendToken: true);
+      var response = await Api().postRequest(context, ApiUrl.resetPassword, requestModel.toJson(), sendToken: true);
       debugPrint("ResetPasswordResponse: $response");
       ResetPasswordResponseModel responseModel = ResetPasswordResponseModel.fromJson(response);
       debugPrint("ResetPasswordResponseModel: ${responseModel.toJson()}");

@@ -23,7 +23,7 @@ class CreateLocInstallmentService {
           installmentAmount: double.parse(locPaymentProvider.amount.text));
       debugPrint("UserLocInstallmentRequestModel: ${requestModel.toJson()}");
       var response =
-          await Api().postRequest(ApiUrl.userLocInstallment, requestModel.toJson(), sendToken: true);
+          await Api().postRequest(context, ApiUrl.userLocInstallment, requestModel.toJson(), sendToken: true);
       debugPrint("UserLocInstallmentResponse: $response");
       UserLocInstallmentResponseModel responseModel = UserLocInstallmentResponseModel.fromJson(response);
       debugPrint("UserLocInstallmentResponseModel: ${responseModel.toJson()}");

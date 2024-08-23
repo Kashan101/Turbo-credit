@@ -17,7 +17,7 @@ class SignupService {
       var authProvider = Provider.of<AuthProvider>(context, listen: false);
       SignupRequestModel requestModel = SignupRequestModel(
           name: authProvider.nameController.text,
-          email: authProvider.emailController.text,
+          email: authProvider.emailController.text.toLowerCase(),
           password: authProvider.passwordController.text,
           phone: authProvider.phoneNumberController.text,
           sSN: authProvider.ssnController.text,
@@ -31,7 +31,7 @@ class SignupService {
             zipCode: authProvider.zipCodeController.text,
           ));
       debugPrint("SignupRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.userRegister, requestModel.toJson());
+      var response = await Api().postRequest(context, ApiUrl.userRegister, requestModel.toJson());
       debugPrint("SignupResponse: $response");
       SignupResponseModel responseModel = SignupResponseModel.fromJson(response);
       debugPrint("SignupResponseModel: ${responseModel.toJson()}");

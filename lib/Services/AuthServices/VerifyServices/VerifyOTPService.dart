@@ -15,11 +15,11 @@ class VerifyOTPServices {
     try {
       var authProvider = Provider.of<AuthProvider>(context, listen: false);
       VerifyOTPRequestModel requestModel = VerifyOTPRequestModel(
-        email: authProvider.emailController.text,
+        email: authProvider.emailController.text.toLowerCase(),
         otp: int.parse(authProvider.otpController.text),
       );
       debugPrint("VerifyOTPRequestModel: ${requestModel.toJson()}");
-      var response = await Api().postRequest(ApiUrl.verifyOtp, requestModel.toJson());
+      var response = await Api().postRequest(context, ApiUrl.verifyOtp, requestModel.toJson());
       debugPrint("VerifyOTPResponse: $response");
       VerifyOTPResponseModel responseModel = VerifyOTPResponseModel.fromJson(response);
       debugPrint("VerifyOTPResponseModel: ${responseModel.toJson()}");

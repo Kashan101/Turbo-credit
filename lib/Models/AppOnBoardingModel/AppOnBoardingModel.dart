@@ -18,7 +18,7 @@ List<AppOnBoardingModel> appOnBoardingData = [
   AppOnBoardingModel(
       title: "LOC power-up",
       description: "Unlock line of credit with every rent and installment payment.",
-      image: AssetsImages.onBoardingImage3),
+      image: AssetsImages.onBoardingImage9),
   AppOnBoardingModel(
       title: "Spend & gain points",
       description: "Earn points with every purchase on Financia card.",

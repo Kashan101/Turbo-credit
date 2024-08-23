@@ -12,6 +12,7 @@ class CustomPinPutBox extends StatefulWidget {
   bool? circleBox;
   String? Function(String?)? validator;
   bool? isObscure;
+  Widget? obscuringWidget;
 
   CustomPinPutBox(
       {this.onCompleted,
@@ -20,6 +21,7 @@ class CustomPinPutBox extends StatefulWidget {
       this.isObscure = false,
       this.validator,
       this.boxLength,
+      this.obscuringWidget,
       this.circleBox = false});
 
   @override
@@ -30,7 +32,7 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
 
   @override
   Widget build(BuildContext context) {
-    Color borderColor = widget.circleBox! ? ColorConstants.blackColor : ColorConstants.fieldColor,
+    Color borderColor = widget.circleBox! ? ColorConstants.appPrimaryColor : ColorConstants.fieldColor,
         errorColor = ColorConstants.redColor,
         fillColor = widget.circleBox! ? ColorConstants.transparent : ColorConstants.transparent;
     final defaultPinTheme = PinTheme(
@@ -52,6 +54,7 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
       focusNode: widget.node,
       showCursor: widget.circleBox! ? false : true,
       obscureText: widget.isObscure!,
+      obscuringWidget: widget.obscuringWidget,
       defaultPinTheme: defaultPinTheme,
       hapticFeedbackType: HapticFeedbackType.lightImpact,
       cursor: widget.circleBox!
@@ -71,13 +74,13 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
         width: widget.circleBox! ? 18.sp : 50.sp,
         height: widget.circleBox! ? 18.sp : 50.sp,
         decoration: defaultPinTheme.decoration!.copyWith(
-          color: widget.circleBox! ? ColorConstants.blackColor : null,
+          color: widget.circleBox! ? ColorConstants.appPrimaryColor.withOpacity(0.4) : null,
           border: Border.all(color: ColorConstants.appPrimaryColor),
         ),
       ),
       submittedPinTheme: widget.circleBox!
           ? defaultPinTheme.copyWith(
-              decoration: defaultPinTheme.decoration!.copyWith(color: ColorConstants.blackColor))
+              decoration: defaultPinTheme.decoration!.copyWith(color: ColorConstants.appPrimaryColor))
           : null,
       errorPinTheme: defaultPinTheme.copyWith(
         decoration: BoxDecoration(

@@ -53,6 +53,7 @@ class AssetsImages {
   static const String saveCardMoneyImage = 'assets/images/saveCardMoney.png';
   static const String timerImage = 'assets/images/timer.png';
   static const String personHiImage = 'assets/images/personHi.png';
+  static const String approvedImage = 'assets/images/approved.png';
   static const String arrowIcon = 'assets/icons/arrowIcon.svg';
   static const String noImageIcon = 'assets/icons/no_image.png';
   static const String cameraIcon = 'assets/icons/camera.png';

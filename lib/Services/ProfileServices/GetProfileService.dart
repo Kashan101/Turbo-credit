@@ -14,7 +14,7 @@ class GetProfileService {
   Future<ApiCallResponse<UserProfileResponseModel>> callGetProfileService(BuildContext context) async {
     try {
       var userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
-      var response = await Api().getRequest(ApiUrl.getProfile + "/${globals.userId}", sendToken: true);
+      var response = await Api().getRequest(context, ApiUrl.getProfile + "/${globals.userId}", sendToken: true);
       debugPrint("GetProfileResponse: $response");
       UserProfileResponseModel responseModel = UserProfileResponseModel.fromJson(response);
       debugPrint("GetProfileResponseModel: ${responseModel.toJson()}");
