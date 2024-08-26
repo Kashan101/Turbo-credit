@@ -35,22 +35,57 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
         children: [
           Container(
             width: double.infinity,
-            decoration: BoxDecoration(
-                image: DecorationImage(fit: BoxFit.cover, image: AssetImage(AssetsImages.onBoardingBG))),
+            decoration:
+                BoxDecoration(image: DecorationImage(fit: BoxFit.cover, image: AssetImage(AssetsImages.onBoardingBG))),
           ),
           Padding(
             padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 30.sp),
             child: Column(
               children: [
                 Expanded(
-                  child: PageView(
-                      controller: _pageController,
-                      onPageChanged: _onPageChanged,
-                      children: List.generate(appOnBoardingData.length, (index) {
-                        var data = appOnBoardingData[_currentIndex];
-                        return _buildPage(
-                            title: data.title!, description: data.description!, imagePath: data.image!);
-                      })),
+                  child: PageView.builder(
+                    controller: _pageController,
+                    itemCount: appOnBoardingData.length,
+                    onPageChanged: _onPageChanged,
+                    itemBuilder: (_, i) {
+                      var data = appOnBoardingData[_currentIndex];
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              data.title!,
+                              textAlign: TextAlign.center,
+                              style:
+                                  AppTextStyle().boldText().copyWith(fontSize: 22.sp, color: ColorConstants.whiteColor),
+                            ),
+                            Image.asset(data.image!, fit: BoxFit.cover),
+                            Column(
+                              children: [
+                                DotsIndicator(
+                                  dotsCount: appOnBoardingData.length,
+                                  position: _currentIndex,
+                                  decorator: DotsDecorator(
+                                    color: ColorConstants.whiteColor, // Inactive color
+                                    activeColor: ColorConstants.appPrimaryColor,
+                                    size: Size.square(10.0),
+                                    activeSize: Size.square(10.0),
+                                  ),
+                                ),
+                                SizedBox(height: 30.sp),
+                                Text(
+                                  data.description!,
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyle().regularText().copyWith(color: ColorConstants.blackColor),
+                                ),
+                                SizedBox(height: 50.sp),
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
                 ),
                 CustomFilledButton(
                   height: 56.sp,
@@ -59,7 +94,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                   title: _currentIndex + 1 != appOnBoardingData.length ? "Next" : "Get started",
                   onPressed: () {
                     if (_currentIndex + 1 != appOnBoardingData.length) {
-                      _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeIn);
+                      _pageController.nextPage(duration: Duration(milliseconds: 500), curve: Curves.ease);
                     } else {
                       SharedPreferencesService().setString(KeysConstant.onBoardingScreenComplete, "true");
                       Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,
@@ -69,47 +104,6 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                 ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPage({
-    required String imagePath,
-    required String title,
-    required String description,
-  }) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: AppTextStyle().boldText().copyWith(fontSize: 22.sp, color: ColorConstants.whiteColor),
-          ),
-          Image.asset(imagePath, fit: BoxFit.cover),
-          Column(
-            children: [
-              DotsIndicator(
-                dotsCount: appOnBoardingData.length,
-                position: _currentIndex,
-                decorator: DotsDecorator(
-                  color: ColorConstants.whiteColor, // Inactive color
-                  activeColor: ColorConstants.appPrimaryColor,
-                  size: Size.square(10.0),
-                  activeSize: Size.square(10.0),
-                ),
-              ),
-              SizedBox(height: 30.sp),
-              Text(
-                description,
-                textAlign: TextAlign.center,
-                style: AppTextStyle().regularText().copyWith(color: ColorConstants.blackColor),
-              ),
-              SizedBox(height: 50.sp),
-            ],
           ),
         ],
       ),
