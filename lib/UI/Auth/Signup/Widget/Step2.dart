@@ -84,7 +84,11 @@ class _Step2State extends State<Step2> {
               controller: authProvider.dobController,
               readOnly: true,
               onTap: () {
-                SelectDateCalender().selectDateCalender(context, (dateTime) => authProvider.setDob(dateTime));
+                SelectDateCalender().selectDateCalender(
+                    context,
+                    initialDate: DateTime(DateTime.now().year - 18),
+                    lastDate: DateTime(DateTime.now().year - 18),
+                    (dateTime) => authProvider.setDob(dateTime));
               },
               inputType: TextInputType.text,
               validator: (value) => value != null && value.isNotEmpty ? null : "Please enter a dob",

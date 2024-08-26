@@ -24,7 +24,12 @@ class _VerifyYourIdentityScreenState extends State<VerifyYourIdentityScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.data['showMessage']) {
-        ShowToast().showFlushBar(context, message: widget.data['message'], error: true, durationSecond: 5);
+        ShowToast().showFlushBar(context,
+            message: widget.data['message'] != null && widget.data['message'] != ""
+                ? "Rejection Reason: ${widget.data['message']}"
+                : "Rejection Reason: Document rejected by admin please upload again",
+            error: true,
+            durationSecond: 10);
       }
     });
   }
@@ -63,9 +68,8 @@ class _VerifyYourIdentityScreenState extends State<VerifyYourIdentityScreen> {
                     Text(
                       'To Ensure the security and integrity of our platform we need following identity verification, this process is aligned with KYC regulation. Your information will be strictly used for identity verification purpose only.',
                       textAlign: TextAlign.center,
-                      style: AppTextStyle()
-                          .mediumText()
-                          .copyWith(color: ColorConstants.fieldColor, fontSize: 12.sp, fontWeight: FontWeight.normal),
+                      style: AppTextStyle().mediumText().copyWith(
+                          color: ColorConstants.fieldColor, fontSize: 12.sp, fontWeight: FontWeight.normal),
                     ),
                   ],
                 ),
@@ -110,7 +114,9 @@ class _VerifyYourIdentityScreenState extends State<VerifyYourIdentityScreen> {
                           Text(
                             'Take a picture of your Passport, Driving license or State issue ID',
                             textAlign: TextAlign.start,
-                            style: AppTextStyle().mediumText().copyWith(fontSize: 12.sp, fontWeight: FontWeight.normal),
+                            style: AppTextStyle()
+                                .mediumText()
+                                .copyWith(fontSize: 12.sp, fontWeight: FontWeight.normal),
                           ),
                           SizedBox(
                             height: 40.sp,
@@ -118,7 +124,9 @@ class _VerifyYourIdentityScreenState extends State<VerifyYourIdentityScreen> {
                           Text(
                             'Take a picture of yourself',
                             textAlign: TextAlign.start,
-                            style: AppTextStyle().mediumText().copyWith(fontSize: 12.sp, fontWeight: FontWeight.normal),
+                            style: AppTextStyle()
+                                .mediumText()
+                                .copyWith(fontSize: 12.sp, fontWeight: FontWeight.normal),
                           ),
                         ],
                       ),

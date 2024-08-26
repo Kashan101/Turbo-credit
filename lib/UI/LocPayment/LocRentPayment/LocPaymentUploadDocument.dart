@@ -30,7 +30,8 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer2<LocPaymentProvider, LoadingProvider>(builder: (context, locPaymentProvider, loadingProvider, _) {
+      body: Consumer2<LocPaymentProvider, LoadingProvider>(
+          builder: (context, locPaymentProvider, loadingProvider, _) {
         return ShowLoaderLayer(
           startLoading: loadingProvider.isLoading,
           child: Stack(
@@ -43,7 +44,8 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                 height: double.infinity,
                 width: double.infinity,
                 decoration: appBackgroundDecorationSetting(
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                    borderRadius:
+                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
                 margin: EdgeInsets.only(top: 200.sp),
                 child: locPaymentProvider.documentList != [] && locPaymentProvider.documentList.isNotEmpty
                     ? ShowLocDocumentsList()
@@ -54,9 +56,8 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                             children: [
                               Text(
                                 "Upload",
-                                style: AppTextStyle()
-                                    .boldText()
-                                    .copyWith(color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
+                                style: AppTextStyle().boldText().copyWith(
+                                    color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
                               ),
                               Text("your renal documents",
                                   style: AppTextStyle().regularText().copyWith(
@@ -86,8 +87,10 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                                   padding: EdgeInsets.all(20.sp),
                                   iconImage: Image.asset(AssetsImages.outlineCameraIcon),
                                   onTap: () {
-                                    FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
-                                      locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
+                                    FilePickerDialog().filePickerDialog(context,
+                                        selectData: (selectData, multiFiles) {
+                                      locPaymentProvider.setDocumentFiles(context, selectData,
+                                          multiFiles: multiFiles);
                                     });
                                   },
                                 ),
@@ -140,10 +143,11 @@ class ShowLocDocumentsList extends StatelessWidget {
           Expanded(
               child: Container(
             margin: EdgeInsets.symmetric(horizontal: 15.sp),
-            padding: EdgeInsets.all(15.sp),
+            padding: EdgeInsets.symmetric(vertical: 15.sp, horizontal: 8.sp),
             decoration: BoxDecoration(
               color: ColorConstants.whiteColor,
-              borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+              borderRadius:
+                  BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
               boxShadow: <BoxShadow>[
                 BoxShadow(
                     color: ColorConstants.blackColor.withOpacity(0.6),
@@ -156,6 +160,7 @@ class ShowLocDocumentsList extends StatelessWidget {
               children: [
                 Expanded(
                     child: ListView.builder(
+                        padding: EdgeInsets.zero,
                         itemCount: locPaymentProvider.documentList.length,
                         itemBuilder: (context, index) {
                           var documentData = locPaymentProvider.documentList[index];
@@ -164,31 +169,29 @@ class ShowLocDocumentsList extends StatelessWidget {
                             padding: EdgeInsets.symmetric(vertical: 8.sp),
                             child: Row(
                               children: [
-                                Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 12.sp),
-                                  child: CustomCircleIconButton(
-                                    height: 33.sp,
-                                    width: 33.sp,
-                                    userCard: true,
-                                    padding: EdgeInsets.all(3.sp),
-                                    iconImage: Text(
-                                      "View",
-                                      style: AppTextStyle()
-                                          .mediumText()
-                                          .copyWith(color: ColorConstants.whiteColor, fontSize: 8.sp),
-                                    ),
-                                    boxColor: ColorConstants.appPrimaryColor,
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) => SelectFileView(
-                                            filePath: documentData.path,
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                CustomCircleIconButton(
+                                  height: 40.sp,
+                                  width: 40.sp,
+                                  userCard: true,
+                                  padding: EdgeInsets.all(3.sp),
+                                  margin: EdgeInsets.only(right: 10.sp),
+                                  iconImage: Text(
+                                    "View",
+                                    style: AppTextStyle()
+                                        .mediumText()
+                                        .copyWith(color: ColorConstants.whiteColor, fontSize: 8.sp),
                                   ),
+                                  boxColor: ColorConstants.appPrimaryColor,
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => SelectFileView(
+                                          filePath: documentData.path,
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
                                 Expanded(
                                   child: Container(
@@ -206,18 +209,19 @@ class ShowLocDocumentsList extends StatelessWidget {
                                               blurRadius: 4.0,
                                               offset: Offset(0.0, 0.8))
                                         ],
-                                        border: Border.all(color: ColorConstants.appPrimaryColor, width: 1.2)),
+                                        border:
+                                            Border.all(color: ColorConstants.appPrimaryColor, width: 1.2)),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Image.asset(
                                           AssetsImages.documentIcon,
-                                          height: 28,
-                                          width: 28,
+                                          height: 22.sp,
+                                          width: 22.sp,
                                         ),
                                         Expanded(
                                             child: Padding(
-                                          padding: EdgeInsets.symmetric(horizontal: 3.sp),
+                                          padding: EdgeInsets.symmetric(horizontal: 5.sp),
                                           child: Column(
                                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -232,8 +236,8 @@ class ShowLocDocumentsList extends StatelessWidget {
                                                 animationDuration: 1000,
                                                 animation: true,
                                                 padding: EdgeInsets.zero,
-                                                width: 0.38.sw,
-                                                lineHeight: 10,
+                                                width: 0.40.sw,
+                                                lineHeight: 8,
                                                 percent: 1 / 1,
                                                 barRadius: Radius.circular(12.sp),
                                                 backgroundColor: ColorConstants.greyColor,
@@ -278,8 +282,8 @@ class ShowLocDocumentsList extends StatelessWidget {
                       height: 33.sp,
                       width: 126.sp,
                       disableButton: false,
-                      buttonGradients:
-                          LinearGradient(colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
+                      buttonGradients: LinearGradient(
+                          colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
                       fontSize: 9.sp,
                       title: "Add more",
                       onPressed: () {
@@ -292,7 +296,8 @@ class ShowLocDocumentsList extends StatelessWidget {
                       height: 33.sp,
                       width: 126.sp,
                       disableButton: false,
-                      buttonGradients: LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
+                      buttonGradients:
+                          LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
                       textColor: ColorConstants.appPrimaryColor,
                       borderColor: ColorConstants.appPrimaryColor,
                       fontSize: 9.sp,
@@ -304,11 +309,13 @@ class ShowLocDocumentsList extends StatelessWidget {
                                 files: locPaymentProvider.documentList,
                                 id: locPaymentProvider.userLocInstallmentResponseModel!.data!.id)
                             .then((response) {
-                          if (response.responseData!.statusCode == 200 || response.responseData!.statusCode == 201) {
+                          if (response.responseData!.statusCode == 200 ||
+                              response.responseData!.statusCode == 201) {
                             ShowToast().showFlushBar(context, message: response.responseData!.message!);
                             Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
                           } else {
-                            ShowToast().showFlushBar(context, message: response.responseData!.message!, error: true);
+                            ShowToast()
+                                .showFlushBar(context, message: response.responseData!.message!, error: true);
                           }
                         });
                       },

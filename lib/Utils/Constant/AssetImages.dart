@@ -1,5 +1,6 @@
 class AssetsImages {
   static const String turboCreditLogo = 'assets/images/turbo_credit_logo.png';
+  static const String financiaLogo = 'assets/images/financiaLogo.png';
   static const String splashBG = 'assets/images/splashBG.png';
   static const String onBoardingBG = 'assets/images/onBoardingBG.jpg';
   static const String onBoardingImage1 = 'assets/images/appOnBoardingImage1.png';

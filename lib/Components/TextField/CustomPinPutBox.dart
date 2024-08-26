@@ -11,7 +11,7 @@ class CustomPinPutBox extends StatefulWidget {
   int? boxLength;
   bool? circleBox;
   String? Function(String?)? validator;
-  bool? isObscure;
+  bool? isObscure, autofocus;
   Widget? obscuringWidget;
 
   CustomPinPutBox(
@@ -19,6 +19,7 @@ class CustomPinPutBox extends StatefulWidget {
       this.controller,
       this.node,
       this.isObscure = false,
+      this.autofocus = false,
       this.validator,
       this.boxLength,
       this.obscuringWidget,
@@ -29,7 +30,6 @@ class CustomPinPutBox extends StatefulWidget {
 }
 
 class _CustomPinPutBoxState extends State<CustomPinPutBox> {
-
   @override
   Widget build(BuildContext context) {
     Color borderColor = widget.circleBox! ? ColorConstants.appPrimaryColor : ColorConstants.fieldColor,
@@ -52,6 +52,7 @@ class _CustomPinPutBoxState extends State<CustomPinPutBox> {
       length: widget.boxLength ?? 4,
       controller: widget.controller,
       focusNode: widget.node,
+      autofocus: widget.autofocus!,
       showCursor: widget.circleBox! ? false : true,
       obscureText: widget.isObscure!,
       obscuringWidget: widget.obscuringWidget,

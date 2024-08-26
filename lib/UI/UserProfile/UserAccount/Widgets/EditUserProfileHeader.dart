@@ -54,23 +54,20 @@ class EditUserProfileHeader extends StatelessWidget {
                       ClipOval(
                         child: SizedBox.fromSize(
                           size: Size.fromRadius(double.infinity),
-                          child: ShowLoaderLayer(
-                            startLoading: loadingProvider.isLoading,
-                            loaderSize: 12,
-                            child: userData != null && userData.userImage != null && userData.userImage!.isNotEmpty
-                                ? appNetworkImage(
-                                    userData.userImage,
-                                    double.infinity,
-                                    double.infinity,
-                                    BoxFit.cover,
-                                  )
-                                : Image.asset(
-                                    AssetsImages.profileImage,
-                                    height: double.infinity,
-                                    width: double.infinity,
-                                    fit: BoxFit.cover,
-                                  ),
-                          ),
+                          child:
+                              userData != null && userData.userImage != null && userData.userImage!.isNotEmpty
+                                  ? appNetworkImage(
+                                      userData.userImage,
+                                      double.infinity,
+                                      double.infinity,
+                                      BoxFit.cover,
+                                    )
+                                  : Image.asset(
+                                      AssetsImages.profileImage,
+                                      height: double.infinity,
+                                      width: double.infinity,
+                                      fit: BoxFit.cover,
+                                    ),
                         ),
                       ),
                       Align(
@@ -82,6 +79,7 @@ class EditUserProfileHeader extends StatelessWidget {
                           iconImage: Image.asset(AssetsImages.cameraIcon),
                           onTap: () => ImagePickerBottomSheet().imagePickerBottomSheet(context, (response) {
                             if (response) {
+                              loadingProvider.setLoading(true);
                               UploadFileService()
                                   .callUploadFileService(context, userProfileProvider.userImage)
                                   .then((response) {

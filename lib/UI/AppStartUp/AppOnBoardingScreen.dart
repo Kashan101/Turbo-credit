@@ -38,55 +38,20 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
             decoration: BoxDecoration(
                 image: DecorationImage(fit: BoxFit.cover, image: AssetImage(AssetsImages.onBoardingBG))),
           ),
-          PageView(
-              controller: _pageController,
-              onPageChanged: _onPageChanged,
-              children: List.generate(appOnBoardingData.length, (index) {
-                var data = appOnBoardingData[_currentIndex];
-                return _buildPage(title: data.title!, description: data.description!, imagePath: data.image!);
-              })),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPage({
-    required String imagePath,
-    required String title,
-    required String description,
-  }) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 30.sp),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: AppTextStyle().boldText().copyWith(fontSize: 22.sp, color: ColorConstants.whiteColor),
-            ),
-            Image.asset(imagePath, fit: BoxFit.cover),
-            Column(
+          Padding(
+            padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 30.sp),
+            child: Column(
               children: [
-                DotsIndicator(
-                  dotsCount: appOnBoardingData.length,
-                  position: _currentIndex,
-                  decorator: DotsDecorator(
-                    color: ColorConstants.whiteColor, // Inactive color
-                    activeColor: ColorConstants.appPrimaryColor,
-                    size: Size.square(14.0),
-                    activeSize: Size.square(14.0),
-                  ),
+                Expanded(
+                  child: PageView(
+                      controller: _pageController,
+                      onPageChanged: _onPageChanged,
+                      children: List.generate(appOnBoardingData.length, (index) {
+                        var data = appOnBoardingData[_currentIndex];
+                        return _buildPage(
+                            title: data.title!, description: data.description!, imagePath: data.image!);
+                      })),
                 ),
-                SizedBox(height: 30.sp),
-                Text(
-                  description,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyle()
-                      .regularText().copyWith(color: ColorConstants.blackColor),
-                ),
-                SizedBox(height: 50.sp),
                 CustomFilledButton(
                   height: 56.sp,
                   disableButton: false,
@@ -104,8 +69,49 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPage({
+    required String imagePath,
+    required String title,
+    required String description,
+  }) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: AppTextStyle().boldText().copyWith(fontSize: 22.sp, color: ColorConstants.whiteColor),
+          ),
+          Image.asset(imagePath, fit: BoxFit.cover),
+          Column(
+            children: [
+              DotsIndicator(
+                dotsCount: appOnBoardingData.length,
+                position: _currentIndex,
+                decorator: DotsDecorator(
+                  color: ColorConstants.whiteColor, // Inactive color
+                  activeColor: ColorConstants.appPrimaryColor,
+                  size: Size.square(10.0),
+                  activeSize: Size.square(10.0),
+                ),
+              ),
+              SizedBox(height: 30.sp),
+              Text(
+                description,
+                textAlign: TextAlign.center,
+                style: AppTextStyle().regularText().copyWith(color: ColorConstants.blackColor),
+              ),
+              SizedBox(height: 50.sp),
+            ],
+          ),
+        ],
       ),
     );
   }

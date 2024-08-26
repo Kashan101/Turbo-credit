@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:turbo_credit/Services/ProfileServices/EditProfileService.dart';
 import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
+import 'package:turbo_credit/Utils/Constant/DocumentStatus.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class UserProfileProvider extends ChangeNotifier {

@@ -53,13 +53,14 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: ColorConstants.whiteColor,
       body: Consumer2<AuthProvider, LoadingProvider>(builder: (context, authProvider, loadingProvider, _) {
         return ShowLoaderLayer(
           startLoading: loadingProvider.isLoading,
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 15.sp),
+            padding: EdgeInsets.symmetric(vertical: 15.sp) + EdgeInsets.only(top: 15.sp),
             child: Column(
               children: [
                 Padding(
@@ -123,11 +124,15 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                                     width: double.infinity,
                                     fit: BoxFit.cover,
                                   )
-                                : CameraPreview(_cameraController!),
+                                : SizedBox(
+                                    width: size.width,
+                                    child: CameraPreview(_cameraController!),
+                                  ),
                             Align(
                               alignment: Alignment.center,
                               child: SizedBox(
-                                height: 300.sp,
+                                height: 280.sp,
+                                width: double.infinity,
                                 child: CustomPaint(
                                   painter: CornerArcsPainter(),
                                   child: Container(),
@@ -137,7 +142,7 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                             Align(
                               alignment: Alignment.bottomCenter,
                               child: Padding(
-                                padding: EdgeInsets.only(bottom: 40.sp),
+                                padding: EdgeInsets.only(bottom: 20.sp),
                                 child: CustomCircleIconButton(
                                   onTap: () async {
                                     try {
@@ -172,6 +177,9 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                     },
                   ),
                 ),
+                SizedBox(
+                  height: 15.sp,
+                ),
                 CustomFilledButton(
                   disableButton: false,
                   width: 150.sp,
@@ -182,7 +190,8 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                         authProvider.userImage != null) {
                       authProvider.uploadDocument(context);
                     } else {
-                      ShowToast().showFlushBar(context, message: "First please upload all document", error: true);
+                      ShowToast()
+                          .showFlushBar(context, message: "First please upload all document", error: true);
                     }
                   },
                 )

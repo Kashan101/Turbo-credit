@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -8,6 +10,7 @@ import 'package:turbo_credit/Models/AppHomeModel/HomeModel.dart';
 import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/UI/Home/Widgets/HomeCreditScore.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
@@ -284,9 +287,9 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
   checkUserDocuments() {
     if (userProfileProvider!.userProfileResponse != null) {
       var userProfileResponse = userProfileProvider!.userProfileResponse!.data;
-      if (userProfileResponse!.isDocsVerified == documentStatus.pending.name ||
-          userProfileResponse.isDocsVerified == documentStatus.rejected.name ||
-          userProfileResponse.isDocsVerified == documentStatus.uploaded.name) {
+      if (userProfileResponse!.isDocsVerified == documentStatus.pending.index ||
+          userProfileResponse.isDocsVerified == documentStatus.rejected.index ||
+          userProfileResponse.isDocsVerified == documentStatus.uploaded.index) {
         showDialog(
             context: context,
             barrierDismissible: false,
@@ -309,7 +312,7 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                         SimpleDialogOption(
                           onPressed: () {},
                           child: Text(
-                              userProfileResponse.isDocsVerified == documentStatus.uploaded.name
+                              userProfileResponse.isDocsVerified == documentStatus.uploaded.index
                                   ? "Please wait, your document is pending verification by the admin."
                                   : "Please Upload the Documents",
                               textAlign: TextAlign.center,
@@ -320,12 +323,13 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                         SizedBox(
                           height: 20.sp,
                         ),
-                        userProfileResponse.isDocsVerified == documentStatus.uploaded.name
+                        userProfileResponse.isDocsVerified == documentStatus.uploaded.index
                             ? SizedBox()
                             : SimpleDialogOption(
                                 onPressed: () {
                                   Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-                                    "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+                                    "showMessage":
+                                        userProfileResponse.isDocsVerified == documentStatus.rejected.index,
                                     "message": userProfileResponse.verificationDesc,
                                   });
                                 },
@@ -333,7 +337,8 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                   userCard: true,
                                   onTap: () {
                                     Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-                                      "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+                                      "showMessage":
+                                          userProfileResponse.isDocsVerified == documentStatus.rejected.index,
                                       "message": userProfileResponse.verificationDesc,
                                     });
                                   },
@@ -351,12 +356,17 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                 ),
               );
             });
-        if (userProfileResponse.isDocsVerified == documentStatus.uploaded.name ||
-            userProfileResponse.isDocsVerified == documentStatus.verified.name) {
+        if (userProfileResponse.isDocsVerified == documentStatus.uploaded.index ||
+            userProfileResponse.isDocsVerified == documentStatus.verified.index) {
         } else {
           Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-            "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.name,
+            "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.index,
             "message": userProfileResponse.verificationDesc,
+          });
+        }
+        if (userProfileResponse.isDocsVerified == documentStatus.uploaded.index) {
+          Timer.periodic(Duration(seconds: 3), (timer) {
+            GetProfileService().callGetProfileService(context);
           });
         }
       }

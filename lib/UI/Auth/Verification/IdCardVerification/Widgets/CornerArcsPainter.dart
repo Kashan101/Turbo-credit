@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CornerArcsPainter extends CustomPainter {
   @override
@@ -9,7 +10,7 @@ class CornerArcsPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     final double arcRadius = 50.0;
-    final double margin = 40.0;
+    final double margin = 15.sp;
     final double extendedLineLength = 50.0;
 
     final rect = Rect.fromLTWH(

@@ -24,7 +24,8 @@ class UserEditNameAndEmailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer2<UserProfileProvider, LoadingProvider>(builder: (context, userProfileProvider, loadingProvider, _) {
+    return Consumer2<UserProfileProvider, LoadingProvider>(
+        builder: (context, userProfileProvider, loadingProvider, _) {
       return Scaffold(
         backgroundColor: ColorConstants.whiteColor,
         body: ShowLoaderLayer(
@@ -37,7 +38,8 @@ class UserEditNameAndEmailScreen extends StatelessWidget {
                 padding: EdgeInsets.only(top: 7),
                 decoration: BoxDecoration(
                     color: ColorConstants.whiteColor,
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+                    borderRadius:
+                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
                     gradient: LinearGradient(
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
@@ -47,7 +49,8 @@ class UserEditNameAndEmailScreen extends StatelessWidget {
                   padding: EdgeInsets.all(15.sp),
                   decoration: BoxDecoration(
                     color: ColorConstants.whiteColor,
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+                    borderRadius:
+                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
                   ),
                   child: Form(
                     key: _formKey,
@@ -85,7 +88,8 @@ class UserEditNameAndEmailScreen extends StatelessWidget {
                                 controller: userProfileProvider.emailController,
                                 hintText: "Enter your email",
                                 readOnly: true,
-                                validator: (value) => EmailValidator.validate(value!) ? null : "Please your email",
+                                validator: (value) =>
+                                    EmailValidator.validate(value!) ? null : "Please your email",
                               ),
                               SizedBox(
                                 height: 8.sp,
@@ -175,8 +179,10 @@ class UserEditNameAndEmailScreen extends StatelessWidget {
                                     height: 25.sp,
                                     width: 70.sp,
                                     disableButton: false,
-                                    buttonGradients: LinearGradient(
-                                        colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
+                                    buttonGradients: LinearGradient(colors: [
+                                      ColorConstants.appPrimaryColor,
+                                      ColorConstants.appPrimaryColor
+                                    ]),
                                     fontSize: 9.sp,
                                     title: "Save",
                                     onPressed: () {
@@ -194,15 +200,26 @@ class UserEditNameAndEmailScreen extends StatelessWidget {
                                         EditProfileService()
                                             .callEditProfileService(context, requestModel.toJson())
                                             .then((response) {
+                                          loadingProvider.callUnFocus(context);
                                           loadingProvider.setLoading(false);
-                                          GetProfileService().callGetProfileService(context);
                                           if (response.responseData!.statusCode == 200 ||
                                               response.responseData!.statusCode == 201) {
-                                            ShowToast().showFlushBar(context, message: response.responseData!.message!);
-                                            Future.delayed(Duration(seconds: 2), () {
-                                              Navigator.of(context)
-                                                ..pop()
-                                                ..pop();
+                                            loadingProvider.setLoading(true);
+                                            GetProfileService().callGetProfileService(context).then((value) {
+                                              loadingProvider.setLoading(false);
+                                              if (value.responseData!.statusCode == 200 ||
+                                                  value.responseData!.statusCode == 201) {
+                                                ShowToast().showFlushBar(context,
+                                                    message: response.responseData!.message!);
+                                                Future.delayed(Duration(seconds: 2), () {
+                                                  Navigator.of(context)
+                                                    ..pop()
+                                                    ..pop();
+                                                });
+                                              } else {
+                                                ShowToast().showFlushBar(context,
+                                                    message: value.responseData!.message!, error: true);
+                                              }
                                             });
                                           } else {
                                             ShowToast().showFlushBar(context,

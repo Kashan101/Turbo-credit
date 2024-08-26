@@ -78,6 +78,7 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
                       circleBox: true,
                       node: pinFocusNode,
                       isObscure: true,
+                      autofocus: authProvider.pinCurrentStep == 0 ? true : true,
                       obscuringWidget: SizedBox(),
                       controller: authProvider.pinCurrentStep == 0
                           ? authProvider.pinCodeController

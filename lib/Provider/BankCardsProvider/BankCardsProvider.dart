@@ -29,6 +29,10 @@ class BankCardsProvider extends ChangeNotifier {
     );
 
     PlaidLink.open(configuration: configuration);
+    PlaidLink.onSuccess.listen((data) {
+      print("Link: $data");
+      print("Link: ${data.toJson()}");
+    });
   }
 
   reset() {

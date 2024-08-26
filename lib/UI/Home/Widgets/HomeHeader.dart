@@ -8,10 +8,12 @@ import 'package:turbo_credit/Components/Button/CustomSwitchButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Models/AppHomeModel/HomeModel.dart';
 import 'package:turbo_credit/Models/ProfileModel/UserProfileResponseModel.dart';
+import 'package:turbo_credit/Provider/BankCardsProvider/BankCardsProvider.dart';
 import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class HomeHeader extends StatelessWidget {
   HomeHeader({super.key});
@@ -37,22 +39,27 @@ class HomeHeader extends StatelessWidget {
             Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                ClipOval(
-                  child: SizedBox.fromSize(
-                    size: Size.fromRadius(24.sp),
-                    child: userData != null && userData.userImage != null && userData.userImage!.isNotEmpty
-                        ? appNetworkImage(
-                            userData.userImage,
-                            double.infinity,
-                            double.infinity,
-                            BoxFit.cover,
-                          )
-                        : Image.asset(
-                            AssetsImages.profileImage,
-                            height: double.infinity,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pushNamed(RouteConstant.userAccountScreenUI);
+                  },
+                  child: ClipOval(
+                    child: SizedBox.fromSize(
+                      size: Size.fromRadius(24.sp),
+                      child: userData != null && userData.userImage != null && userData.userImage!.isNotEmpty
+                          ? appNetworkImage(
+                              userData.userImage,
+                              double.infinity,
+                              double.infinity,
+                              BoxFit.cover,
+                            )
+                          : Image.asset(
+                              AssetsImages.profileImage,
+                              height: double.infinity,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                    ),
                   ),
                 ),
                 InkWell(
@@ -97,10 +104,16 @@ class HomeHeader extends StatelessWidget {
               children: [
                 // CustomSwitchButton(
                 //   value: false,
-                //   onChange: (value) {},
+                //   onChange: (value) {
+                //     Provider.of<BankCardsProvider>(context,listen: false).callPlaidPayment();
+                //   },
                 // ),
-                SizedBox(
-                  height: 30.sp,
+                Transform.scale(
+                  scale: 0.8,
+                  child: SizedBox(
+                    height: 40.sp,
+                    width: 30.sp,
+                  ),
                 ),
                 InkWell(
                   onTap: () {

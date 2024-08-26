@@ -42,7 +42,7 @@ class UserProfileData {
   bool? idBackPicVerified;
   bool? userImageVerified;
   String? createdAt;
-  String? isDocsVerified;
+  int? isDocsVerified;
   String? verificationDesc;
   String? updatedAt;
   Address? address;

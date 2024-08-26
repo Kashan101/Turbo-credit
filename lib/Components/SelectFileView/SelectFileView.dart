@@ -14,30 +14,35 @@ class SelectFileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          Text(
-            "View",
-            style: AppTextStyle().mediumText().copyWith(color: ColorConstants.whiteColor, fontSize: 14.sp),
-          ),
-          Container(
-            padding: EdgeInsets.all(15.sp),
-            child: filePath
-                .split('.')
-                .last
-                .toLowerCase() == "pdf"
-                ? PDFView(
-              filePath: filePath,
-              onPageChanged: (int? page, int? total) {},
-            )
-                : Center(
-              child: Image.file(
-                File(filePath),
-                fit: BoxFit.contain,
-              ),
+      backgroundColor: ColorConstants.whiteColor,
+      body: Padding(
+        padding: EdgeInsets.all(15.sp) + EdgeInsets.only(top: 15.sp),
+        child: Column(
+          children: [
+            Text(
+              "View",
+              style: AppTextStyle()
+                  .mediumText()
+                  .copyWith(color: ColorConstants.appPrimaryColor, fontSize: 20.sp),
             ),
-          ),
-        ],
+            Expanded(
+              child: Container(
+                padding: EdgeInsets.all(15.sp),
+                child: filePath.split('.').last.toLowerCase() == "pdf"
+                    ? PDFView(
+                        filePath: filePath,
+                        onPageChanged: (int? page, int? total) {},
+                      )
+                    : Center(
+                        child: Image.file(
+                          File(filePath),
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

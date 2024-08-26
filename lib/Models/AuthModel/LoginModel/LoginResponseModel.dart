@@ -44,7 +44,7 @@ class Data {
   String? userImage;
   String? createdAt;
   String? updatedAt;
-  String? isDocsVerified;
+  int? isDocsVerified;
   String? verificationDesc;
   Address? address;
 

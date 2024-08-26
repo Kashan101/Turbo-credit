@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
@@ -20,6 +21,9 @@ class AuthProvider extends ChangeNotifier {
   int pinCurrentStep = 0;
   bool isObscure = true;
   bool checkTermCondition = false;
+
+  // CameraController? cameraController;
+  // Future<void>? initializeControllerFuture;
 
   TextEditingController emailController = TextEditingController();
   TextEditingController phoneNumberController = TextEditingController();
@@ -70,6 +74,22 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+// changeCameraPosition({bool changeToFrontCamera=false}) async {
+//   final cameras = await availableCameras();
+//   CameraDescription? firstCamera;
+//   if(changeToFrontCamera){
+//     firstCamera= cameras.last;
+//   }else{
+//     firstCamera= cameras.first;
+//   }
+//
+//   cameraController = CameraController(
+//     firstCamera,
+//     ResolutionPreset.high,
+//   );
+//   cameraController?.initialize();
+//   notifyListeners();
+// }
   setSignupResponse(SignupResponseModel response) {
     signupResponse = response;
     notifyListeners();
@@ -87,6 +107,7 @@ class AuthProvider extends ChangeNotifier {
     } else if (dataType == "id_back") {
       idCardBackSideImage = file;
       ShowToast().showFlushBar(context, message: "Now take selfie", durationSecond: 5);
+      // changeCameraPosition(changeToFrontCamera: true);
     } else if (dataType == "user_image") {
       userImage = file;
       uploadDocument(context);
@@ -109,7 +130,7 @@ class AuthProvider extends ChangeNotifier {
         "id_front_pic": "${ApiUrl.apiBaseUrl}${idCardFront.responseData!.filename}",
         "id_back_pic": "${ApiUrl.apiBaseUrl}${idCardBack.responseData!.filename}",
         "user_image": "${ApiUrl.apiBaseUrl}${user.responseData!.filename}",
-        "is_docs_verified": documentStatus.uploaded.name,
+        "is_docs_verified": documentStatus.uploaded.index,
       }).then((response) {
         Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
         ShowToast().showFlushBar(context, message: "File uploaded successfully");

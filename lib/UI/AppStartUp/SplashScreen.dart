@@ -59,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   image: AssetImage(
                     AssetsImages.splashBG,
                   ))),
-          child: Image.asset(AssetsImages.turboCreditLogo),
+          child: Image.asset(AssetsImages.financiaLogo),
         ));
   }
 }
