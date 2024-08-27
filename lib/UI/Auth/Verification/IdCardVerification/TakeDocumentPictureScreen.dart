@@ -21,35 +21,12 @@ class TakeDocumentPictureScreen extends StatefulWidget {
 }
 
 class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
-  CameraController? _cameraController;
-  Future<void>? _initializeControllerFuture;
-
   @override
   void initState() {
     super.initState();
-    _initializeCamera();
+    Provider.of<AuthProvider>(context, listen: false).changeCameraPosition();
   }
 
-  Future<void> _initializeCamera() async {
-    final cameras = await availableCameras();
-    final firstCamera = cameras.first;
-
-    _cameraController = CameraController(
-      firstCamera,
-      ResolutionPreset.high,
-    );
-
-    _initializeControllerFuture = _cameraController?.initialize();
-    if (mounted) {
-      setState(() {});
-    }
-  }
-
-  @override
-  void dispose() {
-    _cameraController?.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +89,7 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                 ),
                 Expanded(
                   child: FutureBuilder<void>(
-                    future: _initializeControllerFuture,
+                    future: authProvider.initializeControllerFuture,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.done) {
                         return Stack(
@@ -126,7 +103,7 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                                   )
                                 : SizedBox(
                                     width: size.width,
-                                    child: CameraPreview(_cameraController!),
+                                    child: CameraPreview(authProvider.cameraController!),
                                   ),
                             Align(
                               alignment: Alignment.center,
@@ -146,8 +123,8 @@ class _TakeDocumentPictureScreenState extends State<TakeDocumentPictureScreen> {
                                 child: CustomCircleIconButton(
                                   onTap: () async {
                                     try {
-                                      await _initializeControllerFuture;
-                                      final image = await _cameraController?.takePicture();
+                                      await authProvider.initializeControllerFuture;
+                                      final image = await authProvider.cameraController?.takePicture();
                                       if (image != null) {
                                         authProvider.setUserDocumentImage(
                                             context,

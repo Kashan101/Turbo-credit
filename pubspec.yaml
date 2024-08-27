@@ -65,6 +65,7 @@ dependencies:
   flutter_pdfview:
   firebase_core:
   firebase_messaging:
+  flutter_local_notifications: ^17.2.2
 
 
 dev_dependencies:

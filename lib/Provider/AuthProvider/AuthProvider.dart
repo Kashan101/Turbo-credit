@@ -22,8 +22,8 @@ class AuthProvider extends ChangeNotifier {
   bool isObscure = true;
   bool checkTermCondition = false;
 
-  // CameraController? cameraController;
-  // Future<void>? initializeControllerFuture;
+  CameraController? cameraController;
+  Future<void>? initializeControllerFuture;
 
   TextEditingController emailController = TextEditingController();
   TextEditingController phoneNumberController = TextEditingController();
@@ -74,22 +74,35 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-// changeCameraPosition({bool changeToFrontCamera=false}) async {
-//   final cameras = await availableCameras();
-//   CameraDescription? firstCamera;
-//   if(changeToFrontCamera){
-//     firstCamera= cameras.last;
-//   }else{
-//     firstCamera= cameras.first;
-//   }
-//
-//   cameraController = CameraController(
-//     firstCamera,
-//     ResolutionPreset.high,
-//   );
-//   cameraController?.initialize();
-//   notifyListeners();
-// }
+  changeCameraPosition({bool changeToFrontCamera = false}) async {
+    // Get available cameras
+    final cameras = await availableCameras();
+
+    // Filter cameras by the desired lens direction
+    CameraDescription? selectedCamera;
+    if (changeToFrontCamera) {
+      selectedCamera = cameras.firstWhere(
+        (camera) => camera.lensDirection == CameraLensDirection.front,
+        orElse: () => cameras.first,
+      );
+    } else {
+      selectedCamera = cameras.firstWhere(
+        (camera) => camera.lensDirection == CameraLensDirection.back,
+        orElse: () => cameras.first,
+      );
+    }
+
+    // Initialize the camera controller with the selected camera
+    cameraController = CameraController(
+      selectedCamera,
+      ResolutionPreset.high,
+    );
+
+    initializeControllerFuture = cameraController?.initialize();
+
+    notifyListeners();
+  }
+
   setSignupResponse(SignupResponseModel response) {
     signupResponse = response;
     notifyListeners();
@@ -107,7 +120,7 @@ class AuthProvider extends ChangeNotifier {
     } else if (dataType == "id_back") {
       idCardBackSideImage = file;
       ShowToast().showFlushBar(context, message: "Now take selfie", durationSecond: 5);
-      // changeCameraPosition(changeToFrontCamera: true);
+      changeCameraPosition(changeToFrontCamera: true);
     } else if (dataType == "user_image") {
       userImage = file;
       uploadDocument(context);
@@ -159,6 +172,7 @@ class AuthProvider extends ChangeNotifier {
     otpController.clear();
     pinCodeController.clear();
     confirmPinCodeController.clear();
+    cameraController = null;
     notifyListeners();
   }
 }

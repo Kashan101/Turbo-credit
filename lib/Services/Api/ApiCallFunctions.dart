@@ -5,13 +5,15 @@ import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Services/SharePreferencesService/SharePreferenceService.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 import 'ApiCallExceptions.dart';
 
 class Api {
   Dio _dio = Dio();
 
-  Future<dynamic> getRequest(context, String apiEndPoint, {bool sendToken = true, int? index}) async {
+  Future<dynamic> getRequest(context, String apiEndPoint,
+      {bool sendToken = true, bool checkAuthToken = false}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     String? token = await SharedPreferencesService().getString(KeysConstant.accessToken);
@@ -36,9 +38,23 @@ class Api {
       print("Get Api Call Error: $e");
       print("Get Api Call Error: ${e.error}");
       print(e.response);
-      print(e.response!.data);
+      print(e.response);
       ShowToast().showFlushBar(context, message: "${e.response!}", error: true);
-      return null;
+      Future.delayed(Duration(seconds: 2), () {
+        print("checkAuthToken: $checkAuthToken");
+        print("checkAuthToken: $checkAuthToken");
+        if (checkAuthToken && "${e.response!.data['message']}".toLowerCase() == "invalid auth token!") {
+          SharedPreferencesService().remove(KeysConstant.accessToken);
+          SharedPreferencesService().remove(KeysConstant.userId);
+          Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false, arguments: {
+            "comeFromPinCode": false,
+            "showMessage": true,
+            "message": "The User login is expired please login again"
+          });
+        }
+        responseJson = _returnListResponse(e.response!);
+        return responseJson;
+      });
     }
   }
 

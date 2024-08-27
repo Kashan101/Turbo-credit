@@ -30,6 +30,7 @@ class AppHomeScreen extends StatefulWidget {
 
 class _AppHomeScreenState extends State<AppHomeScreen> {
   UserProfileProvider? userProfileProvider;
+  Timer? timer;
 
   @override
   void initState() {
@@ -41,21 +42,31 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
   }
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    timer?.cancel();
+  }
+
+  @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Scaffold(
-      body: Consumer2<HomeProvider, LocPaymentProvider>(builder: (context, homeProvider, locPaymentProvider, _) {
+      body: Consumer2<HomeProvider, LocPaymentProvider>(
+          builder: (context, homeProvider, locPaymentProvider, _) {
         return Stack(
           children: [
             HomeHeader(),
             Container(
               decoration: appBackgroundDecorationSetting(
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                  borderRadius:
+                      BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
               margin: EdgeInsets.only(top: 220.sp),
               child: Column(children: [
                 Expanded(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+                    borderRadius:
+                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
@@ -93,13 +104,20 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                         padding: EdgeInsets.symmetric(vertical: 8.sp),
                                         child: Text('Get \$25 when you refer a friend',
                                             style: AppTextStyle().mediumText().copyWith(
-                                                fontWeight: FontWeight.bold, color: ColorConstants.whiteColor)),
+                                                fontWeight: FontWeight.bold,
+                                                color: ColorConstants.whiteColor)),
                                       ),
-                                      Align(
-                                        alignment: Alignment.bottomRight,
-                                        child: Icon(
-                                          AppIcons.keyboardArrowForward,
-                                          color: ColorConstants.whiteColor,
+                                      InkWell(
+                                        onTap: () {
+                                          Navigator.of(context)
+                                              .pushNamed(RouteConstant.referFriendInviteLinkUI);
+                                        },
+                                        child: Align(
+                                          alignment: Alignment.bottomRight,
+                                          child: Icon(
+                                            AppIcons.keyboardArrowForward,
+                                            color: ColorConstants.whiteColor,
+                                          ),
                                         ),
                                       )
                                     ],
@@ -139,12 +157,12 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                       return InkWell(
                                         onTap: () {
                                           locPaymentProvider.locInstallmentType = index + 1;
-                                          Navigator.of(context).pushNamed(RouteConstant.WelcomeLocPaymentScreenUI,
-                                              arguments: {
-                                                "locTitle": locData.title!,
-                                                "locDescription": locData.description1!,
-                                                "locId": index + 1
-                                              });
+                                          Navigator.of(context)
+                                              .pushNamed(RouteConstant.WelcomeLocPaymentScreenUI, arguments: {
+                                            "locTitle": locData.title!,
+                                            "locDescription": locData.description1!,
+                                            "locId": index + 1
+                                          });
                                         },
                                         child: Row(
                                           children: [
@@ -174,7 +192,8 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                                     ColorConstants.cyanColor
                                                                   ])
                                                             : null,
-                                                        borderRadius: BorderRadius.all(Radius.circular(25.sp)),
+                                                        borderRadius:
+                                                            BorderRadius.all(Radius.circular(25.sp)),
                                                       ),
                                                       height: 204.sp,
                                                       width: 130.sp,
@@ -196,7 +215,9 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                                                   index == 3
                                                                       ? locData.description2!
                                                                       : locData.description1!,
-                                                                  style: AppTextStyle().regularText().copyWith(
+                                                                  style: AppTextStyle()
+                                                                      .regularText()
+                                                                      .copyWith(
                                                                         color: ColorConstants.whiteColor,
                                                                         fontSize: index == 3 ? 8.sp : 12.sp,
                                                                       )),
@@ -327,7 +348,8 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                             ? SizedBox()
                             : SimpleDialogOption(
                                 onPressed: () {
-                                  Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+                                  Navigator.of(context)
+                                      .pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
                                     "showMessage":
                                         userProfileResponse.isDocsVerified == documentStatus.rejected.index,
                                     "message": userProfileResponse.verificationDesc,
@@ -336,7 +358,8 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                 child: CustomCircleIconButton(
                                   userCard: true,
                                   onTap: () {
-                                    Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
+                                    Navigator.of(context)
+                                        .pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
                                       "showMessage":
                                           userProfileResponse.isDocsVerified == documentStatus.rejected.index,
                                       "message": userProfileResponse.verificationDesc,
@@ -364,9 +387,24 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
             "message": userProfileResponse.verificationDesc,
           });
         }
-        if (userProfileResponse.isDocsVerified == documentStatus.uploaded.index) {
-          Timer.periodic(Duration(seconds: 3), (timer) {
-            GetProfileService().callGetProfileService(context);
+        // Start a periodic API call if the document is in 'uploaded' status
+        if (userProfileProvider != null &&
+            userProfileProvider!.userProfileResponse != null &&
+            userProfileProvider!.userProfileResponse!.data!.isDocsVerified == documentStatus.uploaded.index) {
+          timer = Timer.periodic(Duration(seconds: 3), (timer) async {
+            await GetProfileService().callGetProfileService(context).then((response) {
+              userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
+
+              // Check the document status again to see if it has changed
+              if (userProfileProvider!.userProfileResponse!.data!.isDocsVerified !=
+                  documentStatus.uploaded.index) {
+                // Stop the timer if the status is no longer 'uploaded'
+                timer.cancel();
+                Navigator.of(context).pop();
+              }
+
+              setState(() {});
+            });
           });
         }
       }

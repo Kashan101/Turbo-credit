@@ -102,8 +102,11 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
                                 if (response.responseData!.statusCode == 200 ||
                                     response.responseData!.statusCode == 201) {
                                   Navigator.of(context).pushNamedAndRemoveUntil(
-                                      RouteConstant.loginUI, (route) => false,
-                                      arguments: {"comeFromPinCode": true});
+                                      RouteConstant.loginUI, (route) => false, arguments: {
+                                    "comeFromPinCode": true,
+                                    "showMessage": false,
+                                    "message": ""
+                                  });
                                 } else {
                                   ShowToast().showFlushBar(context,
                                       message: response.responseData!.message!, error: true);

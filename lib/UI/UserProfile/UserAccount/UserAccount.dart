@@ -27,7 +27,8 @@ class UserAccountScreen extends StatelessWidget {
               width: double.infinity,
               decoration: BoxDecoration(
                   color: ColorConstants.whiteColor,
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                  borderRadius:
+                      BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
               margin: EdgeInsets.only(top: 220.sp),
               padding: EdgeInsets.all(15.sp),
               child: ListView(
@@ -112,7 +113,7 @@ class UserAccountScreen extends StatelessWidget {
                       SharedPreferencesService().remove(KeysConstant.accessToken);
                       SharedPreferencesService().remove(KeysConstant.userId);
                       Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,
-                          arguments: {"comeFromPinCode": false});
+                          arguments: {"comeFromPinCode": false, "showMessage": false, "message": ""});
                     },
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 6.sp),

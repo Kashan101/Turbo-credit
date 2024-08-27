@@ -24,7 +24,7 @@ class _GeneralHomePageState extends State<GeneralHomePage> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    _userProfileResponseModel = GetProfileService().callGetProfileService(context);
+    _userProfileResponseModel = GetProfileService().callGetProfileService(context, checkAuthToken: true);
 
     apisList = Future.wait([
       _userProfileResponseModel!,
@@ -33,7 +33,7 @@ class _GeneralHomePageState extends State<GeneralHomePage> {
 
   Future _handleRefresh() async {
     setState(() {
-      _userProfileResponseModel = GetProfileService().callGetProfileService(context);
+      _userProfileResponseModel = GetProfileService().callGetProfileService(context, checkAuthToken: true);
 
       apisList = Future.wait([
         _userProfileResponseModel!,

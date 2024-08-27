@@ -98,7 +98,7 @@ class _AppOnBoardingScreenState extends State<AppOnBoardingScreen> {
                     } else {
                       SharedPreferencesService().setString(KeysConstant.onBoardingScreenComplete, "true");
                       Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false,
-                          arguments: {"comeFromPinCode": false});
+                          arguments: {"comeFromPinCode": false, "showMessage": false, "message": ""});
                     }
                   },
                 ),
