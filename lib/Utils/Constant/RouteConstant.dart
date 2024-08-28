@@ -24,4 +24,5 @@ class RouteConstant {
   static const String locPaymentUploadDocumentScreenUI = 'loc_payment_upload_document_screen';
   static const String userBankCardsScreenUI = 'user_bank_cards_screen';
   static const String userAddBankCardsScreenUI = 'user_add_bank_cards_screen';
+  static const String subscriptionScreenUI = 'user_subscription_screen';
 }

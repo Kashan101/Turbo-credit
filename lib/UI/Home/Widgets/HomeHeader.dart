@@ -208,6 +208,8 @@ class _HomeHeaderSliderState extends State<HomeHeaderSlider> {
             decorator: DotsDecorator(
               color: ColorConstants.fieldColor, // Inactive color
               activeColor: ColorConstants.appPrimaryColor,
+              size: Size.square(8.0),
+              activeSize: Size.square(8.0),
             ),
           ),
         ),

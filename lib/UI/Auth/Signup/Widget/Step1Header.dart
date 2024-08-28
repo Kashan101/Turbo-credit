@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:turbo_credit/Components/AppSetting/CustomClipShape.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
@@ -62,21 +63,4 @@ class Step1Header extends StatelessWidget {
   }
 }
 
-class CustomClipShape extends CustomClipper<Path> {
-  @override
-  getClip(Size size) {
-    double height = size.height;
-    double width = size.width;
-    var path = Path();
-    path.lineTo(0, height - 100.sp);
-    path.quadraticBezierTo(width / 2, height, width, height - 100.sp);
-    path.lineTo(width, 0);
-    path.close();
-    return path;
-  }
 
-  @override
-  bool shouldReclip(CustomClipper oldClipper) {
-    return true;
-  }
-}

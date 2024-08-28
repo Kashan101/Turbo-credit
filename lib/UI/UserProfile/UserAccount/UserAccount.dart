@@ -38,7 +38,11 @@ class UserAccountScreen extends StatelessWidget {
                     children: List.generate(userAccountDataList.length, (index) {
                       var userAccountData = userAccountDataList[index];
                       return InkWell(
-                        onTap: () {},
+                        onTap: () {
+                          if (index == 0) {
+                            Navigator.of(context).pushNamed(RouteConstant.subscriptionScreenUI);
+                          }
+                        },
                         child: Padding(
                           padding: EdgeInsets.symmetric(vertical: 6.sp),
                           child: Row(

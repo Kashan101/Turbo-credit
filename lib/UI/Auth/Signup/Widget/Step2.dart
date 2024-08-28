@@ -82,8 +82,9 @@ class _Step2State extends State<Step2> {
             CustomTextFormField(
               hintText: 'DD/MM/YYYY',
               controller: TextEditingController(
-                  text:
-                      "${HelperFunction().changeDateTimeFormat("dd/MM/yyyy", "${authProvider.dobController.text}")}"),
+                  text: authProvider.dobController.text.isNotEmpty
+                      ? "${HelperFunction().changeDateTimeFormat("dd/MM/yyyy", "${authProvider.dobController.text}")}"
+                      : null),
               readOnly: true,
               onTap: () {
                 SelectDateCalender().selectDateCalender(
