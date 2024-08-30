@@ -123,17 +123,24 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                         if (_formKey.currentState!.validate()) {
                           loadingProvider.callUnFocus(context);
                           loadingProvider.setLoading(true);
-                          VerifyOTPServices().callVerifyOTPServices(context).then((response) {
+                          VerifyOTPServices()
+                              .callVerifyOTPServices(context,
+                                  comeFromChangePassword: widget.data['comeFromChangePassword'] ||
+                                      widget.data['comeFromChangePin'])
+                              .then((response) {
                             loadingProvider.setLoading(false);
                             if (response.responseData!.statusCode == 200 ||
                                 response.responseData!.statusCode == 201) {
                               timer!.cancel();
                               SharedPreferencesService()
                                   .setString(KeysConstant.accessToken, response.responseData!.accessToken);
-                              if (widget.data['comeFromForgetPassword']) {
-                                Navigator.of(context).pushReplacementNamed(RouteConstant.passwordResetUI);
+                              if (widget.data['comeFromForgetPassword'] ||
+                                  widget.data['comeFromChangePassword']) {
+                                Navigator.of(context).pushReplacementNamed(RouteConstant.passwordResetUI,
+                                    arguments: widget.data);
                               } else {
-                                Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI);
+                                Navigator.of(context)
+                                    .pushReplacementNamed(RouteConstant.pinCodeUI, arguments: widget.data);
                               }
                             } else {
                               ShowToast().showFlushBar(context,

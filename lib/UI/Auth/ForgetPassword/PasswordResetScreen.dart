@@ -15,7 +15,9 @@ import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class PasswordResetScreen extends StatefulWidget {
-  const PasswordResetScreen({super.key});
+  var data;
+
+  PasswordResetScreen({this.data});
 
   @override
   State<PasswordResetScreen> createState() => _PasswordResetScreenState();
@@ -155,7 +157,15 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
                                   response.responseData!.statusCode == 201) {
                                 ShowToast().showFlushBar(context, message: response.responseData!.message!);
                                 Future.delayed(Duration(seconds: 2), () {
-                                  Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI);
+                                  if (widget.data['comeFromForgetPassword'] ||
+                                      widget.data['comeFromChangePassword']) {
+                                    Navigator.of(context)
+                                      ..pop()
+                                      ..pop();
+                                  } else {
+                                    Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI,
+                                        arguments: widget.data);
+                                  }
                                 });
                               } else {
                                 ShowToast().showFlushBar(context,

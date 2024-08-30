@@ -19,9 +19,13 @@ import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuild
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuilderForm.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/AddBankCard.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/UserBankCards.dart';
+import 'package:turbo_credit/UI/UserProfile/HelpAndSupport/HelpAndSupportScreen.dart';
+import 'package:turbo_credit/UI/UserProfile/Notification/NotificationDetailScreen.dart';
+import 'package:turbo_credit/UI/UserProfile/Notification/NotificationScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/InviteFriendStatusScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/ReferFriendInviteLinkScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/StartingReferFriendScreen.dart';
+import 'package:turbo_credit/UI/UserProfile/SecurityScreen/SecurityScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/Subscription/SubscriptionScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/TermsPrivacyPolicy/TermsPrivacyPolicyScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/UserAccount/UserAccount.dart';
@@ -77,13 +81,23 @@ class RouteGenerator {
             duration: animationDuration);
       case RouteConstant.pinCodeUI:
         return PageTransition(
-            child: PinCodeScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+            child: PinCodeScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
       case RouteConstant.passwordResetUI:
         return PageTransition(
-            child: PasswordResetScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+            child: PasswordResetScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
       case RouteConstant.termsPrivacyPolicyUI:
         return PageTransition(
-            child: TermsPrivacyPolicyScreen(),
+            child: TermsPrivacyPolicyScreen(
+              data: routeArgs,
+            ),
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       case RouteConstant.startingReferFriendUI:
@@ -157,6 +171,22 @@ class RouteGenerator {
       case RouteConstant.subscriptionScreenUI:
         return PageTransition(
             child: SubscriptionScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.notificationScreenUI:
+        return PageTransition(
+            child: NotificationScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.notificationDetailScreenUI:
+        return PageTransition(
+            child: NotificationDetailScreen(
+              data: routeArgs,
+            ),
+            type: PageTransitionType.rightToLeft,
+            duration: animationDuration);
+      case RouteConstant.securityScreenUI:
+        return PageTransition(
+            child: SecurityScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.helpAndSupportScreenUI:
+        return PageTransition(
+            child: HelpAndSupportScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
 
       default:
         return _errorRoute();

@@ -158,47 +158,49 @@ class _HomeHeaderSliderState extends State<HomeHeaderSlider> {
     return Column(
       children: [
         Expanded(
-          child: PageView(
-              controller: widget.pageController,
-              physics: NeverScrollableScrollPhysics(),
-              onPageChanged: _onPageChanged,
-              children: List.generate(homeHeaderData.length, (index) {
-                var data = homeHeaderData[_currentIndex];
-                return Row(
-                  children: [
-                    _currentIndex == 0
-                        ? Padding(
-                            padding: EdgeInsets.only(top: 15.sp, left: 5.sp),
-                            child: Align(
-                              alignment: Alignment.topLeft,
-                              child: Text(
-                                "Hi ${widget.userProfileData!.name}",
-                                style: AppTextStyle().mediumText().copyWith(color: ColorConstants.whiteColor),
-                              ),
-                            ),
-                          )
-                        : SizedBox(),
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Image.asset(
-                              data.image!,
-                              fit: BoxFit.contain,
-                              height: 120.sp,
+          child: PageView.builder(
+            controller: widget.pageController,
+            physics: NeverScrollableScrollPhysics(),
+            onPageChanged: _onPageChanged,
+            itemCount: homeHeaderData.length,
+            itemBuilder: (BuildContext context, int index) {
+              var data = homeHeaderData[_currentIndex];
+              return Row(
+                children: [
+                  _currentIndex == 0
+                      ? Padding(
+                          padding: EdgeInsets.only(top: 15.sp, left: 5.sp),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Text(
+                              "Hi ${widget.userProfileData!.name}",
+                              style: AppTextStyle().mediumText().copyWith(color: ColorConstants.whiteColor),
                             ),
                           ),
-                          Text(
-                            data.description!,
-                            style: AppTextStyle().mediumText().copyWith(color: ColorConstants.whiteColor),
-                            textAlign: TextAlign.center,
+                        )
+                      : SizedBox(),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Image.asset(
+                            data.image!,
+                            fit: BoxFit.contain,
+                            height: 120.sp,
                           ),
-                        ],
-                      ),
+                        ),
+                        Text(
+                          data.description!,
+                          style: AppTextStyle().mediumText().copyWith(color: ColorConstants.whiteColor),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
                     ),
-                  ],
-                );
-              })),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
         Padding(
           padding: EdgeInsets.only(bottom: 30.sp),

@@ -42,7 +42,8 @@ class _SignupScreenState extends State<SignupScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => Provider.of<AuthProvider>(context, listen: false).reset());
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => Provider.of<AuthProvider>(context, listen: false).reset());
   }
 
   @override
@@ -126,17 +127,30 @@ class _SignupScreenState extends State<SignupScreen> {
                                       loadingProvider.setLoading(false);
                                       if (response.responseData!.statusCode == 200 ||
                                           response.responseData!.statusCode == 201) {
-                                        Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
-                                            arguments: {"comeFromForgetPassword": false});
+                                        Navigator.of(context)
+                                            .pushNamed(RouteConstant.codeVerificationUI, arguments: {
+                                          "comeFromForgetPassword": false,
+                                          "comeFromChangePassword": false,
+                                          "comeFromChangePin": false,
+                                        });
                                       } else if (response.responseData!.statusCode == 409 &&
                                           response.responseData!.data != null &&
                                           response.responseData!.data!.isVerified == false) {
-                                        Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
-                                            arguments: {"comeFromForgetPassword": false});
+                                        Navigator.of(context)
+                                            .pushNamed(RouteConstant.codeVerificationUI, arguments: {
+                                          "comeFromForgetPassword": false,
+                                          "comeFromChangePassword": false,
+                                          "comeFromChangePin": false,
+                                        });
                                       } else if (response.responseData!.statusCode == 409 &&
                                           response.responseData!.data != null &&
                                           response.responseData!.data!.pinCode == null) {
-                                        Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI);
+                                        Navigator.of(context)
+                                            .pushReplacementNamed(RouteConstant.pinCodeUI, arguments: {
+                                          "comeFromForgetPassword": false,
+                                          "comeFromChangePassword": false,
+                                          "comeFromChangePin": false,
+                                        });
                                       } else {
                                         ShowToast().showFlushBar(context,
                                             message: response.responseData!.message!, error: true);

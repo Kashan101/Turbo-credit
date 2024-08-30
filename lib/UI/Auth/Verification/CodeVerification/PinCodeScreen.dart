@@ -15,6 +15,10 @@ import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class PinCodeScreen extends StatefulWidget {
+  var data;
+
+  PinCodeScreen({this.data});
+
   @override
   State<PinCodeScreen> createState() => _PinCodeScreenState();
 }
@@ -101,11 +105,20 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
                                 loadingProvider.setLoading(false);
                                 if (response.responseData!.statusCode == 200 ||
                                     response.responseData!.statusCode == 201) {
-                                  Navigator.of(context).pushNamedAndRemoveUntil(
-                                      RouteConstant.loginUI, (route) => false, arguments: {
-                                    "comeFromPinCode": true,
-                                    "showMessage": false,
-                                    "message": ""
+                                  ShowToast().showFlushBar(context, message: response.responseData!.message!);
+                                  Future.delayed(Duration(seconds: 2), () {
+                                    if (widget.data['comeFromChangePin']) {
+                                      Navigator.of(context)
+                                        ..pop()
+                                        ..pop();
+                                    } else {
+                                      Navigator.of(context).pushNamedAndRemoveUntil(
+                                          RouteConstant.loginUI, (route) => false, arguments: {
+                                        "comeFromPinCode": true,
+                                        "showMessage": false,
+                                        "message": ""
+                                      });
+                                    }
                                   });
                                 } else {
                                   ShowToast().showFlushBar(context,

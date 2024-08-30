@@ -27,7 +27,8 @@ class StartingReferFriendScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 28.sp),
               child: InkWell(
                   onTap: () {
-                    Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
+                    Navigator.of(context)
+                        .pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
                   },
                   child: Icon(AppIcons.close)),
             ),
@@ -71,7 +72,8 @@ class StartingReferFriendScreen extends StatelessWidget {
                             padding: EdgeInsets.symmetric(vertical: 8.sp),
                             child: InkWell(
                               onTap: () {
-                                Navigator.of(context).pushNamed(RouteConstant.termsPrivacyPolicyUI);
+                                Navigator.of(context).pushNamed(RouteConstant.termsPrivacyPolicyUI,
+                                    arguments: {"comeFromUserAccount": false});
                               },
                               child: Text(
                                 "Term & Policy",

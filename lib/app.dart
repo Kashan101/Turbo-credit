@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
@@ -31,10 +32,10 @@ class MyApp extends StatelessWidget {
               ChangeNotifierProvider<UserProfileProvider>(create: (context) => UserProfileProvider()),
               ChangeNotifierProvider<AppPolicyAndSettingProvider>(create: (context) => AppPolicyAndSettingProvider()),
             ],
-            child: MaterialApp(
+            child: NeumorphicApp(
               title: 'Turbo Credit',
               debugShowCheckedModeBanner: false,
-              theme: ThemeData(primarySwatch: Colors.purple, fontFamily: engRegular),
+              theme: NeumorphicThemeData(baseColor: Colors.purple),
               initialRoute: RouteConstant.initialRoute,
               onGenerateRoute: RouteGenerator.generateRoute,
             ),

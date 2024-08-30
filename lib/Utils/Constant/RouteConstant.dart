@@ -25,4 +25,8 @@ class RouteConstant {
   static const String userBankCardsScreenUI = 'user_bank_cards_screen';
   static const String userAddBankCardsScreenUI = 'user_add_bank_cards_screen';
   static const String subscriptionScreenUI = 'user_subscription_screen';
+  static const String notificationScreenUI = 'notification_screen';
+  static const String notificationDetailScreenUI = 'notification_detail_screen';
+  static const String securityScreenUI = 'security_screen';
+  static const String helpAndSupportScreenUI = 'help_and_support_screen';
 }

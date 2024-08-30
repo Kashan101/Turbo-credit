@@ -9,13 +9,12 @@ import 'package:turbo_credit/Services/Api/ApiCallResponse.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 
 class SendOTPService {
-  Future<ApiCallResponse<SendOTPResponseModel>> callSendOTPService(
-    BuildContext context,
-  ) async {
+  Future<ApiCallResponse<SendOTPResponseModel>> callSendOTPService(BuildContext context,
+      {String? email}) async {
     try {
       var authProvider = Provider.of<AuthProvider>(context, listen: false);
       SendOTPRequestModel requestModel = SendOTPRequestModel(
-        email: authProvider.emailController.text.toLowerCase(),
+        email: email ?? authProvider.emailController.text.toLowerCase(),
       );
       debugPrint("SendOTPRequestModel: ${requestModel.toJson()}");
       var response = await Api().postRequest(context, ApiUrl.sendOtp, requestModel.toJson());

@@ -45,6 +45,7 @@ class AssetsImages {
   static const String profileAvatar10Image = 'assets/images/profileAvatar10.png';
   static const String profileAvatar11Image = 'assets/images/profileAvatar11.png';
   static const String carOnHandImage = 'assets/images/carOnHand.png';
+  static const String halfAndHalfCircleImage = 'assets/images/halfAndHalfCircle.png';
   static const String clockImage = 'assets/images/clock.png';
   static const String clockWithCashImage = 'assets/images/clockWithCash.png';
   static const String housePaymentImage = 'assets/images/housePayment.png';
@@ -52,6 +53,7 @@ class AssetsImages {
   static const String openLockImage = 'assets/images/openLock.png';
   static const String piChartImage = 'assets/images/piChart.png';
   static const String saveCardMoneyImage = 'assets/images/saveCardMoney.png';
+  static const String financiaCircleLogoImage = 'assets/images/financiaCircleLogo.png';
   static const String timerImage = 'assets/images/timer.png';
   static const String personHiImage = 'assets/images/personHi.png';
   static const String approvedImage = 'assets/images/approved.png';

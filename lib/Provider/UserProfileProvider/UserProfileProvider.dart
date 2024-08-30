@@ -25,7 +25,8 @@ class UserProfileProvider extends ChangeNotifier {
   TextEditingController zipCodeController = TextEditingController();
   File? userImage;
   String? selectUserAvatar;
-  bool isLoading = false;
+  bool isFaceIdEnable = false;
+  bool isTouchIdEnable = false;
 
   setProfileResponse(UserProfileResponseModel response) {
     userProfileResponse = response;
@@ -52,8 +53,8 @@ class UserProfileProvider extends ChangeNotifier {
         Provider.of<LoadingProvider>(context, listen: false).setLoading(true);
         UploadFileService().callUploadFileService(context, response).then((response) {
           if (response.responseData != null && response.responseData!.filename != null) {
-            EditProfileService().callEditProfileService(
-                context, {"user_image": "${ApiUrl.apiBaseUrl}${response.responseData!.filename}"}).then((response) {
+            EditProfileService().callEditProfileService(context,
+                {"user_image": "${ApiUrl.apiBaseUrl}${response.responseData!.filename}"}).then((response) {
               GetProfileService().callGetProfileService(context);
               Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
             });
@@ -63,11 +64,6 @@ class UserProfileProvider extends ChangeNotifier {
         });
       });
     }
-    notifyListeners();
-  }
-
-  setLoading(bool value) {
-    isLoading = value;
     notifyListeners();
   }
 
@@ -86,7 +82,8 @@ class UserProfileProvider extends ChangeNotifier {
           Navigator.pop(context);
         } else {
           ShowToast().showFlushBar(context,
-              message: "The image size must be a minimum of 2MB. Please upload an image that is less than 2MB.",
+              message:
+                  "The image size must be a minimum of 2MB. Please upload an image that is less than 2MB.",
               error: true);
         }
 
@@ -97,5 +94,14 @@ class UserProfileProvider extends ChangeNotifier {
       if (kDebugMode) {}
       return false;
     }
+  }
+
+  enableAndDisableDaceAndTouchId({bool callTouchId = false}) {
+    if (callTouchId) {
+      isTouchIdEnable = !isTouchIdEnable;
+    } else {
+      isFaceIdEnable = !isFaceIdEnable;
+    }
+    notifyListeners();
   }
 }

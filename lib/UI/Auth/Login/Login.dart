@@ -131,8 +131,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                 response.responseData!.statusCode == 201) {
                               ShowToast().showFlushBar(context, message: response.responseData!.message!);
                               Future.delayed(Duration(seconds: 2), () {
-                                Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
-                                    arguments: {"comeFromForgetPassword": true});
+                                Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI, arguments: {
+                                  "comeFromForgetPassword": true,
+                                  "comeFromChangePassword": false,
+                                  "comeFromChangePin": false,
+                                });
                               });
                             } else {
                               ShowToast().showFlushBar(context,
@@ -191,9 +194,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                             ShowToast().showFlushBar(context,
                                                 message: response.responseData!.message!);
                                             Future.delayed(Duration(seconds: 2), () {
-                                              Navigator.of(context).pushNamed(
-                                                  RouteConstant.codeVerificationUI,
-                                                  arguments: {"comeFromForgetPassword": false});
+                                              Navigator.of(context)
+                                                  .pushNamed(RouteConstant.codeVerificationUI, arguments: {
+                                                "comeFromForgetPassword": false,
+                                                "comeFromChangePassword": false,
+                                                "comeFromChangePin": false,
+                                              });
                                             });
                                           } else {
                                             ShowToast().showFlushBar(context,
@@ -246,16 +252,27 @@ class _LoginScreenState extends State<LoginScreen> {
                                       authProvider.reset();
                                       if (widget.data["comeFromPinCode"]) {
                                         Navigator.of(context).pushNamedAndRemoveUntil(
-                                            RouteConstant.termsPrivacyPolicyUI, (route) => false);
+                                            RouteConstant.termsPrivacyPolicyUI,
+                                            arguments: {"comeFromUserAccount": false},
+                                            (route) => false);
                                       } else {
                                         Navigator.of(context).pushNamedAndRemoveUntil(
                                             RouteConstant.appHomeScreenUI, (route) => false);
                                       }
                                     } else if (response.responseData!.data!.isVerified == false) {
-                                      Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI,
-                                          arguments: {"comeFromForgetPassword": false});
+                                      Navigator.of(context)
+                                          .pushNamed(RouteConstant.codeVerificationUI, arguments: {
+                                        "comeFromForgetPassword": false,
+                                        "comeFromChangePassword": false,
+                                        "comeFromChangePin": false,
+                                      });
                                     } else if (response.responseData!.data!.pinCode == null) {
-                                      Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI);
+                                      Navigator.of(context)
+                                          .pushReplacementNamed(RouteConstant.pinCodeUI, arguments: {
+                                        "comeFromForgetPassword": false,
+                                        "comeFromChangePassword": false,
+                                        "comeFromChangePin": false,
+                                      });
                                     }
                                   } else {
                                     ShowToast().showFlushBar(context,

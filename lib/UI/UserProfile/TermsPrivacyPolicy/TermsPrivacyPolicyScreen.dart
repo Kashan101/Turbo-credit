@@ -10,7 +10,9 @@ import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class TermsPrivacyPolicyScreen extends StatelessWidget {
-  TermsPrivacyPolicyScreen({super.key});
+  var data;
+
+  TermsPrivacyPolicyScreen({this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -90,8 +92,12 @@ class TermsPrivacyPolicyScreen extends StatelessWidget {
                       print(appPolicyAndSettingProvider.pdfViewerController.pageNumber);
                       if (appPolicyAndSettingProvider.pdfViewerController.pageCount ==
                           appPolicyAndSettingProvider.pdfViewerController.pageNumber) {
-                        Navigator.of(context)
-                            .pushNamedAndRemoveUntil(RouteConstant.startingReferFriendUI, (route) => false);
+                        if (data['comeFromUserAccount']) {
+                          Navigator.of(context).pop();
+                        } else {
+                          Navigator.of(context)
+                              .pushNamedAndRemoveUntil(RouteConstant.startingReferFriendUI, (route) => false);
+                        }
                       } else {
                         appPolicyAndSettingProvider.setToNextPage();
                       }
