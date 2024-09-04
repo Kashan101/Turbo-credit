@@ -45,6 +45,9 @@ class UserProfileData {
   int? isDocsVerified;
   String? verificationDesc;
   String? updatedAt;
+  String? myReferelCode;
+  String? byReferel;
+  int? myReferelsCount;
   Address? address;
 
   UserProfileData(
@@ -60,6 +63,9 @@ class UserProfileData {
       this.isSubscribed,
       this.role,
       this.status,
+      this.myReferelCode,
+      this.byReferel,
+      this.myReferelsCount,
       this.idFrontPic,
       this.isDocsVerified,
       this.verificationDesc,
@@ -95,6 +101,9 @@ class UserProfileData {
     userImageVerified = json['user_image_verified'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    myReferelCode = json['my_referel_code'];
+    byReferel = json['by_referel'];
+    myReferelsCount = json['my_referels_count'];
     address = json['Address'] != null ? new Address.fromJson(json['Address']) : null;
   }
 
@@ -122,6 +131,9 @@ class UserProfileData {
     data['user_image_verified'] = this.userImageVerified;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    data['my_referel_code'] = this.myReferelCode;
+    data['by_referel'] = this.byReferel;
+    data['my_referels_count'] = this.myReferelsCount;
     if (this.address != null) {
       data['Address'] = this.address!.toJson();
     }

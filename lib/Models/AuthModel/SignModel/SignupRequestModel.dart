@@ -11,6 +11,7 @@ class SignupRequestModel {
   String? idBackPic;
   String? userImage;
   String? deviceToken;
+  String? byReferel;
   Address? address;
 
   SignupRequestModel(
@@ -23,6 +24,7 @@ class SignupRequestModel {
       this.dob,
       this.password,
       this.pinCode,
+      this.byReferel,
       this.idFrontPic,
       this.idBackPic,
       this.userImage,
@@ -41,6 +43,7 @@ class SignupRequestModel {
     idFrontPic = json['id_front_pic'];
     idBackPic = json['id_back_pic'];
     userImage = json['user_image'];
+    byReferel = json['by_referel'];
     address = json['address'] != null ? new Address.fromJson(json['address']) : null;
   }
 
@@ -58,6 +61,7 @@ class SignupRequestModel {
     data['id_front_pic'] = this.idFrontPic;
     data['id_back_pic'] = this.idBackPic;
     data['user_image'] = this.userImage;
+    data['by_referel'] = this.byReferel;
     if (this.address != null) {
       data['address'] = this.address!.toJson();
     }

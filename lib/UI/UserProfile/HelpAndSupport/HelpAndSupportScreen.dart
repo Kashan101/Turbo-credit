@@ -6,8 +6,10 @@ import 'package:turbo_credit/Components/Button/CustomNeumorphicButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
+import 'package:turbo_credit/Services/AppService/FaqService.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class HelpAndSupportScreen extends StatelessWidget {
   const HelpAndSupportScreen({super.key});
@@ -99,7 +101,13 @@ class HelpAndSupportScreen extends StatelessWidget {
                       disableButton: false,
                       title: "FAQ",
                       textColor: ColorConstants.blackColor,
-                      onPressed: () {},
+                      onPressed: () {
+                        loadingProvider.setLoading(true);
+                        Navigator.of(context).pushNamed(RouteConstant.faqScreenUI);
+                        FaqService().callFaqService(context).then((response) {
+                          loadingProvider.setLoading(false);
+                        });
+                      },
                     )
                   ],
                 ),

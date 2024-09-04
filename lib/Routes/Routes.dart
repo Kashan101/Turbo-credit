@@ -19,6 +19,7 @@ import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuild
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuilderForm.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/AddBankCard.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/UserBankCards.dart';
+import 'package:turbo_credit/UI/UserProfile/HelpAndSupport/Faq/FaqScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/HelpAndSupport/HelpAndSupportScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/Notification/NotificationDetailScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/Notification/NotificationScreen.dart';
@@ -187,7 +188,9 @@ class RouteGenerator {
       case RouteConstant.helpAndSupportScreenUI:
         return PageTransition(
             child: HelpAndSupportScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
-
+      case RouteConstant.faqScreenUI:
+        return PageTransition(
+            child: FaqScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       default:
         return _errorRoute();
     }

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:intl/intl.dart';
 
@@ -48,6 +49,11 @@ class HelperFunction {
     } else {
       return "";
     }
+  }
+
+  void copyToClipboard(BuildContext context, String text) {
+    Clipboard.setData(ClipboardData(text: text));
+    ShowToast().showFlushBar(context, message: 'Copied to clipboard');
   }
 
   getFileSize(String filepath, int decimals) async {

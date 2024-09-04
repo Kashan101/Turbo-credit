@@ -29,4 +29,5 @@ class RouteConstant {
   static const String notificationDetailScreenUI = 'notification_detail_screen';
   static const String securityScreenUI = 'security_screen';
   static const String helpAndSupportScreenUI = 'help_and_support_screen';
+  static const String faqScreenUI = 'faq_screen';
 }

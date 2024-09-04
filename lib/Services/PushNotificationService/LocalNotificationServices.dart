@@ -12,7 +12,7 @@ Future<void> initLocalNotifications() async {
       ?.requestNotificationsPermission();
 
   const AndroidInitializationSettings initializationSettingsAndroid =
-      AndroidInitializationSettings('@mipmap/launcher_icon');
+      AndroidInitializationSettings("@mipmap/ic_launcher");
   final InitializationSettings initializationSettings = InitializationSettings(
     android: initializationSettingsAndroid,
   );

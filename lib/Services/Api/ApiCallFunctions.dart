@@ -37,13 +37,12 @@ class Api {
       } else {}
       print("Get Api Call Error: $e");
       print("Get Api Call Error: ${e.error}");
-      print(e.response);
-      print(e.response);
+      print("Get Api Call Error Response: ${e.response}");
       ShowToast().showFlushBar(context, message: "${e.response!}", error: true);
       Future.delayed(Duration(seconds: 2), () {
-        print("checkAuthToken: $checkAuthToken");
-        print("checkAuthToken: $checkAuthToken");
-        if (checkAuthToken && "${e.response!.data['message']}".toLowerCase() == "invalid auth token!") {
+        if (checkAuthToken &&
+            ("${e.response!.data['message']}".toLowerCase() == "invalid auth token!" ||
+                e.response!.data["statusCode"] == 404)) {
           SharedPreferencesService().remove(KeysConstant.accessToken);
           SharedPreferencesService().remove(KeysConstant.userId);
           Navigator.of(context).pushNamedAndRemoveUntil(RouteConstant.loginUI, (route) => false, arguments: {

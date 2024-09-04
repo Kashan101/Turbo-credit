@@ -1,5 +1,5 @@
 class ApiUrl {
-  static const String apiBaseUrl = "http://api.haiderdevs.online/api/v1/";
+  static const String apiBaseUrl = "https://api.haiderdevs.online/api/v1/";
   static const String login = "login";
   static const String userRegister = "sign-up";
   static const String sendOtp = "send-otp";
@@ -13,4 +13,5 @@ class ApiUrl {
   static const String userBankCard = "user-card";
   static const String userBankCards = "user-cards";
   static const String createPlaidLinkToken = "create-link-token";
+  static const String faqs = "faqs";
 }

@@ -109,7 +109,6 @@ class AuthProvider extends ChangeNotifier {
   }
 
   setDob(DateTime dateTime) {
-    // dobController.text = HelperFunction().changeDateTimeFormat("dd/MM/yyyy", "$dateTime");
     dobController.text = "$dateTime";
     notifyListeners();
   }

@@ -39,7 +39,7 @@ class ErrorScreen extends StatelessWidget {
               title: 'Retry',
               height: 40.sp,
               textColor: ColorConstants.appPrimaryColor,
-              btnColor: ColorConstants.whiteColor,
+              buttonGradients: LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
               width: size.width * 0.5,
               onPressed: retry,
             ),

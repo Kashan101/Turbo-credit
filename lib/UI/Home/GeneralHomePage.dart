@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/AppLoader/AppLoader.dart';
 import 'package:turbo_credit/Models/ProfileModel/UserProfileResponseModel.dart';
-import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
 import 'package:turbo_credit/Services/Api/ApiCallResponse.dart';
 import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/UI/ErrorScreen/ErrorScreen.dart';
