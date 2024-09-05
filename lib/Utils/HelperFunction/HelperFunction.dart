@@ -51,6 +51,30 @@ class HelperFunction {
     }
   }
 
+  String checkTimeDurationDifferent(BuildContext context, DateTime providedDateTime) {
+    DateTime now = DateTime.now();
+
+    // Calculate the difference
+    Duration difference = now.difference(providedDateTime);
+
+    // Convert the difference to a human-readable string
+    if (difference.inDays >= 365) {
+      int years = (difference.inDays / 365).floor();
+      return '$years ${years == 1 ? "year" : "years"}';
+    } else if (difference.inDays >= 30) {
+      int months = (difference.inDays / 30).floor();
+      return '$months ${months == 1 ? "month" : "months"}';
+    } else if (difference.inDays >= 1) {
+      return '${difference.inDays} ${difference.inDays == 1 ? "day" : "days"}';
+    } else if (difference.inHours >= 1) {
+      return '${difference.inHours} ${difference.inHours == 1 ? "hr" : "hrs"}';
+    } else if (difference.inMinutes >= 1) {
+      return '${difference.inMinutes} ${difference.inMinutes == 1 ? "min" : "mins"}';
+    } else {
+      return "Just now";
+    }
+  }
+
   void copyToClipboard(BuildContext context, String text) {
     Clipboard.setData(ClipboardData(text: text));
     ShowToast().showFlushBar(context, message: 'Copied to clipboard');

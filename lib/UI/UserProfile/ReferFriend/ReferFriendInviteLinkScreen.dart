@@ -10,8 +10,10 @@ import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.da
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
+import 'package:turbo_credit/Utils/Globals.dart' as globals;
 
 class ReferFriendInviteLinkScreen extends StatefulWidget {
   const ReferFriendInviteLinkScreen({super.key});
@@ -95,7 +97,7 @@ class _ReferFriendInviteLinkScreenState extends State<ReferFriendInviteLinkScree
                       suffixWidget: InkWell(
                         onTap: () {
                           HelperFunction().copyToClipboard(context,
-                              "https://haiderdevs.online/${userProfileResponse.data!.myReferelCode}");
+                              "https://haiderdevs.online/?package_name=${KeysConstant.appPackageName}&userId=${globals.userId}&by_referral_code=${userProfileResponse.data!.myReferelCode}");
                         },
                         child: Icon(
                           AppIcons.copy,

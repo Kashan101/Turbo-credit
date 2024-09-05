@@ -14,4 +14,5 @@ class ApiUrl {
   static const String userBankCards = "user-cards";
   static const String createPlaidLinkToken = "create-link-token";
   static const String faqs = "faqs";
+  static const String notifications = "notifications";
 }

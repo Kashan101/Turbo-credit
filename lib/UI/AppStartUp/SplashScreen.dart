@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:turbo_credit/Services/PushNotificationService/PushNotificationService.dart';
+import 'package:turbo_credit/Services/AppLinkService/AppLinkService.dart';
+import 'package:turbo_credit/Services/NotificationService/PushNotificationService.dart';
 import 'package:turbo_credit/Services/SharePreferencesService/SharePreferenceService.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/KeysConstant.dart';
@@ -40,6 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     checkAppStatus();
+    WidgetsBinding.instance.addPostFrameCallback((_) => AppLinkService.init(context));
   }
 
   @override
