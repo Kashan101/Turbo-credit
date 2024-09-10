@@ -11,6 +11,7 @@ import 'package:turbo_credit/Provider/HomeProvider/HomeProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
 import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
+import 'package:turbo_credit/UI/Home/Widgets/CheckUserDocuments.dart';
 import 'package:turbo_credit/UI/Home/Widgets/HomeCreditScore.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
@@ -29,23 +30,12 @@ class AppHomeScreen extends StatefulWidget {
 }
 
 class _AppHomeScreenState extends State<AppHomeScreen> {
-  UserProfileProvider? userProfileProvider;
-  Timer? timer;
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
     HelperFunction().setStatusBarSetting();
-    WidgetsBinding.instance.addPostFrameCallback((_) => checkUserDocuments());
-  }
-
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-    timer?.cancel();
+    WidgetsBinding.instance.addPostFrameCallback((_) => CheckUserDocuments().checkUserDocuments(context));
   }
 
   @override
@@ -305,109 +295,5 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
     );
   }
 
-  checkUserDocuments() {
-    if (userProfileProvider!.userProfileResponse != null) {
-      var userProfileResponse = userProfileProvider!.userProfileResponse!.data;
-      if (userProfileResponse!.isDocsVerified == documentStatus.pending.index ||
-          userProfileResponse.isDocsVerified == documentStatus.rejected.index ||
-          userProfileResponse.isDocsVerified == documentStatus.uploaded.index) {
-        showDialog(
-            context: context,
-            barrierDismissible: false,
-            useRootNavigator: false,
-            builder: (BuildContext context) {
-              return PopScope(
-                canPop: false,
-                onPopInvoked: (value) {
-                  print(value);
-                },
-                child: SimpleDialog(
-                  alignment: Alignment.center,
-                  insetPadding: EdgeInsets.all(60.sp),
-                  children: [
-                    SizedBox(
-                      height: 20.sp,
-                    ),
-                    Column(
-                      children: [
-                        SimpleDialogOption(
-                          onPressed: () {},
-                          child: Text(
-                              userProfileResponse.isDocsVerified == documentStatus.uploaded.index
-                                  ? "Please wait, your document is pending verification by the admin."
-                                  : "Please Upload the Documents",
-                              textAlign: TextAlign.center,
-                              style: AppTextStyle()
-                                  .mediumText()
-                                  .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
-                        ),
-                        SizedBox(
-                          height: 20.sp,
-                        ),
-                        userProfileResponse.isDocsVerified == documentStatus.uploaded.index
-                            ? SizedBox()
-                            : SimpleDialogOption(
-                                onPressed: () {
-                                  Navigator.of(context)
-                                      .pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-                                    "showMessage":
-                                        userProfileResponse.isDocsVerified == documentStatus.rejected.index,
-                                    "message": userProfileResponse.verificationDesc,
-                                  });
-                                },
-                                child: CustomCircleIconButton(
-                                  userCard: true,
-                                  onTap: () {
-                                    Navigator.of(context)
-                                        .pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-                                      "showMessage":
-                                          userProfileResponse.isDocsVerified == documentStatus.rejected.index,
-                                      "message": userProfileResponse.verificationDesc,
-                                    });
-                                  },
-                                  icon: AppIcons.keyboardArrowForward,
-                                  boxColor: ColorConstants.appPrimaryColor,
-                                  iconColor: ColorConstants.whiteColor,
-                                ),
-                              ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 20.sp,
-                    ),
-                  ],
-                ),
-              );
-            });
-        if (userProfileResponse.isDocsVerified == documentStatus.uploaded.index ||
-            userProfileResponse.isDocsVerified == documentStatus.verified.index) {
-        } else {
-          Navigator.of(context).pushNamed(RouteConstant.verifyYourIdentityUI, arguments: {
-            "showMessage": userProfileResponse.isDocsVerified == documentStatus.rejected.index,
-            "message": userProfileResponse.verificationDesc,
-          });
-        }
-        // Start a periodic API call if the document is in 'uploaded' status
-        if (userProfileProvider != null &&
-            userProfileProvider!.userProfileResponse != null &&
-            userProfileProvider!.userProfileResponse!.data!.isDocsVerified == documentStatus.uploaded.index) {
-          timer = Timer.periodic(Duration(seconds: 3), (timer) async {
-            await GetProfileService().callGetProfileService(context).then((response) {
-              userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
 
-              // Check the document status again to see if it has changed
-              if (userProfileProvider!.userProfileResponse!.data!.isDocsVerified !=
-                  documentStatus.uploaded.index) {
-                // Stop the timer if the status is no longer 'uploaded'
-                timer.cancel();
-                Navigator.of(context).pop();
-              }
-
-              setState(() {});
-            });
-          });
-        }
-      }
-    }
-  }
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
+import 'package:turbo_credit/Models/UserLocInstallment/GetUserLocResponseModel.dart';
 import 'package:turbo_credit/Models/UserLocInstallment/UserLocInstallmentResponseModel.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
@@ -24,6 +25,7 @@ class LocPaymentProvider extends ChangeNotifier {
     "Bi Weekly",
     "Bi Monthly",
   ];
+  GetUserLocResponseModel? userLocResponse;
   UserLocInstallmentResponseModel? userLocInstallmentResponseModel;
   int? paymentPlanDuration;
   int? paymentType;
@@ -37,7 +39,12 @@ class LocPaymentProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  setStartAndEndDate(DateTime dateTime, {bool isStartDate = true}) {
+  setUserLocResponse(GetUserLocResponseModel response) {
+    userLocResponse = response;
+    notifyListeners();
+  }
+
+  setStartAndEndDate(DateTime? dateTime, {bool isStartDate = true}) {
     if (isStartDate) {
       startDate = dateTime;
     } else {

@@ -5,6 +5,7 @@ import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
+import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
 class Step1Header extends StatelessWidget {
   const Step1Header({super.key});
@@ -41,6 +42,9 @@ class Step1Header extends StatelessWidget {
                       userCard: true,
                       boxColor: ColorConstants.whiteColor,
                       icon: AppIcons.questionMark,
+                      onTap: () {
+                        Navigator.of(context).pushNamed(RouteConstant.helpAndSupportScreenUI);
+                      },
                     ),
                   ),
                 ],
@@ -62,5 +66,3 @@ class Step1Header extends StatelessWidget {
     );
   }
 }
-
-

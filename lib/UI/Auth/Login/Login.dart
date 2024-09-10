@@ -41,8 +41,8 @@ class _LoginScreenState extends State<LoginScreen> {
     super.initState();
     HelperFunction().setStatusBarSetting();
     if (widget.data["showMessage"]) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => ShowToast()
-          .showFlushBar(context, message: widget.data["message"], error: true, durationSecond: 10));
+      WidgetsBinding.instance.addPostFrameCallback(
+          (_) => ShowToast().showFlushBar(context, message: widget.data["message"], error: true, durationSecond: 10));
     }
   }
 
@@ -69,6 +69,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: CustomCircleIconButton(
                         userCard: true,
                         icon: AppIcons.questionMark,
+                        onTap: () {
+                          Navigator.of(context).pushNamed(RouteConstant.helpAndSupportScreenUI);
+                        },
                       ),
                     ),
                     Padding(
@@ -88,8 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     CustomTextFormField(
                       controller: authProvider.emailController,
                       hintText: "Enter your email or phone number",
-                      validator: (value) =>
-                          EmailValidator.validate(value!) ? null : "Please enter a valid email",
+                      validator: (value) => EmailValidator.validate(value!) ? null : "Please enter a valid email",
                     ),
                     SizedBox(height: 8.sp),
                     Text(
@@ -121,14 +123,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     InkWell(
                       onTap: () {
-                        if (authProvider.emailController.text != "" &&
-                            authProvider.emailController.text.isNotEmpty) {
+                        if (authProvider.emailController.text != "" && authProvider.emailController.text.isNotEmpty) {
                           loadingProvider.callUnFocus(context);
                           loadingProvider.setLoading(true);
                           SendOTPService().callSendOTPService(context).then((response) {
                             loadingProvider.setLoading(false);
-                            if (response.responseData!.statusCode == 200 ||
-                                response.responseData!.statusCode == 201) {
+                            if (response.responseData!.statusCode == 200 || response.responseData!.statusCode == 201) {
                               ShowToast().showFlushBar(context, message: response.responseData!.message!);
                               Future.delayed(Duration(seconds: 2), () {
                                 Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI, arguments: {
@@ -138,8 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 });
                               });
                             } else {
-                              ShowToast().showFlushBar(context,
-                                  message: response.responseData!.message!, error: true);
+                              ShowToast().showFlushBar(context, message: response.responseData!.message!, error: true);
                             }
                           });
                         } else {
@@ -191,8 +190,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                           loadingProvider.setLoading(false);
                                           if (response.responseData!.statusCode == 200 ||
                                               response.responseData!.statusCode == 201) {
-                                            ShowToast().showFlushBar(context,
-                                                message: response.responseData!.message!);
+                                            ShowToast().showFlushBar(context, message: response.responseData!.message!);
                                             Future.delayed(Duration(seconds: 2), () {
                                               Navigator.of(context)
                                                   .pushNamed(RouteConstant.codeVerificationUI, arguments: {
@@ -208,8 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         });
                                       } else {
                                         ShowToast().showFlushBar(context,
-                                            message: "Please enter email address to reset the password",
-                                            error: true);
+                                            message: "Please enter email address to reset the password", error: true);
                                       }
                                     },
                                     child: Align(
@@ -242,13 +239,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                   loadingProvider.setLoading(false);
                                   if (response.responseData!.statusCode == 200 ||
                                       response.responseData!.statusCode == 201) {
-                                    SharedPreferencesService().setString(
-                                        KeysConstant.accessToken, response.responseData!.accessToken);
+                                    SharedPreferencesService()
+                                        .setString(KeysConstant.accessToken, response.responseData!.accessToken);
                                     globals.userId = response.responseData!.data!.id;
                                     if (response.responseData!.data!.isVerified == true &&
                                         response.responseData!.data!.pinCode != null) {
-                                      SharedPreferencesService().setString(
-                                          KeysConstant.userId, "${response.responseData!.data!.id}");
+                                      SharedPreferencesService()
+                                          .setString(KeysConstant.userId, "${response.responseData!.data!.id}");
                                       authProvider.reset();
                                       if (widget.data["comeFromPinCode"]) {
                                         Navigator.of(context).pushNamedAndRemoveUntil(
@@ -256,32 +253,30 @@ class _LoginScreenState extends State<LoginScreen> {
                                             arguments: {"comeFromUserAccount": false},
                                             (route) => false);
                                       } else {
-                                        Navigator.of(context).pushNamedAndRemoveUntil(
-                                            RouteConstant.appHomeScreenUI, (route) => false);
+                                        Navigator.of(context)
+                                            .pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
                                       }
                                     } else if (response.responseData!.data!.isVerified == false) {
-                                      Navigator.of(context)
-                                          .pushNamed(RouteConstant.codeVerificationUI, arguments: {
+                                      Navigator.of(context).pushNamed(RouteConstant.codeVerificationUI, arguments: {
                                         "comeFromForgetPassword": false,
                                         "comeFromChangePassword": false,
                                         "comeFromChangePin": false,
                                       });
                                     } else if (response.responseData!.data!.pinCode == null) {
-                                      Navigator.of(context)
-                                          .pushReplacementNamed(RouteConstant.pinCodeUI, arguments: {
+                                      Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI, arguments: {
                                         "comeFromForgetPassword": false,
                                         "comeFromChangePassword": false,
                                         "comeFromChangePin": false,
                                       });
                                     }
                                   } else {
-                                    ShowToast().showFlushBar(context,
-                                        message: response.responseData!.message!, error: true);
+                                    ShowToast()
+                                        .showFlushBar(context, message: response.responseData!.message!, error: true);
                                   }
                                 });
                               } else {
-                                ShowToast().showFlushBar(context,
-                                    message: "Please enter login credentials", error: true);
+                                ShowToast()
+                                    .showFlushBar(context, message: "Please enter login credentials", error: true);
                               }
                             },
                           ),

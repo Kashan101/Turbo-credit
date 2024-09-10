@@ -126,6 +126,7 @@ class FaqScreen extends StatelessWidget {
                         )
                       : Center(
                           child: Text(
+                            textAlign: TextAlign.center,
                             "There is no any Frequently Asked Questions available",
                             style: AppTextStyle().boldText().copyWith(fontSize: 16.sp),
                           ),

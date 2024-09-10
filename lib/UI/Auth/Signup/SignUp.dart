@@ -89,6 +89,9 @@ class _SignupScreenState extends State<SignupScreen> {
                                         child: CustomCircleIconButton(
                                           userCard: true,
                                           icon: AppIcons.questionMark,
+                                          onTap: () {
+                                            Navigator.of(context).pushNamed(RouteConstant.helpAndSupportScreenUI);
+                                          },
                                         ),
                                       ),
                               ],

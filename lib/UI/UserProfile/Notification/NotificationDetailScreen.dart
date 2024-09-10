@@ -23,6 +23,7 @@ class NotificationDetailScreen extends StatelessWidget {
       List<Notifications>? notificationResponse = appProvider.notificationResponse!.data!
           .firstWhere((element) => element.id == data["notificationId"])
           .notifications;
+      notificationResponse?.sort((a, b) => DateTime.parse(b.createdAt!).compareTo(DateTime.parse(a.createdAt!)));
       return Scaffold(
         backgroundColor: ColorConstants.whiteColor,
         body: Padding(

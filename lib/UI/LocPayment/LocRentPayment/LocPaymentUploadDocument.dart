@@ -30,8 +30,7 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer2<LocPaymentProvider, LoadingProvider>(
-          builder: (context, locPaymentProvider, loadingProvider, _) {
+      body: Consumer2<LocPaymentProvider, LoadingProvider>(builder: (context, locPaymentProvider, loadingProvider, _) {
         return ShowLoaderLayer(
           startLoading: loadingProvider.isLoading,
           child: Stack(
@@ -44,8 +43,7 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                 height: double.infinity,
                 width: double.infinity,
                 decoration: appBackgroundDecorationSetting(
-                    borderRadius:
-                        BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
                 margin: EdgeInsets.only(top: 200.sp),
                 child: locPaymentProvider.documentList != [] && locPaymentProvider.documentList.isNotEmpty
                     ? ShowLocDocumentsList()
@@ -56,8 +54,9 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                             children: [
                               Text(
                                 "Upload",
-                                style: AppTextStyle().boldText().copyWith(
-                                    color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
+                                style: AppTextStyle()
+                                    .boldText()
+                                    .copyWith(color: ColorConstants.appPrimaryColor, fontSize: 25.sp, height: 1),
                               ),
                               Text("your renal documents",
                                   style: AppTextStyle().regularText().copyWith(
@@ -87,10 +86,8 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                                   padding: EdgeInsets.all(20.sp),
                                   iconImage: Image.asset(AssetsImages.outlineCameraIcon),
                                   onTap: () {
-                                    FilePickerDialog().filePickerDialog(context,
-                                        selectData: (selectData, multiFiles) {
-                                      locPaymentProvider.setDocumentFiles(context, selectData,
-                                          multiFiles: multiFiles);
+                                    FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
+                                      locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
                                     });
                                   },
                                 ),
@@ -146,8 +143,7 @@ class ShowLocDocumentsList extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 15.sp, horizontal: 8.sp),
             decoration: BoxDecoration(
               color: ColorConstants.whiteColor,
-              borderRadius:
-                  BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
+              borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp)),
               boxShadow: <BoxShadow>[
                 BoxShadow(
                     color: ColorConstants.blackColor.withOpacity(0.6),
@@ -209,8 +205,7 @@ class ShowLocDocumentsList extends StatelessWidget {
                                               blurRadius: 4.0,
                                               offset: Offset(0.0, 0.8))
                                         ],
-                                        border:
-                                            Border.all(color: ColorConstants.appPrimaryColor, width: 1.2)),
+                                        border: Border.all(color: ColorConstants.appPrimaryColor, width: 1.2)),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
@@ -282,8 +277,8 @@ class ShowLocDocumentsList extends StatelessWidget {
                       height: 33.sp,
                       width: 126.sp,
                       disableButton: false,
-                      buttonGradients: LinearGradient(
-                          colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
+                      buttonGradients:
+                          LinearGradient(colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
                       fontSize: 9.sp,
                       title: "Add more",
                       onPressed: () {
@@ -296,28 +291,36 @@ class ShowLocDocumentsList extends StatelessWidget {
                       height: 33.sp,
                       width: 126.sp,
                       disableButton: false,
-                      buttonGradients:
-                          LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
+                      buttonGradients: LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
                       textColor: ColorConstants.appPrimaryColor,
                       borderColor: ColorConstants.appPrimaryColor,
                       fontSize: 9.sp,
                       title: "Continue",
-                      onPressed: () {
-                        // Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
-                        UploadFileService()
-                            .callUploadMultiFilesService(context,
-                                files: locPaymentProvider.documentList,
-                                id: locPaymentProvider.userLocInstallmentResponseModel!.data!.id)
-                            .then((response) {
-                          if (response.responseData!.statusCode == 200 ||
-                              response.responseData!.statusCode == 201) {
-                            ShowToast().showFlushBar(context, message: response.responseData!.message!);
-                            Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
-                          } else {
-                            ShowToast()
-                                .showFlushBar(context, message: response.responseData!.message!, error: true);
-                          }
-                        });
+                      onPressed: () async {
+                        for (int i = 0; i < locPaymentProvider.documentList.length; i++) {
+                          await UploadFileService()
+                              .callUploadInstallmentSingleFileService(context,
+                                  file: locPaymentProvider.documentList[i],
+                                  id: locPaymentProvider.userLocInstallmentResponseModel!.data!.id)
+                              .then((response) {
+                            if ((response.responseData!.statusCode == 200 ||
+                                    response.responseData!.statusCode == 201) &&
+                                i < locPaymentProvider.documentList.length - 1) {
+                            } else if ((response.responseData!.statusCode == 200 ||
+                                    response.responseData!.statusCode == 201) &&
+                                i == locPaymentProvider.documentList.length - 1) {
+                              Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+                              ShowToast().showFlushBar(context, message: response.responseData!.message!);
+                              Future.delayed(Duration(seconds: 2), () {
+                                Navigator.of(context)
+                                    .pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
+                              });
+                            } else {
+                              Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+                              ShowToast().showFlushBar(context, message: response.responseData!.message!, error: true);
+                            }
+                          });
+                        }
                       },
                     ),
                   ],

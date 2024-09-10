@@ -120,7 +120,12 @@ class LocPaymentFormScreen extends StatelessWidget {
                                             ),
                                             items: locPaymentProvider.paymentTypePlan,
                                             onChange: (value) {
-                                              locPaymentProvider.paymentType = value;
+                                              List a = "$value".split(" ");
+                                              if (a[1].toString().toLowerCase() == "weekly") {
+                                                locPaymentProvider.paymentType = 7;
+                                              } else {
+                                                locPaymentProvider.paymentType = 30;
+                                              }
                                             },
                                             validator: (value) =>
                                                 value != null && value.isNotEmpty ? null : "Please select payment type",
@@ -149,7 +154,8 @@ class LocPaymentFormScreen extends StatelessWidget {
                                   ),
                                   items: locPaymentProvider.paymentPlanDurationList,
                                   onChange: (value) {
-                                    locPaymentProvider.paymentPlanDuration = int.parse("$value".substring(0, 1));
+                                    List a = "$value".split(" ");
+                                    locPaymentProvider.paymentPlanDuration = int.parse(a[0]);
                                   },
                                   validator: (value) =>
                                       value != null && value.isNotEmpty ? null : "Please select plan duration",
@@ -177,7 +183,7 @@ class LocPaymentFormScreen extends StatelessWidget {
                                   onTap: () {
                                     SelectDateCalender().selectDateCalender(context, (dateTime) {
                                       locPaymentProvider.setStartAndEndDate(dateTime);
-                                    }, firstDate: DateTime.now(), lastDate: DateTime(DateTime.now().year + 10, 1));
+                                    }, firstDate: DateTime.now(), lastDate: DateTime(DateTime.now().year + 10));
                                   },
                                   prefixWidget: Container(
                                     width: 22.sp,
@@ -213,14 +219,30 @@ class LocPaymentFormScreen extends StatelessWidget {
                                           : null),
                                   readOnly: true,
                                   onTap: () {
-                                    SelectDateCalender().selectDateCalender(context, (dateTime) {
-                                      if (dateTime.isAfter(locPaymentProvider.startDate!)) {
-                                        locPaymentProvider.setStartAndEndDate(dateTime, isStartDate: false);
-                                      } else {
-                                        ShowToast().showFlushBar(context,
-                                            message: "Please select valid end date", error: true);
-                                      }
-                                    }, firstDate: DateTime.now(), lastDate: DateTime(DateTime.now().year + 10, 1));
+                                    if (locPaymentProvider.paymentPlanDuration != null) {
+                                      SelectDateCalender().selectDateCalender(context, (dateTime) {
+                                        if (dateTime.isAfter(locPaymentProvider.startDate!) &&
+                                            HelperFunction().checkDateDurationDifferent(
+                                                selectPlanMonth: locPaymentProvider.paymentPlanDuration,
+                                                startDate: locPaymentProvider.startDate,
+                                                endDate: dateTime)) {
+                                          locPaymentProvider.setStartAndEndDate(dateTime, isStartDate: false);
+                                        } else {
+                                          ShowToast().showFlushBar(context,
+                                              message: "Please select valid end date", error: true);
+                                          locPaymentProvider.setStartAndEndDate(null, isStartDate: false);
+                                        }
+                                      },
+                                          initialDate: DateTime.now()
+                                              .add(Duration(days: 30 * locPaymentProvider.paymentPlanDuration!)),
+                                          firstDate:
+                                              DateTime(DateTime.now().month + locPaymentProvider.paymentPlanDuration!),
+                                          lastDate: DateTime(DateTime.now().year + 10));
+                                    } else {
+                                      ShowToast().showFlushBar(context,
+                                          message: "Please select payment duration", error: true);
+                                      locPaymentProvider.setStartAndEndDate(null, isStartDate: false);
+                                    }
                                   },
                                   prefixWidget: Container(
                                     width: 22.sp,

@@ -60,6 +60,9 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
                           child: CustomCircleIconButton(
                             userCard: true,
                             icon: AppIcons.questionMark,
+                            onTap: () {
+                              Navigator.of(context).pushNamed(RouteConstant.helpAndSupportScreenUI);
+                            },
                           ),
                         ),
                       ],
@@ -147,8 +150,7 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
                       title: "Reset password",
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
-                          if (authProvider.passwordController.text ==
-                              authProvider.confirmPasswordController.text) {
+                          if (authProvider.passwordController.text == authProvider.confirmPasswordController.text) {
                             loadingProvider.callUnFocus(context);
                             loadingProvider.setLoading(true);
                             ResetPasswordService().callResetPasswordService(context).then((response) {
@@ -157,19 +159,18 @@ class _PasswordResetScreenState extends State<PasswordResetScreen> {
                                   response.responseData!.statusCode == 201) {
                                 ShowToast().showFlushBar(context, message: response.responseData!.message!);
                                 Future.delayed(Duration(seconds: 2), () {
-                                  if (widget.data['comeFromForgetPassword'] ||
-                                      widget.data['comeFromChangePassword']) {
+                                  if (widget.data['comeFromForgetPassword'] || widget.data['comeFromChangePassword']) {
                                     Navigator.of(context)
                                       ..pop()
                                       ..pop();
                                   } else {
-                                    Navigator.of(context).pushReplacementNamed(RouteConstant.pinCodeUI,
-                                        arguments: widget.data);
+                                    Navigator.of(context)
+                                        .pushReplacementNamed(RouteConstant.pinCodeUI, arguments: widget.data);
                                   }
                                 });
                               } else {
-                                ShowToast().showFlushBar(context,
-                                    message: response.responseData!.message!, error: true);
+                                ShowToast()
+                                    .showFlushBar(context, message: response.responseData!.message!, error: true);
                               }
                             });
                           } else {

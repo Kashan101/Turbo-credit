@@ -9,6 +9,7 @@ class ApiUrl {
   static const String getProfile = "get-profile";
   static const String uploadFile = "upload-file";
   static const String uploadMultiFiles = "upload-installment-files";
+  static const String uploadSingleInstallmentFiles = "upload-single-installment-file";
   static const String userLocInstallment = "user-loc-installment";
   static const String userBankCard = "user-card";
   static const String userBankCards = "user-cards";

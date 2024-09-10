@@ -51,6 +51,17 @@ class HelperFunction {
     }
   }
 
+  bool checkDateDurationDifferent({int? selectPlanMonth, DateTime? startDate, DateTime? endDate}) {
+    Duration? difference = endDate?.difference(startDate!);
+    if (difference!.inDays >= 30) {
+      int months = (difference.inDays / 30).floor();
+
+      return months == selectPlanMonth;
+    } else {
+      return false;
+    }
+  }
+
   String checkTimeDurationDifferent(BuildContext context, DateTime providedDateTime) {
     DateTime now = DateTime.now();
 

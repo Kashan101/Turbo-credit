@@ -62,6 +62,9 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
                         child: CustomCircleIconButton(
                           userCard: true,
                           icon: AppIcons.questionMark,
+                          onTap: () {
+                            Navigator.of(context).pushNamed(RouteConstant.helpAndSupportScreenUI);
+                          },
                         ),
                       ),
                     ],
@@ -97,11 +100,10 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
                       onPressed: () {
                         if (authProvider.pinCurrentStep == 1) {
                           if (_formKey.currentState!.validate()) {
-                            if (authProvider.pinCodeController.text ==
-                                authProvider.confirmPinCodeController.text) {
+                            if (authProvider.pinCodeController.text == authProvider.confirmPinCodeController.text) {
                               loadingProvider.setLoading(true);
-                              EditProfileService().callEditProfileService(context,
-                                  {"pin_code": authProvider.confirmPinCodeController.text}).then((response) {
+                              EditProfileService().callEditProfileService(
+                                  context, {"pin_code": authProvider.confirmPinCodeController.text}).then((response) {
                                 loadingProvider.setLoading(false);
                                 if (response.responseData!.statusCode == 200 ||
                                     response.responseData!.statusCode == 201) {
@@ -113,21 +115,17 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
                                         ..pop();
                                     } else {
                                       Navigator.of(context).pushNamedAndRemoveUntil(
-                                          RouteConstant.loginUI, (route) => false, arguments: {
-                                        "comeFromPinCode": true,
-                                        "showMessage": false,
-                                        "message": ""
-                                      });
+                                          RouteConstant.loginUI, (route) => false,
+                                          arguments: {"comeFromPinCode": true, "showMessage": false, "message": ""});
                                     }
                                   });
                                 } else {
-                                  ShowToast().showFlushBar(context,
-                                      message: response.responseData!.message!, error: true);
+                                  ShowToast()
+                                      .showFlushBar(context, message: response.responseData!.message!, error: true);
                                 }
                               });
                             } else {
-                              ShowToast()
-                                  .showFlushBar(context, message: "Pin code will not match", error: true);
+                              ShowToast().showFlushBar(context, message: "Pin code will not match", error: true);
                             }
                           }
                         } else {

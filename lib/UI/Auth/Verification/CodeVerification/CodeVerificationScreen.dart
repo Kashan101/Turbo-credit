@@ -90,6 +90,9 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                         child: CustomCircleIconButton(
                           userCard: true,
                           icon: AppIcons.questionMark,
+                          onTap: () {
+                            Navigator.of(context).pushNamed(RouteConstant.helpAndSupportScreenUI);
+                          },
                         ),
                       ),
                     ],
@@ -125,26 +128,23 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                           loadingProvider.setLoading(true);
                           VerifyOTPServices()
                               .callVerifyOTPServices(context,
-                                  comeFromChangePassword: widget.data['comeFromChangePassword'] ||
-                                      widget.data['comeFromChangePin'])
+                                  comeFromChangePassword:
+                                      widget.data['comeFromChangePassword'] || widget.data['comeFromChangePin'])
                               .then((response) {
                             loadingProvider.setLoading(false);
-                            if (response.responseData!.statusCode == 200 ||
-                                response.responseData!.statusCode == 201) {
+                            if (response.responseData!.statusCode == 200 || response.responseData!.statusCode == 201) {
                               timer!.cancel();
                               SharedPreferencesService()
                                   .setString(KeysConstant.accessToken, response.responseData!.accessToken);
-                              if (widget.data['comeFromForgetPassword'] ||
-                                  widget.data['comeFromChangePassword']) {
-                                Navigator.of(context).pushReplacementNamed(RouteConstant.passwordResetUI,
-                                    arguments: widget.data);
+                              if (widget.data['comeFromForgetPassword'] || widget.data['comeFromChangePassword']) {
+                                Navigator.of(context)
+                                    .pushReplacementNamed(RouteConstant.passwordResetUI, arguments: widget.data);
                               } else {
                                 Navigator.of(context)
                                     .pushReplacementNamed(RouteConstant.pinCodeUI, arguments: widget.data);
                               }
                             } else {
-                              ShowToast().showFlushBar(context,
-                                  message: response.responseData!.message!, error: true);
+                              ShowToast().showFlushBar(context, message: response.responseData!.message!, error: true);
                             }
                           });
                         }
@@ -182,8 +182,7 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                                     SendOTPService().callSendOTPService(context).then((response) {
                                       if (response.responseData!.statusCode == 200 ||
                                           response.responseData!.statusCode == 201) {
-                                        ShowToast()
-                                            .showFlushBar(context, message: response.responseData!.message!);
+                                        ShowToast().showFlushBar(context, message: response.responseData!.message!);
                                       } else {
                                         ShowToast().showFlushBar(context,
                                             message: response.responseData!.message!, error: true);
@@ -215,8 +214,8 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
                                           SendOTPService().callSendOTPService(context).then((response) {
                                             if (response.responseData!.statusCode == 200 ||
                                                 response.responseData!.statusCode == 201) {
-                                              ShowToast().showFlushBar(context,
-                                                  message: response.responseData!.message!);
+                                              ShowToast()
+                                                  .showFlushBar(context, message: response.responseData!.message!);
                                             } else {
                                               ShowToast().showFlushBar(context,
                                                   message: response.responseData!.message!, error: true);
