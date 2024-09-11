@@ -1,7 +1,7 @@
 class GetUserLocResponseModel {
   int? statusCode;
   String? message;
-  List<Data>? data;
+  List<UserLocData>? data;
 
   GetUserLocResponseModel({this.statusCode, this.message, this.data});
 
@@ -9,9 +9,9 @@ class GetUserLocResponseModel {
     statusCode = json['statusCode'];
     message = json['message'];
     if (json['data'] != null) {
-      data = <Data>[];
+      data = <UserLocData>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new UserLocData.fromJson(v));
       });
     }
   }
@@ -27,7 +27,7 @@ class GetUserLocResponseModel {
   }
 }
 
-class Data {
+class UserLocData {
   int? id;
   int? userId;
   int? locType;
@@ -42,7 +42,7 @@ class Data {
   String? updatedAt;
   List<UserLocInstallmentDocs>? userLocInstallmentDocs;
 
-  Data(
+  UserLocData(
       {this.id,
       this.userId,
       this.locType,
@@ -57,7 +57,7 @@ class Data {
       this.updatedAt,
       this.userLocInstallmentDocs});
 
-  Data.fromJson(Map<String, dynamic> json) {
+  UserLocData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['user_id'];
     locType = json['loc_type'];

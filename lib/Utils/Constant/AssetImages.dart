@@ -55,6 +55,10 @@ class AssetsImages {
   static const String saveCardMoneyImage = 'assets/images/saveCardMoney.png';
   static const String financiaCircleLogoImage = 'assets/images/financiaCircleLogo.png';
   static const String timerImage = 'assets/images/timer.png';
+  static const String pointImage = 'assets/images/point.png';
+  static const String historyImage = 'assets/images/history.png';
+  static const String subscriptionImage = 'assets/images/subscription.png';
+  static const String contactUsImage = 'assets/images/contactUs.png';
   static const String personHiImage = 'assets/images/personHi.png';
   static const String approvedImage = 'assets/images/approved.png';
   static const String arrowIcon = 'assets/icons/arrowIcon.svg';

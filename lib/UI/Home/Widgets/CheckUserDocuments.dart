@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
+import 'package:turbo_credit/Models/UserLocInstallment/GetUserLocResponseModel.dart';
+import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
 import 'package:turbo_credit/Provider/UserProfileProvider/UserProfileProvider.dart';
 import 'package:turbo_credit/Services/ProfileServices/GetProfileService.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
@@ -15,6 +17,7 @@ import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 class CheckUserDocuments {
   checkUserDocuments(context) {
     UserProfileProvider? userProfileProvider = Provider.of<UserProfileProvider>(context, listen: false);
+    LocPaymentProvider? locPaymentProvider = Provider.of<LocPaymentProvider>(context, listen: false);
     Timer? timer;
     if (userProfileProvider.userProfileResponse != null) {
       var userProfileResponse = userProfileProvider.userProfileResponse!.data;
@@ -111,6 +114,41 @@ class CheckUserDocuments {
               }
             });
           });
+        }
+      } else if (locPaymentProvider.userLocResponse != null &&
+          locPaymentProvider.userLocResponse!.data != null &&
+          locPaymentProvider.userLocResponse!.data != [] &&
+          locPaymentProvider.userLocResponse!.data!.isNotEmpty) {
+        List<UserLocData>? userLocListData = locPaymentProvider.userLocResponse!.data!;
+        UserLocData userLocData = userLocListData.first;
+        if (userLocData.isApproved == 0) {
+          showDialog(
+              context: context,
+              barrierDismissible: false,
+              useRootNavigator: false,
+              builder: (BuildContext context) {
+                return PopScope(
+                  canPop: false,
+                  onPopInvokedWithResult: (bool, value) {
+                    print(value);
+                  },
+                  child: SimpleDialog(alignment: Alignment.center, insetPadding: EdgeInsets.all(60.sp), children: [
+                    SizedBox(
+                      height: 20.sp,
+                    ),
+                    SimpleDialogOption(
+                      onPressed: () {},
+                      child: Text(userLocData.message!,
+                          textAlign: TextAlign.center,
+                          style:
+                              AppTextStyle().mediumText().copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
+                    ),
+                    SizedBox(
+                      height: 20.sp,
+                    ),
+                  ]),
+                );
+              });
         }
       }
     }
