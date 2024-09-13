@@ -17,6 +17,7 @@ import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocPaymentForm.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/LocPaymentUploadDocument.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuilderApproved.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocCreditBuilderForm.dart';
+import 'package:turbo_credit/UI/TransactionReceipt/TransactionReceiptScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/AddBankCard.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/UserBankCards.dart';
 import 'package:turbo_credit/UI/UserProfile/HelpAndSupport/Faq/FaqScreen.dart';
@@ -39,18 +40,13 @@ class RouteGenerator {
     final routeArgs = settings.arguments;
     switch (settings.name) {
       case RouteConstant.initialRoute:
-        return PageTransition(
-            child: const SplashScreen(), type: PageTransitionType.fade, duration: animationDuration);
+        return PageTransition(child: const SplashScreen(), type: PageTransitionType.fade, duration: animationDuration);
       case RouteConstant.welcomeToFinancialUI:
         return PageTransition(
-            child: const WelcomeToFinancialScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: const WelcomeToFinancialScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.appOnBoardingUI:
         return PageTransition(
-            child: const AppOnBoardingScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: const AppOnBoardingScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.loginUI:
         return PageTransition(
             child: LoginScreen(
@@ -59,8 +55,7 @@ class RouteGenerator {
             type: PageTransitionType.rightToLeft,
             duration: animationDuration);
       case RouteConstant.signupUI:
-        return PageTransition(
-            child: SignupScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+        return PageTransition(child: SignupScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.codeVerificationUI:
         return PageTransition(
             child: CodeVerificationScreen(
@@ -77,9 +72,7 @@ class RouteGenerator {
             duration: animationDuration);
       case RouteConstant.takeDocumentPictureUI:
         return PageTransition(
-            child: TakeDocumentPictureScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: TakeDocumentPictureScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.pinCodeUI:
         return PageTransition(
             child: PinCodeScreen(
@@ -103,19 +96,13 @@ class RouteGenerator {
             duration: animationDuration);
       case RouteConstant.startingReferFriendUI:
         return PageTransition(
-            child: StartingReferFriendScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: StartingReferFriendScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.referFriendInviteLinkUI:
         return PageTransition(
-            child: ReferFriendInviteLinkScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: ReferFriendInviteLinkScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.inviteFriendStatusUI:
         return PageTransition(
-            child: InviteFriendStatusScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: InviteFriendStatusScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.appHomeScreenUI:
         return PageTransition(
             child: GeneralHomePage(), type: PageTransitionType.rightToLeft, duration: animationDuration);
@@ -148,9 +135,7 @@ class RouteGenerator {
             duration: animationDuration);
       case RouteConstant.locCreditBuilderApprovedScreenUI:
         return PageTransition(
-            child: LocCreditBuilderApprovedScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: LocCreditBuilderApprovedScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.locPaymentUploadDocumentScreenUI:
         return PageTransition(
             child: LocPaymentUploadDocumentScreen(
@@ -160,15 +145,12 @@ class RouteGenerator {
             duration: animationDuration);
       case RouteConstant.editUserNameAndEmailAccountScreenUI:
         return PageTransition(
-            child: UserEditNameAndEmailScreen(),
-            type: PageTransitionType.rightToLeft,
-            duration: animationDuration);
+            child: UserEditNameAndEmailScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.userBankCardsScreenUI:
         return PageTransition(
             child: UserBankCards(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.userAddBankCardsScreenUI:
-        return PageTransition(
-            child: AddBankCard(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+        return PageTransition(child: AddBankCard(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.subscriptionScreenUI:
         return PageTransition(
             child: SubscriptionScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
@@ -189,8 +171,10 @@ class RouteGenerator {
         return PageTransition(
             child: HelpAndSupportScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       case RouteConstant.faqScreenUI:
+        return PageTransition(child: FaqScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.transactionReceiptScreenUI:
         return PageTransition(
-            child: FaqScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+            child: TransactionReceiptScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
       default:
         return _errorRoute();
     }

@@ -30,4 +30,5 @@ class RouteConstant {
   static const String securityScreenUI = 'security_screen';
   static const String helpAndSupportScreenUI = 'help_and_support_screen';
   static const String faqScreenUI = 'faq_screen';
+  static const String transactionReceiptScreenUI = 'transaction_receipt_screen';
 }
