@@ -121,7 +121,7 @@ class CheckUserDocuments {
           locPaymentProvider.userLocResponse!.data!.isNotEmpty) {
         List<UserLocData>? userLocListData = locPaymentProvider.userLocResponse!.data!;
         UserLocData userLocData = userLocListData.first;
-        if (userLocData.isApproved == 0) {
+        if (userLocData.isApproved == 1) {
           showDialog(
               context: context,
               barrierDismissible: false,
@@ -138,7 +138,7 @@ class CheckUserDocuments {
                     ),
                     SimpleDialogOption(
                       onPressed: () {},
-                      child: Text(userLocData.message!,
+                      child: Text(userLocData.message ?? "",
                           textAlign: TextAlign.center,
                           style:
                               AppTextStyle().mediumText().copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
@@ -149,6 +149,17 @@ class CheckUserDocuments {
                   ]),
                 );
               });
+        } else if (userLocData.isApproved == 2 && userLocData.payment == false) {
+          Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
+        } else if (userLocData.isApproved == 3) {
+          // bool checkAnDocumentReject = userLocData.userLocInstallmentDocs!.any((element) => element.isApproved == 3);
+          // print("CheckAnDocumentReject: $checkAnDocumentReject");
+          Navigator.of(context).pushNamed(RouteConstant.locPaymentUploadDocumentScreenUI, arguments: {
+            "locTitle": "Rejected",
+            "locDescription": "Again uploaded document",
+            "locId": userLocData.locType,
+            "id": userLocData.id
+          });
         }
       }
     }

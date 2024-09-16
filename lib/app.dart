@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
               title: 'Financia',
               debugShowCheckedModeBanner: false,
               theme: NeumorphicThemeData(baseColor: Colors.purple),
-              initialRoute: RouteConstant.transactionReceiptScreenUI,
+              initialRoute: RouteConstant.initialRoute,
               onGenerateRoute: RouteGenerator.generateRoute,
             ),
           );

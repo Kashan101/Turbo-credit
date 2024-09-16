@@ -25,6 +25,8 @@ class LocPaymentProvider extends ChangeNotifier {
     "Bi Weekly",
     "Bi Monthly",
   ];
+  DateTime currentDate = DateTime.now();
+  bool isLocExpire = false;
   GetUserLocResponseModel? userLocResponse;
   UserLocInstallmentResponseModel? userLocInstallmentResponseModel;
   int? paymentPlanDuration;
@@ -41,6 +43,24 @@ class LocPaymentProvider extends ChangeNotifier {
 
   setUserLocResponse(GetUserLocResponseModel response) {
     userLocResponse = response;
+    if (userLocResponse != null &&
+        userLocResponse!.data != null &&
+        userLocResponse!.data != [] &&
+        userLocResponse!.data!.isNotEmpty) {
+      checkLocExpiry();
+    }
+    notifyListeners();
+  }
+
+  checkLocExpiry() {
+    isLocExpire = userLocResponse!.data!.any((element) {
+      DateTime? endDateOnly = DateTime.tryParse(element.endDate!)?.copyWith(hour: 0, minute: 0, second: 0);
+      DateTime? currentDateOnly = DateTime(currentDate.year, currentDate.month, currentDate.day);
+      print(endDateOnly);
+      print(currentDateOnly);
+      return currentDateOnly.isAfter(endDateOnly!);
+    });
+    debugPrint("isLocExpire: $isLocExpire");
     notifyListeners();
   }
 

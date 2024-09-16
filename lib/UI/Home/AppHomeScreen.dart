@@ -114,7 +114,8 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                           userLocResponse != null &&
                                   userLocResponse.data != null &&
                                   userLocResponse.data != [] &&
-                                  userLocResponse.data!.isNotEmpty
+                                  userLocResponse.data!.isNotEmpty &&
+                                  !locPaymentProvider.isLocExpire
                               ? ApprovedLocBodyScreen()
                               : Stack(
                                   children: [
@@ -147,12 +148,13 @@ class _AppHomeScreenState extends State<AppHomeScreen> {
                                             return InkWell(
                                               onTap: () {
                                                 locPaymentProvider.locInstallmentType = index + 1;
-                                                Navigator.of(context).pushNamed(RouteConstant.WelcomeLocPaymentScreenUI,
-                                                    arguments: {
-                                                      "locTitle": locData.title!,
-                                                      "locDescription": locData.description1!,
-                                                      "locId": index + 1
-                                                    });
+                                                Navigator.of(context)
+                                                    .pushNamed(RouteConstant.WelcomeLocPaymentScreenUI, arguments: {
+                                                  "locTitle": locData.title!,
+                                                  "locDescription": locData.description1!,
+                                                  "locId": index + 1,
+                                                  "id": index,
+                                                });
                                               },
                                               child: Row(
                                                 children: [

@@ -47,6 +47,7 @@ class LocRentPaymentHeader extends StatelessWidget {
               ),
               Text(
                 data['locDescription'],
+                textAlign: TextAlign.center,
                 style: AppTextStyle().mediumText().copyWith(
                       fontSize: 14.sp,
                       color: ColorConstants.whiteColor,

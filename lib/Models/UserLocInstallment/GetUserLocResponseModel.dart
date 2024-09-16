@@ -38,6 +38,7 @@ class UserLocData {
   int? installmentType;
   int? isApproved;
   String? message;
+  bool? payment;
   String? createdAt;
   String? updatedAt;
   List<UserLocInstallmentDocs>? userLocInstallmentDocs;
@@ -48,6 +49,7 @@ class UserLocData {
       this.locType,
       this.planDuration,
       this.startDate,
+      this.payment,
       this.endDate,
       this.installmentAmount,
       this.installmentType,
@@ -67,6 +69,7 @@ class UserLocData {
     installmentAmount = json['installment_amount'];
     installmentType = json['installment_type'];
     isApproved = json['is_approved'];
+    payment = json['payment'];
     message = json['message'];
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
@@ -89,6 +92,7 @@ class UserLocData {
     data['installment_amount'] = this.installmentAmount;
     data['installment_type'] = this.installmentType;
     data['is_approved'] = this.isApproved;
+    data['payment'] = this.payment;
     data['message'] = this.message;
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
