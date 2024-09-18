@@ -8,7 +8,8 @@ import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 
 class FilePickerDialog {
-  filePickerDialog(BuildContext context, {Function(File? data, List<File>? multiFiles)? selectData}) {
+  filePickerDialog(BuildContext context,
+      {Function(File? data, List<File>? multiFiles)? selectData, bool reUploadDocument = false}) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -36,11 +37,13 @@ class FilePickerDialog {
                 onPressed: () async {
                   FilePickerResult? result = await FilePicker.platform.pickFiles(
                     type: FileType.custom,
-                    allowMultiple: true,
+                    allowMultiple: !reUploadDocument,
                     allowedExtensions: ['jpg', 'pdf', 'doc', "ppt", "png", "jpeg"],
                   );
                   if (result != null) {
-                    selectData!(null, result.paths.map((path) => File(path!)).toList());
+                    reUploadDocument
+                        ? selectData!(File(result.files.single.path!), null)
+                        : selectData!(null, result.paths.map((path) => File(path!)).toList());
                   }
                 },
                 child: Text('Upload file',

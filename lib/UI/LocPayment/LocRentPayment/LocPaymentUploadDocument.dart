@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
+import 'package:turbo_credit/Components/AppDialog/AppDialog.dart';
 import 'package:turbo_credit/Components/AppLoader/ShowLoaderLayer.dart';
 import 'package:turbo_credit/Components/AppSetting/AppDecorationBox.dart';
 import 'package:turbo_credit/Components/Button/CustomCircleButton.dart';
@@ -15,6 +16,7 @@ import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Components/Text/TextStyle.dart';
 import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Provider/LocPaymentProvider/LocPaymentProvider.dart';
+import 'package:turbo_credit/Services/UploadFileService/UpdateFileService.dart';
 import 'package:turbo_credit/Services/UploadFileService/UploadFileService.dart';
 import 'package:turbo_credit/UI/LocPayment/LocRentPayment/Widgets/LocPaymentHeader.dart';
 import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
@@ -46,7 +48,9 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                     borderRadius: BorderRadius.only(topLeft: Radius.circular(30.sp), topRight: Radius.circular(30.sp))),
                 margin: EdgeInsets.only(top: 200.sp),
                 child: locPaymentProvider.documentList != [] && locPaymentProvider.documentList.isNotEmpty
-                    ? ShowLocDocumentsList()
+                    ? ShowLocDocumentsList(
+                        data: data,
+                      )
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -112,34 +116,41 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
 }
 
 class ShowLocDocumentsList extends StatelessWidget {
+  var data;
+
+  ShowLocDocumentsList({this.data});
+
   @override
   Widget build(BuildContext context) {
     return Consumer<LocPaymentProvider>(builder: (context, locPaymentProvider, _) {
       return Column(
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 12.sp),
-            child: CustomCircleIconButton(
-              height: 79.sp,
-              width: 79.sp,
-              userCard: true,
-              padding: EdgeInsets.all(18.sp),
-              iconImage: Image.asset(
-                AssetsImages.outlineCameraIcon,
-                color: ColorConstants.appPrimaryColor,
-              ),
-              onTap: () async {
-                final ImagePicker picker = ImagePicker();
-                final XFile? photo = await picker.pickImage(source: ImageSource.camera);
-                if (photo != null) {
-                  locPaymentProvider.setDocumentFiles(context, File(photo.path), multiFiles: null);
-                }
-              },
-            ),
-          ),
+          data['locTitle'].toString().toLowerCase() == "rejected"
+              ? SizedBox()
+              : Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12.sp),
+                  child: CustomCircleIconButton(
+                    height: 79.sp,
+                    width: 79.sp,
+                    userCard: true,
+                    padding: EdgeInsets.all(18.sp),
+                    iconImage: Image.asset(
+                      AssetsImages.outlineCameraIcon,
+                      color: ColorConstants.appPrimaryColor,
+                    ),
+                    onTap: () async {
+                      final ImagePicker picker = ImagePicker();
+                      final XFile? photo = await picker.pickImage(source: ImageSource.camera);
+                      if (photo != null) {
+                        locPaymentProvider.setDocumentFiles(context, File(photo.path), multiFiles: null);
+                      }
+                    },
+                  ),
+                ),
           Expanded(
               child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 15.sp),
+            margin:
+                EdgeInsets.symmetric(horizontal: data['locTitle'].toString().toLowerCase() == "rejected" ? 0 : 15.sp),
             padding: EdgeInsets.symmetric(vertical: 15.sp, horizontal: 8.sp),
             decoration: BoxDecoration(
               color: ColorConstants.whiteColor,
@@ -183,7 +194,7 @@ class ShowLocDocumentsList extends StatelessWidget {
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) => SelectFileView(
-                                          filePath: documentData.path,
+                                          filePath: documentData.file!.path,
                                         ),
                                       ),
                                     );
@@ -205,7 +216,11 @@ class ShowLocDocumentsList extends StatelessWidget {
                                               blurRadius: 4.0,
                                               offset: Offset(0.0, 0.8))
                                         ],
-                                        border: Border.all(color: ColorConstants.appPrimaryColor, width: 1.2)),
+                                        border: Border.all(
+                                            color: documentData.isApproved == 3
+                                                ? ColorConstants.redColor
+                                                : ColorConstants.appPrimaryColor,
+                                            width: 1.2)),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
@@ -222,7 +237,7 @@ class ShowLocDocumentsList extends StatelessWidget {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                documentData.path.split("/").last,
+                                                documentData.file!.path.split("/").last,
                                                 style: AppTextStyle().mediumText().copyWith(fontSize: 8.sp),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
@@ -241,26 +256,66 @@ class ShowLocDocumentsList extends StatelessWidget {
                                             ],
                                           ),
                                         )),
-                                        Text(
-                                          documentSize ?? "",
-                                          style: AppTextStyle().mediumText().copyWith(fontSize: 8.sp),
-                                        ),
+                                        documentData.isApproved == 3
+                                            ? InkWell(
+                                                onTap: () {
+                                                  AppDialogBox().appDialogBox(context, documentData.message);
+                                                },
+                                                child: Icon(
+                                                  AppIcons.info,
+                                                  color: ColorConstants.redColor,
+                                                  size: 18.sp,
+                                                ),
+                                              )
+                                            : Text(
+                                                documentSize ?? "",
+                                                style: AppTextStyle().mediumText().copyWith(fontSize: 8.sp),
+                                              ),
                                       ],
                                     ),
                                   ),
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 12.sp),
-                                  child: InkWell(
-                                    onTap: () {
-                                      locPaymentProvider.removeDocumentFromList(index);
-                                    },
-                                    child: Icon(
-                                      AppIcons.close,
-                                      color: ColorConstants.greyColor,
-                                      size: 16.sp,
-                                    ),
-                                  ),
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: documentData.isApproved == 3 ? 8.sp : 12.sp),
+                                  child: documentData.isApproved == 3 ||
+                                          data['locTitle'].toString().toLowerCase() == "rejected"
+                                      ? InkWell(
+                                          onTap: () {
+                                            FilePickerDialog().filePickerDialog(context,
+                                                selectData: (selectData, multiFiles) {
+                                              print("sss: $selectData");
+                                              locPaymentProvider.setReUploadDocumentFiles(context, selectData,
+                                                  index: index, id: documentData.id);
+                                            }, reUploadDocument: true);
+                                          },
+                                          child: Column(
+                                            children: [
+                                              Icon(
+                                                AppIcons.fileUpload,
+                                                color: ColorConstants.greyColor,
+                                                size: 16.sp,
+                                              ),
+                                              Text(
+                                                "Re upload",
+                                                style: AppTextStyle().regularText().copyWith(
+                                                      fontSize: 7.sp,
+                                                      color: ColorConstants.greyColor,
+                                                    ),
+                                              )
+                                            ],
+                                          ),
+                                        )
+                                      : InkWell(
+                                          onTap: () {
+                                            locPaymentProvider.removeDocumentFromList(index);
+                                          },
+                                          child: Icon(
+                                            AppIcons.close,
+                                            color: ColorConstants.greyColor,
+                                            size: 16.sp,
+                                          ),
+                                        ),
                                 ),
                               ],
                             ),
@@ -273,55 +328,98 @@ class ShowLocDocumentsList extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    CustomFilledButton(
-                      height: 33.sp,
-                      width: 126.sp,
-                      disableButton: false,
-                      buttonGradients:
-                          LinearGradient(colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
-                      fontSize: 9.sp,
-                      title: "Add more",
-                      onPressed: () {
-                        FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
-                          locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
-                        });
-                      },
+                    data['locTitle'].toString().toLowerCase() == "rejected"
+                        ? SizedBox()
+                        : Expanded(
+                            child: CustomFilledButton(
+                              height: 33.sp,
+                              disableButton: false,
+                              buttonGradients: LinearGradient(
+                                  colors: [ColorConstants.appPrimaryColor, ColorConstants.appPrimaryColor]),
+                              fontSize: 9.sp,
+                              title: "Add more",
+                              onPressed: () {
+                                FilePickerDialog().filePickerDialog(context, selectData: (selectData, multiFiles) {
+                                  locPaymentProvider.setDocumentFiles(context, selectData, multiFiles: multiFiles);
+                                });
+                              },
+                            ),
+                          ),
+                    SizedBox(
+                      width: data['locTitle'].toString().toLowerCase() == "rejected" ? 0 : 60.sp,
                     ),
-                    CustomFilledButton(
-                      height: 33.sp,
-                      width: 126.sp,
-                      disableButton: false,
-                      buttonGradients: LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
-                      textColor: ColorConstants.appPrimaryColor,
-                      borderColor: ColorConstants.appPrimaryColor,
-                      fontSize: 9.sp,
-                      title: "Continue",
-                      onPressed: () async {
-                        for (int i = 0; i < locPaymentProvider.documentList.length; i++) {
-                          await UploadFileService()
-                              .callUploadInstallmentSingleFileService(context,
-                                  file: locPaymentProvider.documentList[i],
-                                  id: locPaymentProvider.userLocInstallmentResponseModel!.data!.id)
-                              .then((response) {
-                            if ((response.responseData!.statusCode == 200 ||
-                                    response.responseData!.statusCode == 201) &&
-                                i < locPaymentProvider.documentList.length - 1) {
-                            } else if ((response.responseData!.statusCode == 200 ||
-                                    response.responseData!.statusCode == 201) &&
-                                i == locPaymentProvider.documentList.length - 1) {
-                              Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
-                              ShowToast().showFlushBar(context, message: response.responseData!.message!);
-                              Future.delayed(Duration(seconds: 2), () {
-                                Navigator.of(context)
-                                    .pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
+                    Expanded(
+                      child: CustomFilledButton(
+                        height: 33.sp,
+                        disableButton: false,
+                        buttonGradients: LinearGradient(colors: [ColorConstants.whiteColor, ColorConstants.whiteColor]),
+                        textColor: ColorConstants.appPrimaryColor,
+                        borderColor: ColorConstants.appPrimaryColor,
+                        fontSize: 9.sp,
+                        title: "Continue",
+                        onPressed: () async {
+                          if (data['locTitle'].toString().toLowerCase() != "rejected") {
+                            for (int i = 0; i < locPaymentProvider.documentList.length; i++) {
+                              await UploadFileService()
+                                  .callUploadInstallmentSingleFileService(context,
+                                      file: locPaymentProvider.documentList[i].file,
+                                      id: locPaymentProvider.userLocInstallmentResponseModel!.data!.id)
+                                  .then((response) {
+                                if ((response.responseData!.statusCode == 200 ||
+                                        response.responseData!.statusCode == 201) &&
+                                    i < locPaymentProvider.documentList.length - 1) {
+                                } else if ((response.responseData!.statusCode == 200 ||
+                                        response.responseData!.statusCode == 201) &&
+                                    i == locPaymentProvider.documentList.length - 1) {
+                                  Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+                                  ShowToast().showFlushBar(context, message: response.responseData!.message!);
+                                  Future.delayed(Duration(seconds: 2), () {
+                                    Navigator.of(context)
+                                        .pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
+                                  });
+                                } else {
+                                  Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+                                  ShowToast()
+                                      .showFlushBar(context, message: response.responseData!.message!, error: true);
+                                }
                               });
-                            } else {
-                              Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
-                              ShowToast().showFlushBar(context, message: response.responseData!.message!, error: true);
                             }
-                          });
-                        }
-                      },
+                          } else {
+                            bool checkUserReUploadAllFile = locPaymentProvider.documentList
+                                .any((element) => element.isApproved == 3 || element.isApproved == null);
+                            if (!checkUserReUploadAllFile) {
+                              for (int i = 0; i < locPaymentProvider.documentList.length; i++) {
+                                await UpdateFileService()
+                                    .callUpdateFileService(context,
+                                        file: locPaymentProvider.documentList[i].file,
+                                        id: locPaymentProvider.documentList[i].id)
+                                    .then((response) {
+                                  if ((response.responseData!.statusCode == 200 ||
+                                          response.responseData!.statusCode == 201) &&
+                                      i < locPaymentProvider.documentList.length - 1) {
+                                  } else if ((response.responseData!.statusCode == 200 ||
+                                          response.responseData!.statusCode == 201) &&
+                                      i == locPaymentProvider.documentList.length - 1) {
+                                    Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+                                    ShowToast().showFlushBar(context, message: response.responseData!.message!);
+                                    Future.delayed(Duration(seconds: 2), () {
+                                      Navigator.of(context)
+                                          .pushNamedAndRemoveUntil(RouteConstant.appHomeScreenUI, (route) => false);
+                                    });
+                                  } else {
+                                    Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+                                    ShowToast()
+                                        .showFlushBar(context, message: response.responseData!.message!, error: true);
+                                  }
+                                });
+                              }
+                            } else {
+                              ShowToast()
+                                  .showFlushBar(context, message: "Please select the rejected file", error: true);
+                            }
+                          }
+                        },
+                      ),
                     ),
                   ],
                 )

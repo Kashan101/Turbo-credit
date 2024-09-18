@@ -27,7 +27,6 @@ class BankCardsProvider extends ChangeNotifier {
     LinkConfiguration configuration = LinkTokenConfiguration(
       token: plaidLinkResponse!.linkToken!,
     );
-
     PlaidLink.open(configuration: configuration);
     PlaidLink.onSuccess.listen((data) {
       print("Link: $data");

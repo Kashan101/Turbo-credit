@@ -119,9 +119,9 @@ class CheckUserDocuments {
           locPaymentProvider.userLocResponse!.data != null &&
           locPaymentProvider.userLocResponse!.data != [] &&
           locPaymentProvider.userLocResponse!.data!.isNotEmpty) {
-        List<UserLocData>? userLocListData = locPaymentProvider.userLocResponse!.data!;
-        UserLocData userLocData = userLocListData.first;
-        if (userLocData.isApproved == 1) {
+        UserLocData? userLocData = locPaymentProvider.userLocData;
+
+        if (userLocData != null && userLocData.isApproved == 1) {
           showDialog(
               context: context,
               barrierDismissible: false,
@@ -149,17 +149,75 @@ class CheckUserDocuments {
                   ]),
                 );
               });
-        } else if (userLocData.isApproved == 2 && userLocData.payment == false) {
+        } else if (userLocData != null && userLocData.isApproved == 2 && userLocData.payment == false) {
           Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
-        } else if (userLocData.isApproved == 3) {
-          // bool checkAnDocumentReject = userLocData.userLocInstallmentDocs!.any((element) => element.isApproved == 3);
-          // print("CheckAnDocumentReject: $checkAnDocumentReject");
-          Navigator.of(context).pushNamed(RouteConstant.locPaymentUploadDocumentScreenUI, arguments: {
-            "locTitle": "Rejected",
-            "locDescription": "Again uploaded document",
-            "locId": userLocData.locType,
-            "id": userLocData.id
-          });
+        } else if (userLocData != null && userLocData.isApproved == 3) {
+          showDialog(
+              context: context,
+              barrierDismissible: false,
+              useRootNavigator: false,
+              builder: (BuildContext context) {
+                return PopScope(
+                  canPop: false,
+                  onPopInvokedWithResult: (bool, value) {
+                    print(value);
+                  },
+                  child: SimpleDialog(
+                    alignment: Alignment.center,
+                    insetPadding: EdgeInsets.all(60.sp),
+                    children: [
+                      SizedBox(
+                        height: 20.sp,
+                      ),
+                      Column(
+                        children: [
+                          SimpleDialogOption(
+                            onPressed: () {},
+                            child: Text(userLocData.message ?? "",
+                                textAlign: TextAlign.center,
+                                style: AppTextStyle()
+                                    .mediumText()
+                                    .copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
+                          ),
+                          SizedBox(
+                            height: 20.sp,
+                          ),
+                          SimpleDialogOption(
+                            onPressed: () {
+                              Navigator.of(context).pushNamed(RouteConstant.locPaymentUploadDocumentScreenUI,
+                                  arguments: {
+                                    "locTitle": "Rejected",
+                                    "locDescription": "Again uploaded document",
+                                    "locId": userLocData.locType,
+                                    "id": userLocData.id
+                                  });
+                            },
+                            child: CustomCircleIconButton(
+                              userCard: true,
+                              onTap: () {
+                                locPaymentProvider.checkLocExpiry();
+                                Navigator.of(context).pushNamed(RouteConstant.locPaymentUploadDocumentScreenUI,
+                                    arguments: {
+                                      "locTitle": "Rejected",
+                                      "locDescription": "Again uploaded document",
+                                      "locId": userLocData.locType,
+                                      "id": userLocData.id
+                                    });
+                              },
+                              icon: AppIcons.keyboardArrowForward,
+                              boxColor: ColorConstants.appPrimaryColor,
+                              iconColor: ColorConstants.whiteColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 20.sp,
+                      ),
+                    ],
+                  ),
+                );
+              });
         }
       }
     }

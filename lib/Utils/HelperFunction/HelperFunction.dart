@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:intl/intl.dart';
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as path;
 
 class HelperFunction {
   setStatusBarSetting({Brightness? brightness}) {
@@ -110,6 +112,28 @@ class HelperFunction {
     await file.writeAsBytes(byteData.buffer.asUint8List(byteData.offsetInBytes, byteData.lengthInBytes));
 
     return file;
+  }
+
+  Future<File> urlToFile(String imageUrl) async {
+    // Get the temporary directory of the device
+    final tempDir = await getTemporaryDirectory();
+
+    // Create a filename based on the URL
+    final fileName = path.basename(imageUrl);
+
+    // Path to store the image
+    final filePath = path.join(tempDir.path, fileName);
+
+    // Download the image as bytes from the URL
+    final response = await http.get(Uri.parse(imageUrl));
+
+    if (response.statusCode == 200) {
+      // Save the image as a file
+      final file = File(filePath);
+      return await file.writeAsBytes(response.bodyBytes);
+    } else {
+      throw Exception("Failed to download image");
+    }
   }
 
   Widget Function(

@@ -42,8 +42,7 @@ class LocRentPaymentHeader extends StatelessWidget {
               Text(
                 data['locTitle'],
                 style: AppTextStyle()
-                    .boldText()
-                    .copyWith(color: ColorConstants.whiteColor, fontSize: 60.sp, height: 1),
+                    .boldText().copyWith(color: ColorConstants.whiteColor, fontSize: 50.sp, height: 1),
               ),
               Text(
                 data['locDescription'],

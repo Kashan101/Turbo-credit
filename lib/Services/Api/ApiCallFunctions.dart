@@ -12,8 +12,7 @@ import 'ApiCallExceptions.dart';
 class Api {
   Dio _dio = Dio();
 
-  Future<dynamic> getRequest(context, String apiEndPoint,
-      {bool sendToken = true, bool checkAuthToken = false}) async {
+  Future<dynamic> getRequest(context, String apiEndPoint, {bool sendToken = true, bool checkAuthToken = false}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
     debugPrint("URL: " + apiURLAddress);
     String? token = await SharedPreferencesService().getString(KeysConstant.accessToken);
@@ -58,7 +57,7 @@ class Api {
   }
 
   Future<dynamic> postRequest(context, String apiEndPoint, dynamic body,
-      {bool sendToken = false, int? index, bool uploadDocument = false}) async {
+      {bool sendToken = false, bool uploadDocument = false}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
 
     debugPrint("URL: $apiURLAddress");
@@ -98,8 +97,8 @@ class Api {
     }
   }
 
-  Future<dynamic> patchRequest(context, String apiEndPoint, Map<String, dynamic> body,
-      {bool sendToken = false, int? index}) async {
+  Future<dynamic> patchRequest(context, String apiEndPoint, dynamic body,
+      {bool sendToken = false, bool uploadDocument = false}) async {
     String apiURLAddress = ApiUrl.apiBaseUrl + apiEndPoint;
 
     debugPrint("URL: $apiURLAddress");
@@ -109,15 +108,21 @@ class Api {
     try {
       var response = await _dio.patch(apiURLAddress,
           options: Options(
-              headers: sendToken
+              headers: uploadDocument
                   ? {
-                      "accept": "application/json",
+                      'accept': 'application/json',
+                      'Content-Type': 'multipart/form-data',
                       "Authorization": "Bearer $token",
                     }
-                  : {
-                      "accept": "application/json",
-                    }),
-          data: jsonEncode(body));
+                  : sendToken
+                      ? {
+                          "accept": "application/json",
+                          "Authorization": "Bearer $token",
+                        }
+                      : {
+                          "accept": "application/json",
+                        }),
+          data: uploadDocument ? body : jsonEncode(body));
       responseJson = _returnListResponse(response);
       return responseJson;
     } on DioException catch (e) {
