@@ -1,12 +1,18 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
 import 'package:turbo_credit/Models/UploadFileModel/DocumentFileModel.dart';
 import 'package:turbo_credit/Models/UserLocInstallment/GetUserLocResponseModel.dart';
 import 'package:turbo_credit/Models/UserLocInstallment/UserLocInstallmentResponseModel.dart';
+import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
 import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
+import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as path;
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 
 class LocPaymentProvider extends ChangeNotifier {
   List<DocumentFileModel> documentList = [];
@@ -38,6 +44,9 @@ class LocPaymentProvider extends ChangeNotifier {
   DateTime? startDate;
   DateTime? endDate;
   TextEditingController amount = TextEditingController();
+  bool isLoading = false;
+  String? numberOfRejectedFile;
+  double downloadFileProgress = 0.0;
 
   setUserLocInstallmentResponse(UserLocInstallmentResponseModel response) {
     userLocInstallmentResponseModel = response;
@@ -72,9 +81,6 @@ class LocPaymentProvider extends ChangeNotifier {
         print(currentDateOnly);
         return currentDateOnly.isBefore(endDateOnly!) || currentDateOnly.isAtSameMomentAs(endDateOnly);
       }).first;
-      if (userLocData != null) {
-        addRejectDocuments();
-      }
     } catch (e) {
       print("No matching object found.");
       userLocData = null;
@@ -92,31 +98,64 @@ class LocPaymentProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  addRejectDocuments() async {
+  addRejectDocuments(context) async {
     documentFileSizeList.clear();
     documentList.clear();
     if (userLocData != null && userLocData!.isApproved == 3) {
       if (userLocData != null &&
           userLocData!.userLocInstallmentDocs != [] &&
           userLocData!.userLocInstallmentDocs!.isNotEmpty) {
-        for (var locData in userLocData!.userLocInstallmentDocs!) {
+        List<UserLocInstallmentDocs>? userRejectedLoc =
+            userLocData!.userLocInstallmentDocs!.where((element) => element.isApproved == 3).toList();
+        for (int i = 0; i < userRejectedLoc.length; i++) {
+          var locData = userRejectedLoc[i];
+          numberOfRejectedFile = "${i + 1}/${userRejectedLoc.length}";
+          downloadFileProgress = 0.0;
           if (locData.isApproved == 3) {
             try {
-              String imageUrl = ApiUrl.apiBaseUrl + locData.url!;
-              File imageFile = await HelperFunction().urlToFile(imageUrl);
-              print('Image downloaded to: ${imageFile.path}');
-              getDocumentFileSize(imageFile).then((value) {
-                documentFileSizeList.add(value);
-                documentList.add(DocumentFileModel(
-                    file: imageFile, id: locData.id, isApproved: locData.isApproved, message: locData.message));
-              });
+              isLoading = true;
+              final tempDir = await getTemporaryDirectory();
+              final fileName = path.basename(ApiUrl.apiBaseUrl + locData.url!);
+              final filePath = path.join(tempDir.path, fileName);
+              var response = await http.Client().send(http.Request('GET', Uri.parse(ApiUrl.apiBaseUrl + locData.url!)));
+              final totalBytes = response.contentLength ?? 0;
+              var receivedBytes = 0;
+              final imageFile = File(filePath);
+              final sink = imageFile.openWrite();
+              await for (var data in response.stream) {
+                receivedBytes += data.length;
+                sink.add(data);
+                setDownloadFileProgress(receivedBytes / totalBytes);
+              }
+              await sink.flush();
+              await sink.close();
+              final fileSize = await getDocumentFileSize(imageFile);
+              documentFileSizeList.add(fileSize);
+              documentList.add(DocumentFileModel(
+                file: imageFile,
+                id: locData.id,
+                isApproved: locData.isApproved,
+                message: locData.message,
+              ));
+              downloadFileProgress = 1.0;
+              if (i == userRejectedLoc.length - 1) {
+                Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
+                isLoading = false;
+              }
             } catch (e) {
+              Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
               print('Error: $e');
             }
           }
         }
       }
     }
+    notifyListeners();
+  }
+
+  setDownloadFileProgress(double value) {
+    downloadFileProgress = value;
+    print(downloadFileProgress);
     notifyListeners();
   }
 
@@ -157,8 +196,6 @@ class LocPaymentProvider extends ChangeNotifier {
       documentList.firstWhere((element) => element.id == id).file = file;
       documentList.firstWhere((element) => element.id == id).isApproved = 0;
     });
-
-    print(documentList.first.file);
     notifyListeners();
   }
 

@@ -24,21 +24,48 @@ import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
 
-class LocPaymentUploadDocumentScreen extends StatelessWidget {
+class LocPaymentUploadDocumentScreen extends StatefulWidget {
   var data;
 
   LocPaymentUploadDocumentScreen({this.data});
+
+  @override
+  State<LocPaymentUploadDocumentScreen> createState() => _LocPaymentUploadDocumentScreenState();
+}
+
+class _LocPaymentUploadDocumentScreenState extends State<LocPaymentUploadDocumentScreen> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.data['locTitle'].toString().toLowerCase() == "rejected") {
+        Provider.of<LocPaymentProvider>(context, listen: false).addRejectDocuments(context);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Consumer2<LocPaymentProvider, LoadingProvider>(builder: (context, locPaymentProvider, loadingProvider, _) {
         return ShowLoaderLayer(
-          startLoading: loadingProvider.isLoading,
+          startLoading: locPaymentProvider.isLoading || loadingProvider.isLoading,
+          showText: locPaymentProvider.isLoading,
+          showExtraText: Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Column(
+              children: [
+                Text("${(locPaymentProvider.downloadFileProgress * 100).toStringAsFixed(2)}%"),
+                Text(locPaymentProvider.numberOfRejectedFile ?? ""),
+                Text("Please wait document is loading..."),
+              ],
+            ),
+          ),
           child: Stack(
             children: [
               LocRentPaymentHeader(
-                data: data,
+                data: widget.data,
                 showPaymentDescription: false,
               ),
               Container(
@@ -49,7 +76,7 @@ class LocPaymentUploadDocumentScreen extends StatelessWidget {
                 margin: EdgeInsets.only(top: 200.sp),
                 child: locPaymentProvider.documentList != [] && locPaymentProvider.documentList.isNotEmpty
                     ? ShowLocDocumentsList(
-                        data: data,
+                        data: widget.data,
                       )
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,

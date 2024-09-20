@@ -31,6 +31,9 @@ class BankCardsProvider extends ChangeNotifier {
     PlaidLink.onSuccess.listen((data) {
       print("Link: $data");
       print("Link: ${data.toJson()}");
+      print("Link: ${data.metadata.linkSessionId}");
+      print("Link: ${data.metadata.accounts}");
+      print("Link: ${data.metadata.institution}");
     });
   }
 

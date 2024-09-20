@@ -195,7 +195,6 @@ class CheckUserDocuments {
                             child: CustomCircleIconButton(
                               userCard: true,
                               onTap: () {
-                                locPaymentProvider.checkLocExpiry();
                                 Navigator.of(context).pushNamed(RouteConstant.locPaymentUploadDocumentScreenUI,
                                     arguments: {
                                       "locTitle": "Rejected",

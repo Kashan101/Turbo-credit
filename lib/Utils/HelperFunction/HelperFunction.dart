@@ -3,7 +3,10 @@ import 'dart:math';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:turbo_credit/Components/ShowToast/ShowToast.dart';
+import 'package:turbo_credit/Provider/LoadingProvider/LoadingProvider.dart';
+import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
@@ -114,7 +117,7 @@ class HelperFunction {
     return file;
   }
 
-  Future<File> urlToFile(String imageUrl) async {
+  Future<File> urlToFile(context, String imageUrl) async {
     // Get the temporary directory of the device
     final tempDir = await getTemporaryDirectory();
 
@@ -125,15 +128,49 @@ class HelperFunction {
     final filePath = path.join(tempDir.path, fileName);
 
     // Download the image as bytes from the URL
-    final response = await http.get(Uri.parse(imageUrl));
-
+    final response = await http.get(Uri.parse(ApiUrl.apiBaseUrl + imageUrl));
+    print("ImageResponse: $response");
     if (response.statusCode == 200) {
       // Save the image as a file
       final file = File(filePath);
       return await file.writeAsBytes(response.bodyBytes);
     } else {
+      Provider.of<LoadingProvider>(context, listen: false).setLoading(false);
       throw Exception("Failed to download image");
     }
+  }
+
+  urlToFile2(context, String imageUrl) async {
+    // Get the temporary directory of the device
+    final tempDir = await getTemporaryDirectory();
+
+    // Create a filename based on the URL
+    final fileName = path.basename(imageUrl);
+
+    // Path to store the image
+    final filePath = path.join(tempDir.path, fileName);
+
+    // Download the image as bytes from the URL
+    final response = await http.Client().send(http.Request('GET', Uri.parse(ApiUrl.apiBaseUrl + imageUrl)));
+    print("ImageResponse: $response");
+    final file = File(filePath);
+    final sink = file.openWrite();
+    response.stream.listen(
+      (data) {
+        print(data);
+        sink.add(data);
+
+        // Update the progress
+      },
+      onDone: () async {
+        await sink.flush();
+        await sink.close();
+      },
+      onError: (error) {
+        // Handle error
+        print('Error downloading image: $error');
+      },
+    );
   }
 
   Widget Function(
