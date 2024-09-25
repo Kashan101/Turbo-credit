@@ -70,6 +70,7 @@ dependencies:
   flutter_neumorphic_plus: ^3.4.0
   app_links:
   google_fonts:
+  flutter_switch:
 
 
 dev_dependencies:

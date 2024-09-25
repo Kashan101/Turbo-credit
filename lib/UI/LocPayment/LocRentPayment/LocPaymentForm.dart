@@ -18,6 +18,7 @@ import 'package:turbo_credit/Utils/Constant/AppIcons.dart';
 import 'package:turbo_credit/Utils/Constant/AssetImages.dart';
 import 'package:turbo_credit/Utils/Constant/ColorConstants.dart';
 import 'package:turbo_credit/Utils/Constant/RouteConstant.dart';
+import 'package:turbo_credit/Utils/HelperFunction/CurrencyInputFormat.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 
 class LocPaymentFormScreen extends StatelessWidget {
@@ -277,6 +278,9 @@ class LocPaymentFormScreen extends StatelessWidget {
                                   hintText: "Type your Monthly rent amount",
                                   controller: locPaymentProvider.amount,
                                   inputType: TextInputType.number,
+                                  inputFormatters: [
+                                    CurrencyInputFormatter(), // Add currency formatter
+                                  ],
                                   validator: (value) =>
                                       value != null && value.isNotEmpty ? null : "Please enter amount",
                                 ),

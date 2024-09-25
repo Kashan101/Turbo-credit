@@ -119,9 +119,9 @@ class CheckUserDocuments {
           locPaymentProvider.userLocResponse!.data != null &&
           locPaymentProvider.userLocResponse!.data != [] &&
           locPaymentProvider.userLocResponse!.data!.isNotEmpty) {
-        UserLocData? userLocData = locPaymentProvider.userLocData;
+        List<UserLocData>? userLocData = locPaymentProvider.userLocData;
 
-        if (userLocData != null && userLocData.isApproved == 1) {
+        if (userLocData != null && userLocData.first.isApproved == 1) {
           showDialog(
               context: context,
               barrierDismissible: false,
@@ -138,7 +138,7 @@ class CheckUserDocuments {
                     ),
                     SimpleDialogOption(
                       onPressed: () {},
-                      child: Text(userLocData.message ?? "",
+                      child: Text(userLocData.first.message ?? "",
                           textAlign: TextAlign.center,
                           style:
                               AppTextStyle().mediumText().copyWith(color: ColorConstants.blueColor6, fontSize: 12.sp)),
@@ -149,9 +149,9 @@ class CheckUserDocuments {
                   ]),
                 );
               });
-        } else if (userLocData != null && userLocData.isApproved == 2 && userLocData.payment == false) {
+        } else if (userLocData != null && userLocData.first.isApproved == 2 && userLocData.first.payment != false) {
           Navigator.of(context).pushNamed(RouteConstant.userBankCardsScreenUI);
-        } else if (userLocData != null && userLocData.isApproved == 3) {
+        } else if (userLocData != null && userLocData.first.isApproved == 3) {
           showDialog(
               context: context,
               barrierDismissible: false,
@@ -173,7 +173,7 @@ class CheckUserDocuments {
                         children: [
                           SimpleDialogOption(
                             onPressed: () {},
-                            child: Text(userLocData.message ?? "",
+                            child: Text(userLocData.first.message ?? "",
                                 textAlign: TextAlign.center,
                                 style: AppTextStyle()
                                     .mediumText()
@@ -188,9 +188,9 @@ class CheckUserDocuments {
                                   arguments: {
                                     "locTitle": "Rejected",
                                     "locDescription": "Again uploaded document",
-                                    "locId": userLocData.locType,
-                                    "id": userLocData.id
-                                  });
+                                "locId": userLocData.first.locType,
+                                "id": userLocData.first.id
+                              });
                             },
                             child: CustomCircleIconButton(
                               userCard: true,
@@ -199,9 +199,9 @@ class CheckUserDocuments {
                                     arguments: {
                                       "locTitle": "Rejected",
                                       "locDescription": "Again uploaded document",
-                                      "locId": userLocData.locType,
-                                      "id": userLocData.id
-                                    });
+                                  "locId": userLocData.first.locType,
+                                  "id": userLocData.first.id
+                                });
                               },
                               icon: AppIcons.keyboardArrowForward,
                               boxColor: ColorConstants.appPrimaryColor,

@@ -35,7 +35,7 @@ class LocPaymentProvider extends ChangeNotifier {
   ];
   DateTime currentDate = DateTime.now();
   bool isLocExpire = false;
-  UserLocData? userLocData;
+  List<UserLocData>? userLocData;
   GetUserLocResponseModel? userLocResponse;
   UserLocInstallmentResponseModel? userLocInstallmentResponseModel;
   int? paymentPlanDuration;
@@ -65,6 +65,7 @@ class LocPaymentProvider extends ChangeNotifier {
   }
 
   checkLocExpiry() {
+    userLocData != null;
     isLocExpire = userLocResponse!.data!.any((element) {
       DateTime? endDateOnly = DateTime.tryParse(element.endDate!)?.copyWith(hour: 0, minute: 0, second: 0);
       DateTime? currentDateOnly = DateTime(currentDate.year, currentDate.month, currentDate.day);
@@ -80,7 +81,7 @@ class LocPaymentProvider extends ChangeNotifier {
         print(endDateOnly);
         print(currentDateOnly);
         return currentDateOnly.isBefore(endDateOnly!) || currentDateOnly.isAtSameMomentAs(endDateOnly);
-      }).first;
+      }).toList();
     } catch (e) {
       print("No matching object found.");
       userLocData = null;
@@ -101,12 +102,12 @@ class LocPaymentProvider extends ChangeNotifier {
   addRejectDocuments(context) async {
     documentFileSizeList.clear();
     documentList.clear();
-    if (userLocData != null && userLocData!.isApproved == 3) {
+    if (userLocData != null && userLocData!.first.isApproved == 3) {
       if (userLocData != null &&
-          userLocData!.userLocInstallmentDocs != [] &&
-          userLocData!.userLocInstallmentDocs!.isNotEmpty) {
+          userLocData!.first.userLocInstallmentDocs != [] &&
+          userLocData!.first.userLocInstallmentDocs!.isNotEmpty) {
         List<UserLocInstallmentDocs>? userRejectedLoc =
-            userLocData!.userLocInstallmentDocs!.where((element) => element.isApproved == 3).toList();
+            userLocData!.first.userLocInstallmentDocs!.where((element) => element.isApproved == 3).toList();
         for (int i = 0; i < userRejectedLoc.length; i++) {
           var locData = userRejectedLoc[i];
           numberOfRejectedFile = "${i + 1}/${userRejectedLoc.length}";

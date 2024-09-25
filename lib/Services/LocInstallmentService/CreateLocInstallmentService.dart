@@ -20,7 +20,7 @@ class CreateLocInstallmentService {
           startDate: locPaymentProvider.startDate,
           endDate: locPaymentProvider.endDate,
           installmentType: locPaymentProvider.paymentType,
-          installmentAmount: double.parse(locPaymentProvider.amount.text));
+          installmentAmount: double.parse(locPaymentProvider.amount.text.replaceAll("\$", "")));
       debugPrint("UserLocInstallmentRequestModel: ${requestModel.toJson()}");
       var response =
           await Api().postRequest(context, ApiUrl.userLocInstallment, requestModel.toJson(), sendToken: true);
