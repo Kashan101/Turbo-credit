@@ -19,71 +19,82 @@ class ApprovedLocBodyScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: SizedBox(
-                  height: 148.sp,
-                  child: Card(
-                    elevation: 8,
-                    color: ColorConstants.appPrimaryColor,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.sp),
-                        side: BorderSide(color: ColorConstants.whiteColor, width: 1.2)),
-                    child: Column(
-                      children: [
-                        Expanded(
-                            child: Center(
-                                child: Image.asset(
-                          AssetsImages.subscriptionImage,
-                          height: 90.sp,
-                        ))),
-                        SizedBox(
-                          height: 48.sp,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                "Your Loc",
-                                style: AppTextStyle().boldText().copyWith(color: ColorConstants.whiteColor, height: 1),
-                              ),
-                              Text(
-                                "Subscription",
-                                style: AppTextStyle()
-                                    .regularText()
-                                    .copyWith(color: ColorConstants.whiteColor, fontSize: 13.sp),
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
+                child: InkWell(
+                  onTap: () {
+                    Navigator.of(context).pushNamed(RouteConstant.subscriptionScreenUI);
+                  },
+                  child: SizedBox(
+                    height: 148.sp,
+                    child: Card(
+                      elevation: 8,
+                      color: ColorConstants.appPrimaryColor,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16.sp),
+                          side: BorderSide(color: ColorConstants.whiteColor, width: 1.2)),
+                      child: Column(
+                        children: [
+                          Expanded(
+                              child: Center(
+                                  child: Image.asset(
+                            AssetsImages.subscriptionImage,
+                            height: 90.sp,
+                          ))),
+                          SizedBox(
+                            height: 48.sp,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  "Your Loc",
+                                  style:
+                                      AppTextStyle().boldText().copyWith(color: ColorConstants.whiteColor, height: 1),
+                                ),
+                                Text(
+                                  "Subscription",
+                                  style: AppTextStyle()
+                                      .regularText()
+                                      .copyWith(color: ColorConstants.whiteColor, fontSize: 13.sp),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
               Expanded(
-                child: SizedBox(
-                  height: 148.sp,
-                  child: Card(
-                    elevation: 8,
-                    color: ColorConstants.whiteColor,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.sp),
-                        side: BorderSide(color: ColorConstants.whiteColor, width: 1.2)),
-                    child: Column(
-                      children: [
-                        Expanded(
-                            child: Center(
-                          child: Image.asset(
-                            AssetsImages.historyImage,
-                            height: 90.sp,
-                          ),
-                        )),
-                        SizedBox(
-                          height: 48.sp,
-                          child: Text(
-                            "History",
-                            style: AppTextStyle().boldText().copyWith(color: ColorConstants.appPrimaryColor),
-                          ),
-                        )
-                      ],
+                child: InkWell(
+                  onTap: () {
+                    Navigator.of(context).pushNamed(RouteConstant.historyScreenUI);
+                  },
+                  child: SizedBox(
+                    height: 148.sp,
+                    child: Card(
+                      elevation: 8,
+                      color: ColorConstants.whiteColor,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16.sp),
+                          side: BorderSide(color: ColorConstants.whiteColor, width: 1.2)),
+                      child: Column(
+                        children: [
+                          Expanded(
+                              child: Center(
+                            child: Image.asset(
+                              AssetsImages.historyImage,
+                              height: 90.sp,
+                            ),
+                          )),
+                          SizedBox(
+                            height: 48.sp,
+                            child: Text(
+                              "History",
+                              style: AppTextStyle().boldText().copyWith(color: ColorConstants.appPrimaryColor),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),

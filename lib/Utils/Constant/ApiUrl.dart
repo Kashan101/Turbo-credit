@@ -17,4 +17,5 @@ class ApiUrl {
   static const String createPlaidLinkToken = "create-link-token";
   static const String faqs = "faqs";
   static const String notifications = "notifications";
+  static const String paymentHistory = "payment-history";
 }

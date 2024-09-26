@@ -22,6 +22,8 @@ import 'package:turbo_credit/UI/UserProfile/BankCards/AddBankCard.dart';
 import 'package:turbo_credit/UI/UserProfile/BankCards/UserBankCards.dart';
 import 'package:turbo_credit/UI/UserProfile/HelpAndSupport/Faq/FaqScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/HelpAndSupport/HelpAndSupportScreen.dart';
+import 'package:turbo_credit/UI/UserProfile/History/HistoryDetailScreen.dart';
+import 'package:turbo_credit/UI/UserProfile/History/HistoryScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/Notification/NotificationDetailScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/Notification/NotificationScreen.dart';
 import 'package:turbo_credit/UI/UserProfile/ReferFriend/InviteFriendStatusScreen.dart';
@@ -175,6 +177,13 @@ class RouteGenerator {
       case RouteConstant.transactionReceiptScreenUI:
         return PageTransition(
             child: TransactionReceiptScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.historyScreenUI:
+        return PageTransition(
+            child: HistoryScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+      case RouteConstant.historyDetailScreenUI:
+        return PageTransition(
+            child: HistoryDetailScreen(), type: PageTransitionType.rightToLeft, duration: animationDuration);
+
       default:
         return _errorRoute();
     }
