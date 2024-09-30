@@ -30,7 +30,8 @@ class PaymentHistoryResponseModel {
 class PaymentHistory {
   int? status;
   String? paymentMethod;
-  String? category;
+  String? categoryName;
+  int? categoryId;
   String? planDuration;
   String? installmentMonth;
   String? paymentAmount;
@@ -40,7 +41,8 @@ class PaymentHistory {
   PaymentHistory(
       {this.status,
       this.paymentMethod,
-      this.category,
+      this.categoryName,
+      this.categoryId,
       this.planDuration,
       this.installmentMonth,
       this.paymentAmount,
@@ -50,7 +52,8 @@ class PaymentHistory {
   PaymentHistory.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     paymentMethod = json['paymentMethod'];
-    category = json['category'];
+    categoryName = json['categoryName'];
+    categoryId = json['categoryId'];
     planDuration = json['planDuration'];
     installmentMonth = json['installmentMonth'];
     paymentAmount = json['paymentAmount'];
@@ -62,7 +65,8 @@ class PaymentHistory {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
     data['paymentMethod'] = this.paymentMethod;
-    data['category'] = this.category;
+    data['categoryName'] = this.categoryName;
+    data['categoryId'] = this.categoryId;
     data['planDuration'] = this.planDuration;
     data['installmentMonth'] = this.installmentMonth;
     data['paymentAmount'] = this.paymentAmount;

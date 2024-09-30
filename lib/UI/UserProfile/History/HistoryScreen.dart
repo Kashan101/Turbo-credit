@@ -37,6 +37,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
           paymentHistoryResponse != null && paymentHistoryResponse.data != [] && paymentHistoryResponse.data!.isNotEmpty
               ? paymentHistoryResponse.data
               : [];
+      List<PaymentHistory>? allLocPaymentHistory =
+          paymentHistoryResponse != null && paymentHistoryResponse.data != [] && paymentHistoryResponse.data!.isNotEmpty
+              ? paymentHistoryResponse.data!.where((element) => element.categoryId != 4).toList()
+              : [];
+      List<PaymentHistory>? allCreditPaymentHistory =
+          paymentHistoryResponse != null && paymentHistoryResponse.data != [] && paymentHistoryResponse.data!.isNotEmpty
+              ? paymentHistoryResponse.data!.where((element) => element.categoryId == 4).toList()
+              : [];
       return Scaffold(
         backgroundColor: ColorConstants.appPrimaryColor,
         body: ShowLoaderLayer(
@@ -90,7 +98,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 10.sp).copyWith(top: 30.sp),
                         child: Text(
-                          '${allPaymentHistory!.length} Total transactions',
+                          '${historyProvider.selectTab == 0 ? allPaymentHistory!.length : historyProvider.selectTab == 1 ? allLocPaymentHistory.length : allCreditPaymentHistory.length} Total transactions',
                           style: AppTextStyle().mediumText().copyWith(color: ColorConstants.greyColor, fontSize: 14.sp),
                         ),
                       ),
@@ -117,19 +125,27 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       Expanded(
                         child: ListView.builder(
                             padding: EdgeInsets.zero,
-                            itemCount: allPaymentHistory!.length,
+                            itemCount: historyProvider.selectTab == 0
+                                ? allPaymentHistory!.length
+                                : historyProvider.selectTab == 1
+                                    ? allLocPaymentHistory.length
+                                    : allCreditPaymentHistory.length,
                             itemBuilder: (context, index) {
-                              var data = tabsListData[index];
-                              PaymentHistory paymentHistory = allPaymentHistory[index];
+                              PaymentHistory paymentHistory = historyProvider.selectTab == 0
+                                  ? allPaymentHistory![index]
+                                  : historyProvider.selectTab == 1
+                                      ? allLocPaymentHistory[index]
+                                      : allCreditPaymentHistory[index];
                               return HistoryCard(
                                   onTap: () {
                                     Navigator.of(context).pushNamed(RouteConstant.historyDetailScreenUI);
                                   },
                                   paymentStatus: paymentHistory.status!,
-                                  title: paymentHistory.category!,
+                                  title: paymentHistory.categoryName!,
                                   amount: paymentHistory.paymentAmount!,
                                   points: "${paymentHistory.point!}",
-                                  image: data["image"],
+                                  image: tabsListData.firstWhere(
+                                      (element) => element["categoryId"] == paymentHistory.categoryId)["image"],
                                   date: paymentHistory.date!);
                             }),
                       ),
@@ -148,31 +164,19 @@ class _HistoryScreenState extends State<HistoryScreen> {
   List tabsListData = [
     {
       "image": AssetsImages.onBoardingImage3,
-      "title": "Rent Payment",
-      "amount": "\$ 100.00",
-      "points": "100 Points",
-      "date": "21 Jun 2024 11:23 AM",
+      "categoryId": 1,
     },
     {
       "image": AssetsImages.carImage,
-      "title": "Car Instalment",
-      "amount": "\$ 200.00",
-      "points": "200 Points",
-      "date": "21 Jun 2024 11:23 AM",
+      "categoryId": 2,
     },
     {
       "image": AssetsImages.homeImage,
-      "title": "House Instalment",
-      "amount": "\$ 100.00",
-      "points": "100 Points",
-      "date": "21 Jun 2024 11:23 AM",
+      "categoryId": 3,
     },
     {
       "image": AssetsImages.bankImage,
-      "title": "Credit Builder",
-      "amount": "\$ 100.00",
-      "points": "100 Points",
-      'date': "21 Jun 2024 11:23 AM",
+      "categoryId": 4,
     },
   ];
 }
