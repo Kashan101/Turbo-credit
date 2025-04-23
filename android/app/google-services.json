@@ -2,14 +2,14 @@
   "project_info": {
     "project_number": "524171450408",
     "project_id": "turbo-credit-b553f",
-    "storage_bucket": "turbo-credit-b553f.appspot.com"
+    "storage_bucket": "turbo-credit-b553f.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:524171450408:android:8be2b165410f33e6b47d1d",
+        "mobilesdk_app_id": "1:524171450408:android:062ecc13c9a23f72b47d1d",
         "android_client_info": {
-          "package_name": "com.classic.turbo_credit"
+          "package_name": "com.classic.financial"
         }
       },
       "oauth_client": [],

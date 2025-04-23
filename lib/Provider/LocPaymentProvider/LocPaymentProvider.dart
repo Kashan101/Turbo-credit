@@ -11,7 +11,6 @@ import 'package:turbo_credit/Utils/Constant/ApiUrl.dart';
 import 'package:turbo_credit/Utils/HelperFunction/HelperFunction.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
-import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 
 class LocPaymentProvider extends ChangeNotifier {

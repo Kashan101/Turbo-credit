@@ -16,10 +16,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, Tar
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -50,18 +47,29 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAOi9ZLZqpf3XVlBA5sAY8174yTICNTGV0',
-    appId: '1:524171450408:android:8be2b165410f33e6b47d1d',
+    appId: '1:524171450408:android:062ecc13c9a23f72b47d1d',
     messagingSenderId: '524171450408',
     projectId: 'turbo-credit-b553f',
-    storageBucket: 'turbo-credit-b553f.appspot.com',
+    storageBucket: 'turbo-credit-b553f.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyC0Mtqxs98VcbxF0XyTuGv8VeO9dj4w4JM',
-    appId: '1:524171450408:ios:ba7efc68c3e58b6ab47d1d',
+    appId: '1:524171450408:ios:192d41e0b79626b3b47d1d',
     messagingSenderId: '524171450408',
     projectId: 'turbo-credit-b553f',
-    storageBucket: 'turbo-credit-b553f.appspot.com',
-    iosBundleId: 'com.example.turboCredit',
+    storageBucket: 'turbo-credit-b553f.firebasestorage.app',
+    iosBundleId: 'com.classic.financial',
   );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyDYrO3ctplmGK-J0nE4KMJsjGZFF9jccf8',
+    appId: '1:524171450408:web:0a6a107f47162b3eb47d1d',
+    messagingSenderId: '524171450408',
+    projectId: 'turbo-credit-b553f',
+    authDomain: 'turbo-credit-b553f.firebaseapp.com',
+    storageBucket: 'turbo-credit-b553f.firebasestorage.app',
+    measurementId: 'G-TZNSY0XR43',
+  );
+
 }

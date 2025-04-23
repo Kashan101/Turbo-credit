@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.classic.turbo_credit">
+    package="com.classic.financial">
 
     <uses-permission android:name="android.permission.INTERNET" />
 

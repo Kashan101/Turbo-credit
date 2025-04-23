@@ -24,11 +24,11 @@ class BankCardsProvider extends ChangeNotifier {
   }
 
   callPlaidPayment() {
-    LinkConfiguration configuration = LinkTokenConfiguration(
+    LinkTokenConfiguration configuration = LinkTokenConfiguration(
       // token: plaidLinkResponse!.linkToken!,
       token: "link-sandbox-4b195963-7cc3-4630-a00a-37a0751ea25a",
     );
-    PlaidLink.open(configuration: configuration);
+    PlaidLink.open();
     PlaidLink.onSuccess.listen((data) {
       print("Link: $data");
       print("Link: ${data.toJson()}");

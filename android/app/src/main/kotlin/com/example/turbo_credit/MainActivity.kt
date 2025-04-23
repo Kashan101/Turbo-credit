@@ -1,4 +1,4 @@
-package com.classic.turbo_credit
+package com.classic.financial
 
 import io.flutter.embedding.android.FlutterActivity
 

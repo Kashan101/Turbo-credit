@@ -55,8 +55,8 @@ class SearchDropDown extends StatelessWidget {
                       height: 1.5),
         );
       },
-      dropdownDecoratorProps: DropDownDecoratorProps(
-          dropdownSearchDecoration: InputDecoration(
+      decoratorProps: DropDownDecoratorProps(
+          decoration: InputDecoration(
         floatingLabelBehavior: FloatingLabelBehavior.always,
         fillColor: fillColor ?? ColorConstants.transparent,
         filled: true,
@@ -96,8 +96,8 @@ class SearchDropDown extends StatelessWidget {
       // showAsSuffixIcons: true,
       // dropDownButton: dropDownButton ?? SizedBox(),
       // popupBackgroundColor: ColorConstants.white,
-      dropdownButtonProps: DropdownButtonProps(color: ColorConstants.appPrimaryColor, icon: dropDownButton!),
-      items: items,
+      // clickProps: ClickProps(color: ColorConstants.appPrimaryColor, icon: dropDownButton!),
+      items: (filter, infiniteScrollProps) => items,
       onChanged: onChange,
       compareFn: (i, s) => i == s,
       selectedItem: selectedItem,
