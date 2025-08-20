@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyC0Mtqxs98VcbxF0XyTuGv8VeO9dj4w4JM</string>
+	<key>GCM_SENDER_ID</key>
+	<string>524171450408</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.classic.financial</string>
+	<key>PROJECT_ID</key>
+	<string>turbo-credit-b553f</string>
+	<key>STORAGE_BUCKET</key>
+	<string>turbo-credit-b553f.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:524171450408:ios:192d41e0b79626b3b47d1d</string>
+</dict>
+</plist>
